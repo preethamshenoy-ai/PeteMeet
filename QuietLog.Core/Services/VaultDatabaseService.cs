@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using Microsoft.Data.Sqlite;
 using QuietLog.Core.Models;
+using QuietLog.Core.Resources;
 using QuietLog.Core.Utilities;
 
 namespace QuietLog.Core.Services;
@@ -74,7 +75,7 @@ public sealed class VaultDatabaseService
         {
             cmd.Transaction = tx;
             cmd.CommandText = "INSERT INTO Meetings (Title, CreatedUtc, DurationSeconds) VALUES ($t, $c, $d); SELECT last_insert_rowid();";
-            cmd.Parameters.AddWithValue("$t", string.IsNullOrWhiteSpace(title) ? "Untitled Meeting" : title.Trim());
+            cmd.Parameters.AddWithValue("$t", string.IsNullOrWhiteSpace(title) ? AppStrings.UntitledMeeting : title.Trim());
             cmd.Parameters.AddWithValue("$c", DateTime.UtcNow.ToString("O"));
             cmd.Parameters.AddWithValue("$d", Math.Max(0, durationSeconds));
             meetingId = (long)(cmd.ExecuteScalar() ?? 0L);
@@ -107,8 +108,9 @@ public sealed class VaultDatabaseService
         return meetingId;
     }
 
-    public List<MeetingSummary> ListRecentMeetings(string? rawQuery = null)
+    public List<MeetingSummary> ListRecentMeetings(string? rawQuery = null, CultureInfo? displayCulture = null)
     {
+        var culture = displayCulture ?? CultureInfo.CurrentCulture;
         var list = new List<MeetingSummary>();
         var safeQuery = FtsQuerySanitizer.BuildSafeMatchQuery(rawQuery);
 
@@ -139,7 +141,7 @@ public sealed class VaultDatabaseService
         {
             var dt = DateTime.Parse(reader.GetString(2), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind)
                 .ToLocalTime()
-                .ToString("MMM dd, HH:mm", CultureInfo.InvariantCulture);
+                .ToString("g", culture);
             list.Add(new MeetingSummary(reader.GetInt64(0), reader.GetString(1), dt, reader.GetInt32(3)));
         }
         return list;

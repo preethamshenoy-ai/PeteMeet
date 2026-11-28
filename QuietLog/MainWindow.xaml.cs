@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,6 +8,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using QuietLog.Core.Models;
 using QuietLog.Core.Policies;
+using QuietLog.Core.Resources;
 using QuietLog.Core.Services;
 using QuietLog.Core.Utilities;
 using QuietLog.Interop;
@@ -29,14 +31,15 @@ public sealed partial class MainWindow : Window
     private bool _isPro;
     private string? _activeSessionDir;
     private DateTime _sessionStartUtc;
-    private string _activeTitle = "Untitled Meeting";
-    private string _recordingTitle = "Untitled Meeting";
+    private string _activeTitle = AppStrings.UntitledMeeting;
+    private string _recordingTitle = AppStrings.UntitledMeeting;
     private List<TranscriptSegment> _currentSegments = new();
     private readonly List<TranscriptSegment> _livePins = new();
 
     public MainWindow()
     {
         InitializeComponent();
+        Title = AppStrings.WindowTitle;
         var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
         WindowPrivacyHelper.SetHiddenFromScreenShare(hwnd, hidden: true);
 
@@ -59,7 +62,7 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Startup warning: {ex.Message}";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusStartupWarningFormat), ex.Message);
         }
     }
 
@@ -68,26 +71,27 @@ public sealed partial class MainWindow : Window
         DispatcherQueue.TryEnqueue(() =>
         {
             if (hotkeyId == GlobalHotkeyManager.HotkeyToggleRecord) RecordButton_Click(this, new RoutedEventArgs());
-            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinDecision) AddLivePin("Decision");
-            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinAction) AddLivePin("Action");
+            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinDecision) AddLivePin(AppStrings.TagDecision);
+            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinAction) AddLivePin(AppStrings.TagAction);
         });
     }
 
     private void Timer_Tick(object? sender, object e)
     {
         var elapsed = DateTime.UtcNow - _sessionStartUtc;
+        var elapsedStr = elapsed.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
         if (FreeTierPolicy.ShouldShowLimitWarning(_isPro, elapsed))
         {
-            StatusText.Text = $"Recording · {elapsed:mm\\:ss} · Free 20:00 cap approaching (Unlock Pro for unlimited)";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusRecordingLimitWarningFormat), elapsedStr);
         }
         else
         {
-            StatusText.Text = $"Recording · {elapsed:mm\\:ss} · Mic + System Audio (Offline)";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusRecordingActiveFormat), elapsedStr);
         }
 
         if (FreeTierPolicy.ShouldStopRecording(_isPro, elapsed))
         {
-            StatusText.Text = "20:00 Free Limit Reached — Stopping & Saving Locally...";
+            StatusText.Text = AppStrings.StatusFreeLimitReached;
             _ = StopAndTranscribeAsync();
         }
     }
@@ -100,15 +104,17 @@ public sealed partial class MainWindow : Window
             {
                 _livePins.Clear();
                 _sessionStartUtc = DateTime.UtcNow;
-                _recordingTitle = $"Meeting {_sessionStartUtc.ToLocalTime():yyyy-MM-dd HH:mm}";
+                _recordingTitle = AppStrings.Format(
+                    nameof(AppStrings.DefaultMeetingTitleFormat),
+                    _sessionStartUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
                 _activeTitle = _recordingTitle;
                 var appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                _activeSessionDir = Path.Combine(appData, "QuietLog", "Sessions", _sessionStartUtc.ToString("yyyyMMdd_HHmmss"));
+                _activeSessionDir = Path.Combine(appData, "QuietLog", "Sessions", _sessionStartUtc.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
 
                 _audio.StartSession(_activeSessionDir);
                 _timer.Start();
-                RecordButton.Content = "Stop & Transcribe (Ctrl+Shift+R)";
-                StatusText.Text = "Recording · 00:00 · 100% Offline";
+                RecordButton.Content = AppStrings.ButtonStopAndTranscribe;
+                StatusText.Text = AppStrings.StatusRecordingOffline;
                 return;
             }
 
@@ -117,7 +123,7 @@ public sealed partial class MainWindow : Window
         catch (Exception ex)
         {
             RecordButton.IsEnabled = true;
-            StatusText.Text = $"Audio error: {ex.Message}";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusAudioErrorFormat), ex.Message);
         }
     }
 
@@ -129,7 +135,7 @@ public sealed partial class MainWindow : Window
             if (!_audio.IsRecording) return;
             _timer.Stop();
             RecordButton.IsEnabled = false;
-            StatusText.Text = "Preparing local Whisper engine...";
+            StatusText.Text = AppStrings.StatusPreparingWhisper;
 
             var sessionDir = _activeSessionDir!;
             var recordingTitle = _recordingTitle;
@@ -146,12 +152,12 @@ public sealed partial class MainWindow : Window
             var progress = new Progress<string>(msg => StatusText.Text = msg);
             var modelPath = await _whisper.EnsureModelAsync(profile, progress);
 
-            StatusText.Text = "Transcribing locally on your PC...";
+            StatusText.Text = AppStrings.StatusTranscribing;
             var remoteSegs = remote16k != null
-                ? await _whisper.TranscribeWavAsync(remote16k, "Remote", modelPath)
+                ? await _whisper.TranscribeWavAsync(remote16k, AppStrings.SpeakerRemote, modelPath)
                 : new List<TranscriptSegment>();
             var meSegs = me16k != null
-                ? await _whisper.TranscribeWavAsync(me16k, "Me", modelPath)
+                ? await _whisper.TranscribeWavAsync(me16k, AppStrings.SpeakerMe, modelPath)
                 : new List<TranscriptSegment>();
 
             _activeTitle = recordingTitle;
@@ -160,15 +166,15 @@ public sealed partial class MainWindow : Window
             TranscriptBox.Text = ExportService.BuildMarkdown(_activeTitle, _currentSegments);
             RefreshVaultList();
 
-            StatusText.Text = $"Saved locally ({_currentSegments.Count} segments · Zero cloud upload)";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusSavedLocallyFormat), _currentSegments.Count);
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Transcription failed: {ex.Message}";
+            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusTranscriptionFailedFormat), ex.Message);
         }
         finally
         {
-            RecordButton.Content = "Start Recording (Ctrl+Shift+R)";
+            RecordButton.Content = AppStrings.ButtonStartRecording;
             RecordButton.IsEnabled = true;
             _stopLock.Release();
         }
@@ -177,18 +183,24 @@ public sealed partial class MainWindow : Window
     private void AddLivePin(string tag)
     {
         var elapsed = _audio.IsRecording ? DateTime.UtcNow - _sessionStartUtc : TimeSpan.Zero;
-        _livePins.Add(new TranscriptSegment(elapsed, elapsed, "Pin", $"Marked {tag} at {elapsed:mm\\:ss}", tag));
-        StatusText.Text = $"Pinned [{tag}] at {elapsed:mm\\:ss}";
+        var elapsedStr = elapsed.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
+        _livePins.Add(new TranscriptSegment(
+            elapsed,
+            elapsed,
+            AppStrings.SpeakerPin,
+            AppStrings.Format(nameof(AppStrings.PinMarkedTextFormat), tag, elapsedStr),
+            tag));
+        StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusPinnedFormat), tag, elapsedStr);
     }
 
-    private void PinDecision_Click(object sender, RoutedEventArgs e) => AddLivePin("Decision");
-    private void PinAction_Click(object sender, RoutedEventArgs e) => AddLivePin("Action");
+    private void PinDecision_Click(object sender, RoutedEventArgs e) => AddLivePin(AppStrings.TagDecision);
+    private void PinAction_Click(object sender, RoutedEventArgs e) => AddLivePin(AppStrings.TagAction);
 
     private void Consent_Click(object sender, RoutedEventArgs e)
     {
-        StatusText.Text = TryCopyToClipboard("Note: I'm recording local offline notes on my PC for personal reference (no bot, no cloud upload). Let me know if you prefer I pause.")
-            ? "Consent notice copied to clipboard"
-            : "Clipboard busy — please try copying again";
+        StatusText.Text = TryCopyToClipboard(AppStrings.ConsentNoticeText)
+            ? AppStrings.StatusConsentCopied
+            : AppStrings.StatusClipboardBusy;
     }
 
     private void HideFromShareToggle_Toggled(object sender, RoutedEventArgs e)
@@ -204,7 +216,7 @@ public sealed partial class MainWindow : Window
     {
         if (!FreeTierPolicy.CanUseVaultSearch(_isPro) && !string.IsNullOrWhiteSpace(VaultSearchBox.Text))
         {
-            StatusText.Text = "Cross-meeting vault search is a QuietLog Pro ($2.99 once) feature.";
+            StatusText.Text = AppStrings.StatusVaultSearchProRequired;
             return;
         }
         RefreshVaultList(VaultSearchBox.Text);
@@ -222,49 +234,49 @@ public sealed partial class MainWindow : Window
     {
         try
         {
-            if (_currentSegments.Count == 0) { StatusText.Text = "Nothing to export yet."; return; }
-            var path = await PickSavePathAsync(".md", "Markdown");
+            if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToExport; return; }
+            var path = await PickSavePathAsync(".md", AppStrings.FileTypeMarkdown);
             if (path == null) return;
             await File.WriteAllTextAsync(path, ExportService.BuildMarkdown(_activeTitle, _currentSegments));
-            StatusText.Text = "Exported Markdown locally";
+            StatusText.Text = AppStrings.StatusExportedMd;
         }
-        catch (Exception ex) { StatusText.Text = $"Export failed: {ex.Message}"; }
+        catch (Exception ex) { StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusExportFailedFormat), ex.Message); }
     }
 
     private async void ExportDocx_Click(object sender, RoutedEventArgs e)
     {
         try
         {
-            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = "Word (.docx) export requires QuietLog Pro ($2.99 once)."; return; }
-            if (_currentSegments.Count == 0) { StatusText.Text = "Nothing to export yet."; return; }
-            var path = await PickSavePathAsync(".docx", "Word Document");
+            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = AppStrings.StatusDocxProRequired; return; }
+            if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToExport; return; }
+            var path = await PickSavePathAsync(".docx", AppStrings.FileTypeWordDocument);
             if (path == null) return;
             ExportService.WriteDocx(path, _activeTitle, _currentSegments);
-            StatusText.Text = "Exported Word (.docx) locally";
+            StatusText.Text = AppStrings.StatusExportedDocx;
         }
-        catch (Exception ex) { StatusText.Text = $"Export failed: {ex.Message}"; }
+        catch (Exception ex) { StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusExportFailedFormat), ex.Message); }
     }
 
     private async void ExportSrt_Click(object sender, RoutedEventArgs e)
     {
         try
         {
-            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = "Subtitle (.srt) export requires QuietLog Pro ($2.99 once)."; return; }
-            if (_currentSegments.Count == 0) { StatusText.Text = "Nothing to export yet."; return; }
-            var path = await PickSavePathAsync(".srt", "SubRip Subtitles");
+            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = AppStrings.StatusSrtProRequired; return; }
+            if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToExport; return; }
+            var path = await PickSavePathAsync(".srt", AppStrings.FileTypeSubRip);
             if (path == null) return;
             await File.WriteAllTextAsync(path, ExportService.BuildSrt(_currentSegments));
-            StatusText.Text = "Exported .srt subtitles locally";
+            StatusText.Text = AppStrings.StatusExportedSrt;
         }
-        catch (Exception ex) { StatusText.Text = $"Export failed: {ex.Message}"; }
+        catch (Exception ex) { StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusExportFailedFormat), ex.Message); }
     }
 
     private void CopyPrompt_Click(object sender, RoutedEventArgs e)
     {
-        if (_currentSegments.Count == 0) { StatusText.Text = "Nothing to copy yet."; return; }
+        if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToCopy; return; }
         StatusText.Text = TryCopyToClipboard(ExportService.BuildLlmSummaryPrompt(_activeTitle, _currentSegments))
-            ? "Copied summary prompt + transcript to clipboard"
-            : "Clipboard busy — please try copying again";
+            ? AppStrings.StatusPromptCopied
+            : AppStrings.StatusClipboardBusy;
     }
 
     private async void UnlockProButton_Click(object sender, RoutedEventArgs e)
@@ -276,15 +288,18 @@ public sealed partial class MainWindow : Window
             {
                 _isPro = true;
                 UnlockProButton.Visibility = Visibility.Collapsed;
-                StatusText.Text = "QuietLog Pro unlocked — thank you!";
+                StatusText.Text = AppStrings.StatusProUnlocked;
             }
         }
-        catch (Exception ex) { StatusText.Text = $"Purchase error: {ex.Message}"; }
+        catch (Exception ex) { StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusPurchaseErrorFormat), ex.Message); }
     }
 
     private async Task<string?> PickSavePathAsync(string ext, string label)
     {
-        var picker = new FileSavePicker { SuggestedFileName = FilenameSanitizer.Sanitize(_activeTitle) };
+        var picker = new FileSavePicker
+        {
+            SuggestedFileName = FilenameSanitizer.Sanitize(_activeTitle, AppStrings.DefaultMeetingFilename)
+        };
         picker.FileTypeChoices.Add(label, new List<string> { ext });
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
         var file = await picker.PickSaveFileAsync();

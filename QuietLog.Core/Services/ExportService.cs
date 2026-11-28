@@ -1,37 +1,49 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Security;
 using System.Text;
 using QuietLog.Core.Models;
+using QuietLog.Core.Resources;
 
 namespace QuietLog.Core.Services;
 
 public static class ExportService
 {
-    public static string BuildMarkdown(string title, IReadOnlyList<TranscriptSegment> segments)
+    public static string BuildMarkdown(
+        string title,
+        IReadOnlyList<TranscriptSegment> segments,
+        DateTime? capturedLocal = null,
+        CultureInfo? culture = null)
     {
-        var safeTitle = string.IsNullOrWhiteSpace(title) ? "Untitled Meeting" : title.Trim();
+        var uiCulture = culture ?? CultureInfo.CurrentUICulture;
+        var formatCulture = culture ?? CultureInfo.CurrentCulture;
+        var safeTitle = string.IsNullOrWhiteSpace(title)
+            ? AppStrings.Get(nameof(AppStrings.UntitledMeeting), uiCulture)
+            : title.Trim();
+        var timestamp = (capturedLocal ?? DateTime.Now).ToString("g", formatCulture);
+
         var sb = new StringBuilder();
         sb.AppendLine($"# {safeTitle}");
-        sb.AppendLine($"_Captured offline with QuietLog by Preetam Shenoy · {DateTime.Now:yyyy-MM-dd HH:mm}_");
+        sb.AppendLine($"_{AppStrings.Format(uiCulture, nameof(AppStrings.MarkdownCaptureHeader), timestamp)}_");
         sb.AppendLine();
 
         var pins = segments.Where(s => !string.IsNullOrEmpty(s.Tag)).ToList();
         if (pins.Count > 0)
         {
-            sb.AppendLine("## Pinned Decisions & Actions");
+            sb.AppendLine($"## {AppStrings.Get(nameof(AppStrings.MarkdownPinsHeading), uiCulture)}");
             foreach (var p in pins)
                 sb.AppendLine($"- **[{FormatMinSec(p.Start)}] [{p.Tag}]** {p.Text}");
             sb.AppendLine();
         }
 
-        sb.AppendLine("## Full Transcript");
+        sb.AppendLine($"## {AppStrings.Get(nameof(AppStrings.MarkdownTranscriptHeading), uiCulture)}");
         if (segments.Count == 0)
         {
-            sb.AppendLine("_No transcript segments recorded._");
+            sb.AppendLine($"_{AppStrings.Get(nameof(AppStrings.MarkdownNoSegments), uiCulture)}_");
         }
         else
         {
@@ -50,21 +62,33 @@ public static class ExportService
         for (int i = 0; i < segments.Count; i++)
         {
             var s = segments[i];
-            var end = s.End > s.Start ? s.End : s.Start.Add(TimeSpan.FromSeconds(3));
-            sb.AppendLine((i + 1).ToString());
-            sb.AppendLine($"{FormatSrtTime(s.Start)} --> {FormatSrtTime(end)}");
+            var start = s.Start < TimeSpan.Zero ? TimeSpan.Zero : s.Start;
+            var end = s.End > start ? s.End : start.Add(TimeSpan.FromSeconds(3));
+            sb.AppendLine((i + 1).ToString(CultureInfo.InvariantCulture));
+            sb.AppendLine($"{FormatSrtTime(start)} --> {FormatSrtTime(end)}");
             sb.AppendLine($"{s.Speaker}: {s.Text}");
             sb.AppendLine();
         }
         return sb.ToString();
     }
 
-    public static void WriteDocx(string outputPath, string title, IReadOnlyList<TranscriptSegment> segments)
+    public static void WriteDocx(
+        string outputPath,
+        string title,
+        IReadOnlyList<TranscriptSegment> segments,
+        DateTime? capturedLocal = null,
+        CultureInfo? culture = null)
     {
-        var safeTitle = string.IsNullOrWhiteSpace(title) ? "Untitled Meeting" : title.Trim();
+        var uiCulture = culture ?? CultureInfo.CurrentUICulture;
+        var formatCulture = culture ?? CultureInfo.CurrentCulture;
+        var safeTitle = string.IsNullOrWhiteSpace(title)
+            ? AppStrings.Get(nameof(AppStrings.UntitledMeeting), uiCulture)
+            : title.Trim();
+        var timestamp = (capturedLocal ?? DateTime.Now).ToString("g", formatCulture);
+
         var bodyXml = new StringBuilder();
         bodyXml.Append(DocxParagraph(safeTitle, bold: true, fontSizeHalfPt: 32));
-        bodyXml.Append(DocxParagraph($"Captured offline with QuietLog by Preetam Shenoy ({DateTime.Now:yyyy-MM-dd HH:mm})", bold: false, fontSizeHalfPt: 18));
+        bodyXml.Append(DocxParagraph(AppStrings.Format(uiCulture, nameof(AppStrings.DocxCaptureHeader), timestamp), bold: false, fontSizeHalfPt: 18));
 
         foreach (var s in segments)
         {
@@ -98,26 +122,32 @@ public static class ExportService
         WriteZipEntry(zip, "word/document.xml", documentXml);
     }
 
-    public static string BuildLlmSummaryPrompt(string title, IReadOnlyList<TranscriptSegment> segments)
+    public static string BuildLlmSummaryPrompt(string title, IReadOnlyList<TranscriptSegment> segments, CultureInfo? culture = null)
     {
+        var uiCulture = culture ?? CultureInfo.CurrentUICulture;
         var sb = new StringBuilder();
-        sb.AppendLine("Summarize the following meeting transcript into: (1) Key Decisions, (2) Action Items with Owners, and (3) Open Risks.");
+        sb.AppendLine(AppStrings.Get(nameof(AppStrings.LlmSummaryPromptInstruction), uiCulture));
         sb.AppendLine();
-        sb.Append(BuildMarkdown(title, segments));
+        sb.Append(BuildMarkdown(title, segments, culture: uiCulture));
         return sb.ToString();
     }
 
     private static string FormatMinSec(TimeSpan ts)
-        => $"{(int)ts.TotalMinutes:00}:{ts.Seconds:00}";
+        => string.Format(CultureInfo.InvariantCulture, "{0:00}:{1:00}", (int)ts.TotalMinutes, ts.Seconds);
 
     private static string FormatSrtTime(TimeSpan ts)
-        => $"{(int)ts.TotalHours:00}:{ts.Minutes:00}:{ts.Seconds:00},{ts.Milliseconds:000}";
+        => string.Format(CultureInfo.InvariantCulture, "{0:00}:{1:00}:{2:00},{3:000}", (int)ts.TotalHours, ts.Minutes, ts.Seconds, ts.Milliseconds);
 
     private static string DocxParagraph(string text, bool bold, int fontSizeHalfPt)
     {
         var escaped = SecurityElement.Escape(text) ?? string.Empty;
         var bTag = bold ? "<w:b/>" : string.Empty;
-        return $"<w:p><w:r><w:rPr>{bTag}<w:sz w:val=\"{fontSizeHalfPt}\"/></w:rPr><w:t xml:space=\"preserve\">{escaped}</w:t></w:r></w:p>";
+        return string.Format(
+            CultureInfo.InvariantCulture,
+            "<w:p><w:r><w:rPr>{0}<w:sz w:val=\"{1}\"/></w:rPr><w:t xml:space=\"preserve\">{2}</w:t></w:r></w:p>",
+            bTag,
+            fontSizeHalfPt,
+            escaped);
     }
 
     private static void WriteZipEntry(ZipArchive zip, string entryName, string content)

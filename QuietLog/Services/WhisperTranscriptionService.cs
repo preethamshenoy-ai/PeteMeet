@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using QuietLog.Core.Models;
+using QuietLog.Core.Resources;
 using Whisper.net;
 using Whisper.net.Ggml;
 
@@ -43,7 +45,7 @@ public sealed class WhisperTranscriptionService
         var modelPath = Path.Combine(_modelsDir, $"ggml-{ggml.ToString().ToLowerInvariant()}.bin");
         if (File.Exists(modelPath)) return modelPath;
 
-        statusProgress?.Report($"Downloading offline {ggml} model once to your PC...");
+        statusProgress?.Report(AppStrings.Format(nameof(AppStrings.DownloadingModelFormat), ggml));
         var tempPath = modelPath + ".downloading";
         using (var modelStream = await WhisperGgmlDownloader.GetGgmlModelAsync(ggml, cancellationToken: ct))
         await using (var fileWriter = File.Create(tempPath))

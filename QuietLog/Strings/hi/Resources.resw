@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>स्थानीय मीटिंग वॉल्ट</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>सभी मीटिंग खोजें (Pro)...</value></data>
+  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro अनलॉक करें (एकमुश्त)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें (Ctrl+Shift+R)</value></data>
+  <data name="PinDecisionButton.Content" xml:space="preserve"><value>पिन [निर्णय]</value></data>
+  <data name="PinActionButton.Content" xml:space="preserve"><value>पिन [कार्य]</value></data>
+  <data name="CopyConsentButton.Content" xml:space="preserve"><value>सहमति कॉपी करें</value></data>
+  <data name="ModelFastItem.Content" xml:space="preserve"><value>तेज़ (Tiny · 75 MB)</value></data>
+  <data name="ModelBalancedItem.Content" xml:space="preserve"><value>संतुलित (Base · 142 MB)</value></data>
+  <data name="ModelAccurateItem.Content" xml:space="preserve"><value>सटीक (Small · 466 MB)</value></data>
+  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>शेयर में छिपा</value></data>
+  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>दृश्यमान</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>तैयार · 00:00 · 100% ऑफ़लाइन</value></data>
+  <data name="ExportMdButton.Content" xml:space="preserve"><value>निर्यात .md</value></data>
+  <data name="ExportDocxButton.Content" xml:space="preserve"><value>निर्यात .docx (Pro)</value></data>
+  <data name="ExportSrtButton.Content" xml:space="preserve"><value>निर्यात .srt (Pro)</value></data>
+  <data name="CopyPromptButton.Content" xml:space="preserve"><value>AI प्रॉम्प्ट कॉपी करें</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>किसी भी Zoom, Teams या Google Meet कॉल के दौरान Ctrl+Shift+R दबाएं। ऑडियो 100% आपके पीसी पर रहता है।</value></data>
+  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · प्रीतम शेनॉय द्वारा स्वतंत्र रूप से निर्मित · कोई बॉट नहीं · कोई क्लाउड नहीं · कोई सदस्यता नहीं</value></data>
+</root>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>QuietLog — Preetam Shenoy によるオフライン会議メモ</value></data>
+  <data name="UntitledMeeting" xml:space="preserve"><value>無題の会議</value></data>
+  <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>会議 {0}</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-会議</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の QuietLog でオフライン記録 · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の QuietLog でオフライン記録 ({0})</value></data>
+  <data name="MarkdownPinsHeading" xml:space="preserve"><value>ピン留めされた決定事項とアクション</value></data>
+  <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>文字起こし全文</value></data>
+  <data name="MarkdownNoSegments" xml:space="preserve"><value>文字起こしセグメントは記録されていません。</value></data>
+  <data name="LlmSummaryPromptInstruction" xml:space="preserve"><value>次の会議の文字起こしを要約してください: (1) 主な決定事項、(2) 担当者付きのアクション項目、(3) 未解決のリスク。</value></data>
+  <data name="SpeakerRemote" xml:space="preserve"><value>相手</value></data>
+  <data name="SpeakerMe" xml:space="preserve"><value>自分</value></data>
+  <data name="SpeakerPin" xml:space="preserve"><value>ピン</value></data>
+  <data name="TagDecision" xml:space="preserve"><value>決定</value></data>
+  <data name="TagAction" xml:space="preserve"><value>アクション</value></data>
+  <data name="PinMarkedTextFormat" xml:space="preserve"><value>{1} に {0} をマークしました</value></data>
+  <data name="StatusPinnedFormat" xml:space="preserve"><value>{1} に [{0}] をピン留めしました</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>準備完了 · 00:00 · 100% オフライン</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>録音中 · 00:00 · 100% オフライン</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>録音中 · {0} · マイク + システム音声 (オフライン)</value></data>
+  <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>録音中 · {0} · 無料版 20:00 上限に近づいています (Pro で無制限)</value></data>
+  <data name="StatusFreeLimitReached" xml:space="preserve"><value>無料版の 20:00 上限に達しました — 停止してローカルに保存中...</value></data>
+  <data name="StatusPreparingWhisper" xml:space="preserve"><value>ローカル Whisper エンジンを準備中...</value></data>
+  <data name="StatusTranscribing" xml:space="preserve"><value>PC 上でローカル文字起こし中...</value></data>
+  <data name="StatusSavedLocallyFormat" xml:space="preserve"><value>ローカルに保存しました ({0} セグメント · クラウド送信なし)</value></data>
+  <data name="StatusStartupWarningFormat" xml:space="preserve"><value>起動時の警告: {0}</value></data>
+  <data name="StatusAudioErrorFormat" xml:space="preserve"><value>オーディオエラー: {0}</value></data>
+  <data name="StatusTranscriptionFailedFormat" xml:space="preserve"><value>文字起こしに失敗しました: {0}</value></data>
+  <data name="StatusExportFailedFormat" xml:space="preserve"><value>エクスポートに失敗しました: {0}</value></data>
+  <data name="StatusPurchaseErrorFormat" xml:space="preserve"><value>購入エラー: {0}</value></data>
+  <data name="StatusNothingToExport" xml:space="preserve"><value>エクスポートする内容がまだありません。</value></data>
+  <data name="StatusNothingToCopy" xml:space="preserve"><value>コピーする内容がまだありません。</value></data>
+  <data name="StatusExportedMd" xml:space="preserve"><value>Markdown をローカルにエクスポートしました</value></data>
+  <data name="StatusExportedDocx" xml:space="preserve"><value>Word (.docx) をローカルにエクスポートしました</value></data>
+  <data name="StatusExportedSrt" xml:space="preserve"><value>.srt 字幕をローカルにエクスポートしました</value></data>
+  <data name="StatusPromptCopied" xml:space="preserve"><value>要約プロンプト + 文字起こしをクリップボードにコピーしました</value></data>
+  <data name="StatusConsentCopied" xml:space="preserve"><value>録音同意メッセージをクリップボードにコピーしました</value></data>
+  <data name="StatusClipboardBusy" xml:space="preserve"><value>クリップボードが使用中です — もう一度お試しください</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>会議を横断する保管庫検索は QuietLog Pro の機能です。</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) エクスポートには QuietLog Pro が必要です。</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>字幕 (.srt) エクスポートには QuietLog Pro が必要です。</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro が有効になりました — ありがとうございます！</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始 (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし (Ctrl+Shift+R)</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>お知らせ: 個人メモ用に PC 上でローカル・オフライン録音を行っています（ボットなし、クラウド送信なし）。一時停止をご希望の場合はお知らせください。</value></data>
+  <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="FileTypeWordDocument" xml:space="preserve"><value>Word 文書</value></data>
+  <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip 字幕</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>オフライン用 {0} モデルを PC に初回ダウンロード中...</value></data>
+</root>

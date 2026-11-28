@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>Lokaler Meeting-Tresor</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Alle Meetings durchsuchen (Pro)...</value></data>
+  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro freischalten (Einmalig)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>Aufnahme starten (Ctrl+Shift+R)</value></data>
+  <data name="PinDecisionButton.Content" xml:space="preserve"><value>Anheften [Entscheidung]</value></data>
+  <data name="PinActionButton.Content" xml:space="preserve"><value>Anheften [Aufgabe]</value></data>
+  <data name="CopyConsentButton.Content" xml:space="preserve"><value>Hinweis kopieren</value></data>
+  <data name="ModelFastItem.Content" xml:space="preserve"><value>Schnell (Tiny · 75 MB)</value></data>
+  <data name="ModelBalancedItem.Content" xml:space="preserve"><value>Ausgewogen (Base · 142 MB)</value></data>
+  <data name="ModelAccurateItem.Content" xml:space="preserve"><value>Präzise (Small · 466 MB)</value></data>
+  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Beim Teilen verborgen</value></data>
+  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Sichtbar</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Bereit · 00:00 · 100 % Offline</value></data>
+  <data name="ExportMdButton.Content" xml:space="preserve"><value>.md exportieren</value></data>
+  <data name="ExportDocxButton.Content" xml:space="preserve"><value>.docx exportieren (Pro)</value></data>
+  <data name="ExportSrtButton.Content" xml:space="preserve"><value>.srt exportieren (Pro)</value></data>
+  <data name="CopyPromptButton.Content" xml:space="preserve"><value>KI-Prompt kopieren</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Drücken Sie Ctrl+Shift+R in jedem Zoom-, Teams- oder Google Meet-Anruf. Audio bleibt zu 100 % auf Ihrem PC.</value></data>
+  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Unabhängig entwickelt von Preetam Shenoy · Keine Bots · Keine Cloud · Keine Abos</value></data>
+</root>

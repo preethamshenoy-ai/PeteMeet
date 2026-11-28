@@ -23,8 +23,8 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Text="Local Meeting Vault" Style="{StaticResource SubtitleTextBlockStyle}" />
-            <TextBox x:Name="VaultSearchBox" Grid.Row="1" PlaceholderText="Search all meetings (Pro)..." TextChanged="VaultSearchBox_TextChanged" />
+            <TextBlock x:Uid="VaultHeading" Grid.Row="0" Text="Local Meeting Vault" Style="{StaticResource SubtitleTextBlockStyle}" />
+            <TextBox x:Name="VaultSearchBox" x:Uid="VaultSearchBox" Grid.Row="1" PlaceholderText="Search all meetings (Pro)..." TextChanged="VaultSearchBox_TextChanged" />
             <ListView x:Name="MeetingsList" Grid.Row="2" SelectionChanged="MeetingsList_SelectionChanged">
                 <ListView.ItemTemplate>
                     <DataTemplate>
@@ -35,7 +35,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <Button x:Name="UnlockProButton" Grid.Row="3" HorizontalAlignment="Stretch" Content="Unlock Pro ($2.99 Once)" Style="{StaticResource AccentButtonStyle}" Click="UnlockProButton_Click" />
+            <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" Grid.Row="3" HorizontalAlignment="Stretch" Content="Unlock Pro ($2.99 Once)" Style="{StaticResource AccentButtonStyle}" Click="UnlockProButton_Click" />
         </Grid>
 
         <Grid Grid.Column="1" Padding="24" RowSpacing="16">
@@ -46,35 +46,38 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                <Button x:Name="RecordButton" Content="Start Recording (Ctrl+Shift+R)" Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click" />
-                <Button Content="Pin [Decision]" Click="PinDecision_Click" />
-                <Button Content="Pin [Action]" Click="PinAction_Click" />
-                <Button Content="Copy Consent" Click="Consent_Click" />
-                <ComboBox x:Name="ModelPicker" SelectedIndex="1" Width="175">
-                    <ComboBoxItem Content="Fast (Tiny · 75 MB)" />
-                    <ComboBoxItem Content="Balanced (Base · 142 MB)" />
-                    <ComboBoxItem Content="Accurate (Small · 466 MB)" />
-                </ComboBox>
-                <ToggleSwitch x:Name="HideFromShareToggle" IsOn="True" OnContent="Hidden on Share" OffContent="Visible" Toggled="HideFromShareToggle_Toggled" />
-            </StackPanel>
+            <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button x:Name="RecordButton" x:Uid="RecordButton" Content="Start Recording (Ctrl+Shift+R)" Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click" />
+                    <Button x:Uid="PinDecisionButton" Content="Pin [Decision]" Click="PinDecision_Click" />
+                    <Button x:Uid="PinActionButton" Content="Pin [Action]" Click="PinAction_Click" />
+                    <Button x:Uid="CopyConsentButton" Content="Copy Consent" Click="Consent_Click" />
+                    <ComboBox x:Name="ModelPicker" SelectedIndex="1" MinWidth="175">
+                        <ComboBoxItem x:Uid="ModelFastItem" Content="Fast (Tiny · 75 MB)" />
+                        <ComboBoxItem x:Uid="ModelBalancedItem" Content="Balanced (Base · 142 MB)" />
+                        <ComboBoxItem x:Uid="ModelAccurateItem" Content="Accurate (Small · 466 MB)" />
+                    </ComboBox>
+                    <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" IsOn="True" OnContent="Hidden on Share" OffContent="Visible" Toggled="HideFromShareToggle_Toggled" />
+                </StackPanel>
+            </ScrollViewer>
 
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="StatusText" Grid.Column="0" Text="Ready · 00:00 · 100% Offline" VerticalAlignment="Center" Opacity="0.8" />
+                <TextBlock x:Name="StatusText" x:Uid="StatusText" Grid.Column="0" Text="Ready · 00:00 · 100% Offline" VerticalAlignment="Center" Opacity="0.8" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                    <Button Content="Export .md" Click="ExportMd_Click" />
-                    <Button Content="Export .docx (Pro)" Click="ExportDocx_Click" />
-                    <Button Content="Export .srt (Pro)" Click="ExportSrt_Click" />
-                    <Button Content="Copy AI Prompt" Click="CopyPrompt_Click" />
+                    <Button x:Uid="ExportMdButton" Content="Export .md" Click="ExportMd_Click" />
+                    <Button x:Uid="ExportDocxButton" Content="Export .docx (Pro)" Click="ExportDocx_Click" />
+                    <Button x:Uid="ExportSrtButton" Content="Export .srt (Pro)" Click="ExportSrt_Click" />
+                    <Button x:Uid="CopyPromptButton" Content="Copy AI Prompt" Click="CopyPrompt_Click" />
                 </StackPanel>
             </Grid>
 
             <TextBox
                 x:Name="TranscriptBox"
+                x:Uid="TranscriptBox"
                 Grid.Row="2"
                 AcceptsReturn="True"
                 TextWrapping="Wrap"
@@ -82,6 +85,7 @@
                 PlaceholderText="Press Ctrl+Shift+R during any Zoom, Teams, or Google Meet call. Audio stays 100% on your PC." />
 
             <TextBlock
+                x:Uid="FooterText"
                 Grid.Row="3"
                 Text="QuietLog v1.1 · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions"
                 FontSize="12"

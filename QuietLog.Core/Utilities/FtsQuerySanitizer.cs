@@ -6,11 +6,11 @@ namespace QuietLog.Core.Utilities;
 
 /// <summary>
 /// Converts raw user input into a safe SQLite FTS5 prefix query so hyphens, quotes, colons,
-/// or boolean keywords never throw a syntax exception.
+/// or boolean keywords never throw a syntax exception while preserving Unicode combining marks.
 /// </summary>
 public static partial class FtsQuerySanitizer
 {
-    [GeneratedRegex(@"[\p{L}\p{N}_]+", RegexOptions.Compiled)]
+    [GeneratedRegex(@"[\p{L}\p{M}\p{N}_]+")]
     private static partial Regex TokenRegex();
 
     public static string? BuildSafeMatchQuery(string? rawInput)

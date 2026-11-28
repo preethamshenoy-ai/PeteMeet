@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>QuietLog — Notas de reunión sin conexión por Preetam Shenoy</value></data>
+  <data name="UntitledMeeting" xml:space="preserve"><value>Reunión sin título</value></data>
+  <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>Reunión {0}</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-Reunion</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Capturado sin conexión con QuietLog por Preetam Shenoy · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Capturado sin conexión con QuietLog por Preetam Shenoy ({0})</value></data>
+  <data name="MarkdownPinsHeading" xml:space="preserve"><value>Decisiones y acciones fijadas</value></data>
+  <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>Transcripción completa</value></data>
+  <data name="MarkdownNoSegments" xml:space="preserve"><value>No se registraron segmentos de transcripción.</value></data>
+  <data name="LlmSummaryPromptInstruction" xml:space="preserve"><value>Resume la siguiente transcripción de la reunión en: (1) Decisiones clave, (2) Elementos de acción con responsables y (3) Riesgos abiertos.</value></data>
+  <data name="SpeakerRemote" xml:space="preserve"><value>Remoto</value></data>
+  <data name="SpeakerMe" xml:space="preserve"><value>Yo</value></data>
+  <data name="SpeakerPin" xml:space="preserve"><value>Nota</value></data>
+  <data name="TagDecision" xml:space="preserve"><value>Decisión</value></data>
+  <data name="TagAction" xml:space="preserve"><value>Acción</value></data>
+  <data name="PinMarkedTextFormat" xml:space="preserve"><value>{0} marcado en {1}</value></data>
+  <data name="StatusPinnedFormat" xml:space="preserve"><value>[{0}] fijado en {1}</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Listo · 00:00 · 100% sin conexión</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>Grabando · 00:00 · 100% sin conexión</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Grabando · {0} · Micrófono + Audio del sistema (sin conexión)</value></data>
+  <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>Grabando · {0} · Límite gratuito de 20:00 próximo (Desbloquea Pro para tiempo ilimitado)</value></data>
+  <data name="StatusFreeLimitReached" xml:space="preserve"><value>Límite gratuito de 20:00 alcanzado — Deteniendo y guardando localmente...</value></data>
+  <data name="StatusPreparingWhisper" xml:space="preserve"><value>Preparando el motor local Whisper...</value></data>
+  <data name="StatusTranscribing" xml:space="preserve"><value>Transcribiendo localmente en tu PC...</value></data>
+  <data name="StatusSavedLocallyFormat" xml:space="preserve"><value>Guardado localmente ({0} segmentos · Sin subida a la nube)</value></data>
+  <data name="StatusStartupWarningFormat" xml:space="preserve"><value>Advertencia de inicio: {0}</value></data>
+  <data name="StatusAudioErrorFormat" xml:space="preserve"><value>Error de audio: {0}</value></data>
+  <data name="StatusTranscriptionFailedFormat" xml:space="preserve"><value>Error en la transcripción: {0}</value></data>
+  <data name="StatusExportFailedFormat" xml:space="preserve"><value>Error al exportar: {0}</value></data>
+  <data name="StatusPurchaseErrorFormat" xml:space="preserve"><value>Error en la compra: {0}</value></data>
+  <data name="StatusNothingToExport" xml:space="preserve"><value>Aún no hay nada para exportar.</value></data>
+  <data name="StatusNothingToCopy" xml:space="preserve"><value>Aún no hay nada para copiar.</value></data>
+  <data name="StatusExportedMd" xml:space="preserve"><value>Markdown exportado localmente</value></data>
+  <data name="StatusExportedDocx" xml:space="preserve"><value>Word (.docx) exportado localmente</value></data>
+  <data name="StatusExportedSrt" xml:space="preserve"><value>Subtítulos .srt exportados localmente</value></data>
+  <data name="StatusPromptCopied" xml:space="preserve"><value>Prompt de resumen + transcripción copiados al portapapeles</value></data>
+  <data name="StatusConsentCopied" xml:space="preserve"><value>Aviso de consentimiento copiado al portapapeles</value></data>
+  <data name="StatusClipboardBusy" xml:space="preserve"><value>Portapapeles ocupado — intenta copiar de nuevo</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>La búsqueda entre reuniones es una función de QuietLog Pro.</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>La exportación a Word (.docx) requiere QuietLog Pro.</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>La exportación de subtítulos (.srt) requiere QuietLog Pro.</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro desbloqueado — ¡gracias!</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>Iniciar grabación (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Detener y transcribir (Ctrl+Shift+R)</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>Nota: Estoy grabando notas locales sin conexión en mi PC para referencia personal (sin bots ni subida a la nube). Avísame si prefieres que pause.</value></data>
+  <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="FileTypeWordDocument" xml:space="preserve"><value>Documento de Word</value></data>
+  <data name="FileTypeSubRip" xml:space="preserve"><value>Subtítulos SubRip</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>Descargando el modelo {0} sin conexión una sola vez a tu PC...</value></data>
+</root>
