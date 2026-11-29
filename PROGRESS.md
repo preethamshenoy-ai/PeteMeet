@@ -1,9 +1,37 @@
 # PeteMeet / QuietLog — Progress Log
 
-**Date:** 2026-11-28  
+**Last updated:** 2026-11-29
+
 **Workspace:** `c:\Users\preetamshenoy\Programming\SpyLog`  
 **Repository:** https://github.com/preethamshenoy-ai/PeteMeet  
 **Pull Request:** https://github.com/preethamshenoy-ai/PeteMeet/pull/1 (`feat/quietlog-v1.1` → `main`)
+
+## Latest status | 2026-11-29
+
+The Store-readiness changes are in PR #1 for review. Local verification produced unsigned x64 and ARM64 Release MSIX packages. The Microsoft Store release is pending Partner Center configuration and signed-package validation.
+
+- Retargeted the app, core library and tests to .NET 10. Updated Windows App SDK and SQLite, bundled the .NET runtime for both architectures, and fixed capability ordering in the MSIX manifest.
+- Added a consent confirmation before capture and moved speech model preparation ahead of recording. Disabled screen-share hiding by default, removed the conflicting global shortcuts, and blocked window closure during active capture or transcription.
+- Switched to streaming 16 kHz mono WAV files. QuietLog attempts to transcribe a partial meeting after a capture interruption, offers an in-app retry after transcription failure, and attempts to remove temporary audio after saving the transcript.
+- Removed the 50-meeting vault limit and made the transcript preview read-only.
+- Made the durable Pro add-on ID configurable with `QuietLogProStoreId`. The purchase button is hidden until the ID is configured, and the Microsoft Store purchase dialog displays the price. The [README](README.md) includes build instructions and a privacy disclosure draft.
+
+### Verification
+
+- Automated tests on .NET 10 passed 40 of 40, including 10 cases for the audio writer.
+- Unsigned x64 and ARM64 Release MSIX packages built successfully. Both packaging runs warned that `mspdbcmf.exe` was unavailable, so they did not generate symbol packages.
+- Signed installation, live microphone and system audio capture, offline transcription, Store purchases, license restoration, and Windows App Certification Kit results are still unverified.
+
+### Remaining work
+
+- [ ] Review and merge PR #1.
+- [ ] Associate the app with Partner Center, configure the durable add-on with the real Store ID, and publish the completed privacy policy URL.
+- [ ] Build the Store submission bundle and verify signed installations on clean x64 and ARM64 PCs. Test initial model download, offline transcription, audio-device interruption, the free-tier limit, Pro purchase and restoration, and run the Windows App Certification Kit.
+- [ ] Complete Partner Center submission after validation.
+
+Known gaps include recording recovery after app restart, automatic audio-device switching, and localization of the new consent and recovery messages.
+
+## Previous status | 2026-11-28
 
 ---
 
@@ -64,12 +92,3 @@ Extracted and embedded `QuietLog-v1.1-Verified.zip` into the workspace:
 - Pushed `main` (`4af1953`: `chore: initialize repository with .NET .gitignore`).
 - Pushed `feat/quietlog-v1.1` (`15d992d`: `feat: embed QuietLog v1.1 solution with review fixes`).
 - Opened Pull Request #1: https://github.com/preethamshenoy-ai/PeteMeet/pull/1
-
----
-
-## 6. Remaining Local / Manual Steps
-- [ ] Review and merge PR #1 into `main` on GitHub.
-- [ ] Replace placeholder `StoreProAddonId` (`"9NXXXXXXXXXX"`) in `QuietLog/Services/StoreLicenseService.cs` with your Microsoft Partner Center Durable Add-On ID.
-- [ ] Test interactive desktop workflows locally: WinUI 3 UI, global hotkeys (`Ctrl+Shift+R` / `D` / `A`), screen-share hiding (`SetWindowDisplayAffinity`), live WASAPI loopback + mic capture, and Whisper model download/transcription.
-- [ ] Build `Release | x64` and `Release | ARM64`, associate with Partner Center, and package `.msixbundle`.
-- [ ] *(Optional follow-ups noted in review)*: Include `Meetings.Title` in Vault search, add `SegmentsFts` delete/update triggers if meeting deletion is added, downmix >2-channel loopback audio prior to `MediaFoundationResampler`, pass meeting `CreatedUtc` to `ExportService`, and update the test count in `README.md` (`12` test cases / `6` methods).

@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using System.Threading.Tasks;
 using Windows.Services.Store;
 
@@ -6,20 +7,30 @@ namespace QuietLog.Services;
 
 public sealed class StoreLicenseService
 {
-    // Replace with your 12-character Durable Add-On Store ID from Microsoft Partner Center
-    private const string StoreProAddonId = "9NXXXXXXXXXX";
+    private static readonly string? StoreProAddonId = typeof(StoreLicenseService).Assembly
+        .GetCustomAttributes<AssemblyMetadataAttribute>()
+        .FirstOrDefault(attribute => attribute.Key == "QuietLogProStoreId")?.Value;
     private StoreContext? _storeContext;
 
-    private StoreContext GetStoreContext() => _storeContext ??= StoreContext.GetDefault();
+    public bool IsConfigured => !string.IsNullOrWhiteSpace(StoreProAddonId);
 
-    public async Task<bool> IsProUnlockedAsync()
+    private StoreContext GetStoreContext(IntPtr windowHandle)
     {
+        if (_storeContext != null) return _storeContext;
+        var context = StoreContext.GetDefault();
+        WinRT.Interop.InitializeWithWindow.Initialize(context, windowHandle);
+        return _storeContext = context;
+    }
+
+    public async Task<bool> IsProUnlockedAsync(IntPtr windowHandle)
+    {
+        if (!IsConfigured) return false;
         try
         {
-            var license = await GetStoreContext().GetAppLicenseAsync();
+            var license = await GetStoreContext(windowHandle).GetAppLicenseAsync();
             foreach (var addOn in license.AddOnLicenses)
             {
-                if (addOn.Value.SkuStoreId.StartsWith(StoreProAddonId, StringComparison.OrdinalIgnoreCase)
+                if (string.Equals(addOn.Value.SkuStoreId.Split('/')[0], StoreProAddonId, StringComparison.OrdinalIgnoreCase)
                     && addOn.Value.IsActive)
                 {
                     return true;
@@ -35,9 +46,9 @@ public sealed class StoreLicenseService
 
     public async Task<bool> PurchaseProAsync(IntPtr windowHandle)
     {
-        var context = GetStoreContext();
-        WinRT.Interop.InitializeWithWindow.Initialize(context, windowHandle);
-        var result = await context.RequestPurchaseAsync(StoreProAddonId);
+        if (!IsConfigured) return false;
+        var result = await GetStoreContext(windowHandle).RequestPurchaseAsync(StoreProAddonId!);
+        if (result.ExtendedError != null) throw result.ExtendedError;
         return result.Status is StorePurchaseStatus.Succeeded or StorePurchaseStatus.AlreadyPurchased;
     }
 }

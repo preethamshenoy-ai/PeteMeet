@@ -54,8 +54,8 @@
   <data name="StatusDocxProRequired" xml:space="preserve"><value>La exportación a Word (.docx) requiere QuietLog Pro.</value></data>
   <data name="StatusSrtProRequired" xml:space="preserve"><value>La exportación de subtítulos (.srt) requiere QuietLog Pro.</value></data>
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro desbloqueado — ¡gracias!</value></data>
-  <data name="ButtonStartRecording" xml:space="preserve"><value>Iniciar grabación (Ctrl+Shift+R)</value></data>
-  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Detener y transcribir (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>Iniciar grabación</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Detener y transcribir</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>Nota: Estoy grabando notas locales sin conexión en mi PC para referencia personal (sin bots ni subida a la nube). Avísame si prefieres que pause.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Documento de Word</value></data>

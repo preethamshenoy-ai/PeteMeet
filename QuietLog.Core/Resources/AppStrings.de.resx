@@ -54,8 +54,8 @@
   <data name="StatusDocxProRequired" xml:space="preserve"><value>Für den Word-Export (.docx) ist QuietLog Pro erforderlich.</value></data>
   <data name="StatusSrtProRequired" xml:space="preserve"><value>Für den Untertitel-Export (.srt) ist QuietLog Pro erforderlich.</value></data>
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro freigeschaltet — vielen Dank!</value></data>
-  <data name="ButtonStartRecording" xml:space="preserve"><value>Aufnahme starten (Ctrl+Shift+R)</value></data>
-  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stoppen &amp; transkribieren (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>Aufnahme starten</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stoppen &amp; transkribieren</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>Hinweis: Ich nehme lokale Offline-Notizen auf meinem PC für persönliche Zwecke auf (kein Bot, kein Cloud-Upload). Bitte sagen Sie Bescheid, falls ich pausieren soll.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word-Dokument</value></data>

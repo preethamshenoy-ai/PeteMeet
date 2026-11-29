@@ -15,7 +15,7 @@
   <data name="VaultHeading.Text" xml:space="preserve"><value>ローカル会議保管庫</value></data>
   <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>すべての会議を検索 (Pro)...</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro をアンロック (買い切り)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>録音開始 (Ctrl+Shift+R)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>録音開始</value></data>
   <data name="PinDecisionButton.Content" xml:space="preserve"><value>ピン留め [決定]</value></data>
   <data name="PinActionButton.Content" xml:space="preserve"><value>ピン留め [アクション]</value></data>
   <data name="CopyConsentButton.Content" xml:space="preserve"><value>同意文をコピー</value></data>
@@ -29,6 +29,6 @@
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>.docx エクスポート (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>.srt エクスポート (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>AI プロンプトをコピー</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Zoom、Teams、Google Meet の通話中に Ctrl+Shift+R を押してください。音声は 100% PC 内に留まります。</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>文字起こしがここに表示されます。</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Preetam Shenoy による個人開発 · ボットなし · クラウドなし · サブスクなし</value></data>
 </root>

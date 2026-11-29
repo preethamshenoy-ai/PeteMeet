@@ -54,8 +54,8 @@
   <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) निर्यात के लिए QuietLog Pro आवश्यक है।</value></data>
   <data name="StatusSrtProRequired" xml:space="preserve"><value>उपशीर्षक (.srt) निर्यात के लिए QuietLog Pro आवश्यक है।</value></data>
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro अनलॉक हो गया — धन्यवाद!</value></data>
-  <data name="ButtonStartRecording" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें (Ctrl+Shift+R)</value></data>
-  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>रोकें और प्रतिलेखन करें (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>रोकें और प्रतिलेखन करें</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>नोट: मैं व्यक्तिगत संदर्भ के लिए अपने पीसी पर स्थानीय ऑफ़लाइन नोट्स रिकॉर्ड कर रहा हूँ (कोई बॉट नहीं, कोई क्लाउड अपलोड नहीं)। यदि आप चाहें तो मैं रोक सकता हूँ।</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word दस्तावेज़</value></data>

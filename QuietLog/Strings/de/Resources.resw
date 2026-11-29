@@ -15,7 +15,7 @@
   <data name="VaultHeading.Text" xml:space="preserve"><value>Lokaler Meeting-Tresor</value></data>
   <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Alle Meetings durchsuchen (Pro)...</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro freischalten (Einmalig)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>Aufnahme starten (Ctrl+Shift+R)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="PinDecisionButton.Content" xml:space="preserve"><value>Anheften [Entscheidung]</value></data>
   <data name="PinActionButton.Content" xml:space="preserve"><value>Anheften [Aufgabe]</value></data>
   <data name="CopyConsentButton.Content" xml:space="preserve"><value>Hinweis kopieren</value></data>
@@ -29,6 +29,6 @@
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>.docx exportieren (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>.srt exportieren (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>KI-Prompt kopieren</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Drücken Sie Ctrl+Shift+R in jedem Zoom-, Teams- oder Google Meet-Anruf. Audio bleibt zu 100 % auf Ihrem PC.</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Hier erscheint Ihr Transkript.</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Unabhängig entwickelt von Preetam Shenoy · Keine Bots · Keine Cloud · Keine Abos</value></data>
 </root>

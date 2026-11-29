@@ -24,11 +24,14 @@ public sealed partial class MainWindow : Window
     private readonly WhisperTranscriptionService _whisper = new();
     private readonly VaultDatabaseService _vault = new();
     private readonly StoreLicenseService _license = new();
-    private readonly GlobalHotkeyManager _hotkeys;
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly SemaphoreSlim _stopLock = new(1, 1);
 
     private bool _isPro;
+    private bool _preparing;
+    private string? _modelPath;
+    private (string? Remote, string? Me)? _pendingAudio;
+    private int _pendingDuration;
     private string? _activeSessionDir;
     private DateTime _sessionStartUtc;
     private string _activeTitle = AppStrings.UntitledMeeting;
@@ -40,14 +43,19 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         Title = AppStrings.WindowTitle;
-        var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        WindowPrivacyHelper.SetHiddenFromScreenShare(hwnd, hidden: true);
-
-        _hotkeys = new GlobalHotkeyManager(hwnd);
-        _hotkeys.HotkeyPressed += OnGlobalHotkey;
+        AppWindow.Closing += (_, e) =>
+        {
+            if (_purchaseInProgress || _preparing || _audio.IsRecording || _stopLock.CurrentCount == 0)
+                e.Cancel = true;
+        };
+        _audio.CaptureInterrupted += () => DispatcherQueue.TryEnqueue(() =>
+        {
+            if (_audio.IsRecording && _stopLock.CurrentCount != 0)
+                _ = StopAndTranscribeAsync(interrupted: true);
+        });
 
         _timer.Tick += Timer_Tick;
-        Closed += (_, _) => { _timer.Stop(); _hotkeys.Dispose(); _audio.Dispose(); _stopLock.Dispose(); };
+        Closed += (_, _) => { _timer.Stop(); _audio.Dispose(); _stopLock.Dispose(); };
 
         _ = InitializeStateAsync();
     }
@@ -56,8 +64,8 @@ public sealed partial class MainWindow : Window
     {
         try
         {
-            _isPro = await _license.IsProUnlockedAsync();
-            if (_isPro) UnlockProButton.Visibility = Visibility.Collapsed;
+            _isPro = await _license.IsProUnlockedAsync(WinRT.Interop.WindowNative.GetWindowHandle(this));
+            if (_isPro || !_license.IsConfigured) UnlockProButton.Visibility = Visibility.Collapsed;
             RefreshVaultList();
         }
         catch (Exception ex)
@@ -66,20 +74,10 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void OnGlobalHotkey(int hotkeyId)
-    {
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            if (hotkeyId == GlobalHotkeyManager.HotkeyToggleRecord) RecordButton_Click(this, new RoutedEventArgs());
-            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinDecision) AddLivePin(AppStrings.TagDecision);
-            else if (hotkeyId == GlobalHotkeyManager.HotkeyPinAction) AddLivePin(AppStrings.TagAction);
-        });
-    }
-
     private void Timer_Tick(object? sender, object e)
     {
         var elapsed = DateTime.UtcNow - _sessionStartUtc;
-        var elapsedStr = elapsed.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
+        var elapsedStr = elapsed.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture);
         if (FreeTierPolicy.ShouldShowLimitWarning(_isPro, elapsed))
         {
             StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusRecordingLimitWarningFormat), elapsedStr);
@@ -98,10 +96,44 @@ public sealed partial class MainWindow : Window
 
     private async void RecordButton_Click(object sender, RoutedEventArgs e)
     {
+        if (_purchaseInProgress || _preparing || _stopLock.CurrentCount == 0) return;
         try
         {
+            if (_pendingAudio != null)
+            {
+                await StopAndTranscribeAsync();
+                return;
+            }
+
             if (!_audio.IsRecording)
             {
+                _preparing = true;
+                RecordButton.IsEnabled = false;
+                var consent = new ContentDialog
+                {
+                    XamlRoot = RecordButton.XamlRoot,
+                    Title = "Before recording",
+                    Content = "QuietLog captures your microphone and system audio. Notify everyone and obtain any required consent before you start.",
+                    PrimaryButtonText = "Continue",
+                    CloseButtonText = "Cancel"
+                };
+                try
+                {
+                    if (await consent.ShowAsync() != ContentDialogResult.Primary) return;
+                    var profile = ModelPicker.SelectedIndex switch
+                    {
+                        0 => LocalModelProfile.FastTiny,
+                        2 => LocalModelProfile.AccurateSmall,
+                        _ => LocalModelProfile.BalancedBase
+                    };
+                    _modelPath = await _whisper.EnsureModelAsync(profile,
+                        new Progress<string>(message => StatusText.Text = message));
+                }
+                finally
+                {
+                    _preparing = false;
+                    RecordButton.IsEnabled = true;
+                }
                 _livePins.Clear();
                 _sessionStartUtc = DateTime.UtcNow;
                 _recordingTitle = AppStrings.Format(
@@ -109,7 +141,7 @@ public sealed partial class MainWindow : Window
                     _sessionStartUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
                 _activeTitle = _recordingTitle;
                 var appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-                _activeSessionDir = Path.Combine(appData, "QuietLog", "Sessions", _sessionStartUtc.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture));
+                _activeSessionDir = Path.Combine(appData, "QuietLog", "Sessions", _sessionStartUtc.ToString("yyyyMMdd_HHmmss_fffffff", CultureInfo.InvariantCulture));
 
                 _audio.StartSession(_activeSessionDir);
                 _timer.Start();
@@ -127,30 +159,25 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private async Task StopAndTranscribeAsync()
+    private async Task StopAndTranscribeAsync(bool interrupted = false)
     {
         if (!await _stopLock.WaitAsync(0)) return;
         try
         {
-            if (!_audio.IsRecording) return;
+            if (!_audio.IsRecording && _pendingAudio == null) return;
             _timer.Stop();
             RecordButton.IsEnabled = false;
             StatusText.Text = AppStrings.StatusPreparingWhisper;
 
             var sessionDir = _activeSessionDir!;
             var recordingTitle = _recordingTitle;
-            var (remote16k, me16k) = await Task.Run(() => _audio.StopAndResample(sessionDir));
-            var durationSec = (int)(DateTime.UtcNow - _sessionStartUtc).TotalSeconds;
-
-            var profile = ModelPicker.SelectedIndex switch
+            if (_pendingAudio == null)
             {
-                0 => LocalModelProfile.FastTiny,
-                2 => LocalModelProfile.AccurateSmall,
-                _ => LocalModelProfile.BalancedBase
-            };
-
-            var progress = new Progress<string>(msg => StatusText.Text = msg);
-            var modelPath = await _whisper.EnsureModelAsync(profile, progress);
+                _pendingDuration = (int)(DateTime.UtcNow - _sessionStartUtc).TotalSeconds;
+                _pendingAudio = await Task.Run(() => _audio.StopAndResample(sessionDir));
+            }
+            var (remote16k, me16k) = _pendingAudio.Value;
+            var modelPath = _modelPath!;
 
             StatusText.Text = AppStrings.StatusTranscribing;
             var remoteSegs = remote16k != null
@@ -162,11 +189,20 @@ public sealed partial class MainWindow : Window
 
             _activeTitle = recordingTitle;
             _currentSegments = FreeTierPolicy.MergeChronologically(_livePins, remoteSegs, meSegs);
-            _vault.SaveMeeting(_activeTitle, durationSec, _currentSegments);
+            _vault.SaveMeeting(_activeTitle, _pendingDuration, _currentSegments);
+            _pendingAudio = null;
+            foreach (var path in new[] { remote16k, me16k })
+            {
+                try { if (path != null) File.Delete(path); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
             TranscriptBox.Text = ExportService.BuildMarkdown(_activeTitle, _currentSegments);
             RefreshVaultList();
 
-            StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusSavedLocallyFormat), _currentSegments.Count);
+            StatusText.Text = interrupted
+                ? "Audio capture was interrupted. The partial meeting was saved."
+                : AppStrings.Format(nameof(AppStrings.StatusSavedLocallyFormat), _currentSegments.Count);
         }
         catch (Exception ex)
         {
@@ -174,7 +210,7 @@ public sealed partial class MainWindow : Window
         }
         finally
         {
-            RecordButton.Content = AppStrings.ButtonStartRecording;
+            RecordButton.Content = _pendingAudio != null ? "Retry transcription" : AppStrings.ButtonStartRecording;
             RecordButton.IsEnabled = true;
             _stopLock.Release();
         }
@@ -182,8 +218,9 @@ public sealed partial class MainWindow : Window
 
     private void AddLivePin(string tag)
     {
-        var elapsed = _audio.IsRecording ? DateTime.UtcNow - _sessionStartUtc : TimeSpan.Zero;
-        var elapsedStr = elapsed.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
+        if (!_audio.IsRecording || _stopLock.CurrentCount == 0) return;
+        var elapsed = DateTime.UtcNow - _sessionStartUtc;
+        var elapsedStr = elapsed.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture);
         _livePins.Add(new TranscriptSegment(
             elapsed,
             elapsed,
@@ -247,7 +284,7 @@ public sealed partial class MainWindow : Window
     {
         try
         {
-            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = AppStrings.StatusDocxProRequired; return; }
+            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { UnlockProButton_Click(sender, e); return; }
             if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToExport; return; }
             var path = await PickSavePathAsync(".docx", AppStrings.FileTypeWordDocument);
             if (path == null) return;
@@ -261,7 +298,7 @@ public sealed partial class MainWindow : Window
     {
         try
         {
-            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { StatusText.Text = AppStrings.StatusSrtProRequired; return; }
+            if (!FreeTierPolicy.CanExportDocxOrSrt(_isPro)) { UnlockProButton_Click(sender, e); return; }
             if (_currentSegments.Count == 0) { StatusText.Text = AppStrings.StatusNothingToExport; return; }
             var path = await PickSavePathAsync(".srt", AppStrings.FileTypeSubRip);
             if (path == null) return;
@@ -279,8 +316,17 @@ public sealed partial class MainWindow : Window
             : AppStrings.StatusClipboardBusy;
     }
 
+    private bool _purchaseInProgress;
+
     private async void UnlockProButton_Click(object sender, RoutedEventArgs e)
     {
+        if (_purchaseInProgress || _preparing || _audio.IsRecording || _stopLock.CurrentCount == 0) return;
+        if (!_license.IsConfigured)
+        {
+            StatusText.Text = "Pro is unavailable in this build.";
+            return;
+        }
+        _purchaseInProgress = true;
         try
         {
             var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
@@ -292,6 +338,7 @@ public sealed partial class MainWindow : Window
             }
         }
         catch (Exception ex) { StatusText.Text = AppStrings.Format(nameof(AppStrings.StatusPurchaseErrorFormat), ex.Message); }
+        finally { _purchaseInProgress = false; }
     }
 
     private async Task<string?> PickSavePathAsync(string ext, string label)

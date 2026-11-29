@@ -15,7 +15,7 @@
   <data name="VaultHeading.Text" xml:space="preserve"><value>Bóveda local de reuniones</value></data>
   <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Buscar en todas las reuniones (Pro)...</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Desbloquear Pro (Pago único)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>Iniciar grabación (Ctrl+Shift+R)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>Iniciar grabación</value></data>
   <data name="PinDecisionButton.Content" xml:space="preserve"><value>Fijar [Decisión]</value></data>
   <data name="PinActionButton.Content" xml:space="preserve"><value>Fijar [Acción]</value></data>
   <data name="CopyConsentButton.Content" xml:space="preserve"><value>Copiar aviso</value></data>
@@ -29,6 +29,6 @@
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>Exportar .docx (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>Exportar .srt (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>Copiar prompt IA</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Pulsa Ctrl+Shift+R durante cualquier llamada de Zoom, Teams o Google Meet. El audio permanece 100% en tu PC.</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>La transcripción aparecerá aquí.</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Desarrollado independientemente por Preetam Shenoy · Sin bots · Sin nube · Sin suscripciones</value></data>
 </root>

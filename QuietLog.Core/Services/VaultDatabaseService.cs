@@ -120,7 +120,7 @@ public sealed class VaultDatabaseService
 
         if (safeQuery == null)
         {
-            cmd.CommandText = "SELECT Id, Title, CreatedUtc, DurationSeconds FROM Meetings ORDER BY Id DESC LIMIT 50;";
+            cmd.CommandText = "SELECT Id, Title, CreatedUtc, DurationSeconds FROM Meetings ORDER BY Id DESC;";
         }
         else
         {
@@ -130,8 +130,7 @@ public sealed class VaultDatabaseService
                 JOIN Segments s ON s.Id = f.rowid
                 JOIN Meetings m ON m.Id = s.MeetingId
                 WHERE SegmentsFts MATCH $q
-                ORDER BY m.Id DESC
-                LIMIT 50;
+                ORDER BY m.Id DESC;
                 """;
             cmd.Parameters.AddWithValue("$q", safeQuery);
         }

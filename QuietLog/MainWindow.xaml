@@ -35,7 +35,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" Grid.Row="3" HorizontalAlignment="Stretch" Content="Unlock Pro ($2.99 Once)" Style="{StaticResource AccentButtonStyle}" Click="UnlockProButton_Click" />
+            <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" Grid.Row="3" HorizontalAlignment="Stretch" Content="Unlock Pro (one-time purchase)" Style="{StaticResource AccentButtonStyle}" Click="UnlockProButton_Click" />
         </Grid>
 
         <Grid Grid.Column="1" Padding="24" RowSpacing="16">
@@ -48,7 +48,7 @@
 
             <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                    <Button x:Name="RecordButton" x:Uid="RecordButton" Content="Start Recording (Ctrl+Shift+R)" Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click" />
+                    <Button x:Name="RecordButton" x:Uid="RecordButton" Content="Start Recording" Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click" />
                     <Button x:Uid="PinDecisionButton" Content="Pin [Decision]" Click="PinDecision_Click" />
                     <Button x:Uid="PinActionButton" Content="Pin [Action]" Click="PinAction_Click" />
                     <Button x:Uid="CopyConsentButton" Content="Copy Consent" Click="Consent_Click" />
@@ -57,7 +57,7 @@
                         <ComboBoxItem x:Uid="ModelBalancedItem" Content="Balanced (Base · 142 MB)" />
                         <ComboBoxItem x:Uid="ModelAccurateItem" Content="Accurate (Small · 466 MB)" />
                     </ComboBox>
-                    <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" IsOn="True" OnContent="Hidden on Share" OffContent="Visible" Toggled="HideFromShareToggle_Toggled" />
+                    <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" IsOn="False" OnContent="Hidden on Share" OffContent="Visible" Toggled="HideFromShareToggle_Toggled" />
                 </StackPanel>
             </ScrollViewer>
 
@@ -76,13 +76,13 @@
             </Grid>
 
             <TextBox
-                x:Name="TranscriptBox"
+                x:Name="TranscriptBox" IsReadOnly="True"
                 x:Uid="TranscriptBox"
                 Grid.Row="2"
                 AcceptsReturn="True"
                 TextWrapping="Wrap"
                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                PlaceholderText="Press Ctrl+Shift+R during any Zoom, Teams, or Google Meet call. Audio stays 100% on your PC." />
+                PlaceholderText="Your transcript appears here." />
 
             <TextBlock
                 x:Uid="FooterText"

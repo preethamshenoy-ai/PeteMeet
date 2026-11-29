@@ -15,7 +15,7 @@
   <data name="VaultHeading.Text" xml:space="preserve"><value>स्थानीय मीटिंग वॉल्ट</value></data>
   <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>सभी मीटिंग खोजें (Pro)...</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro अनलॉक करें (एकमुश्त)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें (Ctrl+Shift+R)</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
   <data name="PinDecisionButton.Content" xml:space="preserve"><value>पिन [निर्णय]</value></data>
   <data name="PinActionButton.Content" xml:space="preserve"><value>पिन [कार्य]</value></data>
   <data name="CopyConsentButton.Content" xml:space="preserve"><value>सहमति कॉपी करें</value></data>
@@ -29,6 +29,6 @@
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>निर्यात .docx (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>निर्यात .srt (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>AI प्रॉम्प्ट कॉपी करें</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>किसी भी Zoom, Teams या Google Meet कॉल के दौरान Ctrl+Shift+R दबाएं। ऑडियो 100% आपके पीसी पर रहता है।</value></data>
+  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>आपका प्रतिलेख यहाँ दिखाई देगा।</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · प्रीतम शेनॉय द्वारा स्वतंत्र रूप से निर्मित · कोई बॉट नहीं · कोई क्लाउड नहीं · कोई सदस्यता नहीं</value></data>
 </root>

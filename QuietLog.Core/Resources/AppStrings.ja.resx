@@ -54,8 +54,8 @@
   <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) エクスポートには QuietLog Pro が必要です。</value></data>
   <data name="StatusSrtProRequired" xml:space="preserve"><value>字幕 (.srt) エクスポートには QuietLog Pro が必要です。</value></data>
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro が有効になりました — ありがとうございます！</value></data>
-  <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始 (Ctrl+Shift+R)</value></data>
-  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし (Ctrl+Shift+R)</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>お知らせ: 個人メモ用に PC 上でローカル・オフライン録音を行っています（ボットなし、クラウド送信なし）。一時停止をご希望の場合はお知らせください。</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word 文書</value></data>
