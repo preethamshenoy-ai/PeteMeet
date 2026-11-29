@@ -11,7 +11,7 @@
 - The Stop button and the free-tier timer share a guard against concurrent transcription.
 - The xUnit suite covers search, export, free-tier enforcement, localization, and audio track writing.
 
-See [PROGRESS.md](PROGRESS.md) for verification results and remaining release work.
+See [PROGRESS.md](PROGRESS.md) for verification results and remaining release work, and [STORE-UPLOAD-PROCEDURE.md](STORE-UPLOAD-PROCEDURE.md) for the step-by-step Partner Center submission, which another assistant can follow on its own.
 
 ## Run Tests & Build on Windows
 ```powershell

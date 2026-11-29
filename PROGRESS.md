@@ -24,6 +24,8 @@ The Store-readiness changes are in PR #1 for review. Local verification produced
 
 ### Remaining work
 
+The full submission steps, including the Partner Center values to record and a handoff prompt for another assistant, are in [STORE-UPLOAD-PROCEDURE.md](STORE-UPLOAD-PROCEDURE.md). The manifest identity is still a placeholder (`CN=PreetamShenoy`) and must be replaced with the Partner Center values before any package can be uploaded. Store packages are built as plain unsigned `.msix` files, because `UapAppxPackageBuildMode=StoreUpload` fails with the `dotnet` command.
+
 - [ ] Review and merge PR #1.
 - [ ] Associate the app with Partner Center, configure the durable add-on with the real Store ID, and publish the completed privacy policy URL.
 - [ ] Build the Store submission bundle and verify signed installations on clean x64 and ARM64 PCs. Test initial model download, offline transcription, audio-device interruption, the free-tier limit, Pro purchase and restoration, and run the Windows App Certification Kit.
