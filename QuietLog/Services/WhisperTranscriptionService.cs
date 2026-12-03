@@ -5,6 +5,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
+using QuietLog.Core.Audio;
 using QuietLog.Core.Models;
 using Whisper.net;
 using Whisper.net.Ggml;
@@ -166,21 +167,42 @@ public sealed class WhisperTranscriptionService
             break;
         }
 
+        // Long silences make Whisper drop speech, mistime lines and invent text, so it transcribes
+        // the track with those silences shortened, and the times are mapped back to the track.
         var results = new List<TranscriptSegment>();
+        var track = CondensedTrack.Read(wav16kPath);
+        if (track == null) return results;
+
         using var factory = WhisperFactory.FromPath(modelPath);
+        var spokenLanguage = DetectSpokenLanguage(factory, track.Samples, language);
         using var processor = factory.CreateBuilder()
-            .WithLanguage(language)
+            .WithLanguage(spokenLanguage)
             .Build();
 
-        await using var stream = File.OpenRead(wav16kPath);
-        await foreach (var seg in processor.ProcessAsync(stream, ct).ConfigureAwait(false))
+        await foreach (var seg in processor.ProcessAsync(track.Samples, ct).ConfigureAwait(false))
         {
             var text = seg.Text?.Trim();
             if (string.IsNullOrEmpty(text) || IsNonSpeechMarker(text)) continue;
-            results.Add(new TranscriptSegment(seg.Start, seg.End, speakerLabel, text, SpeakerId: speakerId));
+            var (start, end) = track.ToTrackSpan(seg.Start, seg.End);
+            results.Add(new TranscriptSegment(start, end, speakerLabel, text, SpeakerId: speakerId));
         }
         return results;
     }, ct);
+
+    /// <summary>
+    /// Whisper's "auto" setting detects the language once, from the first 30 seconds it is given,
+    /// which can be silence or noise. Detect it instead from where the track first holds speech-level sound.
+    /// </summary>
+    private static string DetectSpokenLanguage(WhisperFactory factory, float[] samples, string language)
+    {
+        if (!string.Equals(language, "auto", StringComparison.OrdinalIgnoreCase)) return language;
+        var window = LanguageDetectionWindow.Select(samples);
+        if (window == null || window.Length == 0) return language;
+
+        using var detector = factory.CreateBuilder().WithLanguage("auto").Build();
+        var detected = detector.DetectLanguage(window);
+        return string.IsNullOrWhiteSpace(detected) ? language : detected;
+    }
 
     private static bool IsNonSpeechMarker(string text) => text.Equals("[BLANK_AUDIO]", StringComparison.OrdinalIgnoreCase) ||
         text.Equals("[NO_SPEECH]", StringComparison.OrdinalIgnoreCase) || text.Equals("<|nospeech|>", StringComparison.OrdinalIgnoreCase);

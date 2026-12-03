@@ -40,5 +40,8 @@
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
     <PackageReference Include="Whisper.net" Version="1.7.4" />
     <PackageReference Include="Whisper.net.Runtime" Version="1.7.4" />
+    <!-- Whisper.net refuses the default CPU runtime on processors without AVX/AVX2/FMA (many Celeron and
+         Pentium Silver laptops); this runtime is its fallback, so transcription still works there. -->
+    <PackageReference Include="Whisper.net.Runtime.NoAvx" Version="1.7.4" />
   </ItemGroup>
 </Project>

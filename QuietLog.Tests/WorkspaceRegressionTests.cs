@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO.Compression;
+using System.Text;
 using System.Xml.Linq;
 using Microsoft.Data.Sqlite;
 using NAudio.Wave;
@@ -49,6 +50,50 @@ public sealed class WorkspaceRegressionTests : IDisposable
         Assert.Null(vault.GetMeeting(id));
         Assert.Empty(vault.GetMeetingSegments(id));
         Assert.Empty(vault.SearchMeetings("checklist"));
+    }
+
+    [Fact]
+    public void RemovedText_DoesNotRemainInTheVaultFile()
+    {
+        var path = Path.Combine(_root, "meetings.db");
+        var vault = new VaultDatabaseService(path);
+        vault.SaveMeeting("Weekly sync", 20, [Speech("Ordinary planning notes.", 1)]);
+        var id = vault.SaveMeeting("Zanzibarquill review", 30,
+            [Speech("The xylophagous budget is final.", 2), Speech("Quixotrell owns the follow up.", 5)]);
+        var edited = vault.GetMeetingSegments(id).Single(segment => segment.Text.StartsWith("Quixotrell", StringComparison.Ordinal));
+        Assert.True(FileContains(path, "quixotrell"));
+
+        Assert.True(vault.UpdateSegmentText(id, edited.Id, "Someone owns the follow up."));
+        Assert.True(vault.RenameMeeting(id, "Budget review"));
+        Assert.False(FileContains(path, "quixotrell"));
+        Assert.False(FileContains(path, "zanzibarquill"));
+
+        Assert.True(vault.DeleteMeeting(id));
+        Assert.False(FileContains(path, "xylophagous"));
+        Assert.Single(vault.SearchMeetings("planning"));
+    }
+
+    [Fact]
+    public void VersionOneVault_PurgesTextDeletedBeforeTheUpgrade()
+    {
+        var path = Path.Combine(_root, "meetings.db");
+        var vault = new VaultDatabaseService(path);
+        vault.SaveMeeting("Weekly sync", 20, [Speech("Ordinary planning notes.", 1)]);
+        var id = vault.SaveMeeting("Budget review", 30, [Speech("The xylophagous budget is final.", 2)]);
+
+        // A version 1 vault deleted rows without FTS5 secure-delete, which leaves the words in the index.
+        Execute(path, """
+            INSERT INTO MeetingLibraryFts(MeetingLibraryFts, rank) VALUES ('secure-delete', 0);
+            INSERT INTO TranscriptSearchFts(TranscriptSearchFts, rank) VALUES ('secure-delete', 0);
+            """);
+        Assert.True(vault.DeleteMeeting(id));
+        Execute(path, "PRAGMA user_version = 1;");
+        Assert.True(FileContains(path, "xylophagous"));
+
+        var upgraded = new VaultDatabaseService(path);
+        Assert.False(FileContains(path, "xylophagous"));
+        Assert.Single(upgraded.SearchMeetings("planning"));
+        Assert.Empty(upgraded.SearchMeetings("xylophagous"));
     }
 
     [Fact]
@@ -163,6 +208,21 @@ public sealed class WorkspaceRegressionTests : IDisposable
     }
 
     private VaultDatabaseService CreateVault() => new(Path.Combine(_root, "meetings.db"));
+
+    private static void Execute(string path, string sql)
+    {
+        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path }.ToString());
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+
+    private static bool FileContains(string path, string word)
+    {
+        SqliteConnection.ClearAllPools();
+        return Encoding.Latin1.GetString(File.ReadAllBytes(path)).Contains(word, StringComparison.OrdinalIgnoreCase);
+    }
 
     private static TranscriptSegment Speech(string text, int start) =>
         new(TimeSpan.FromSeconds(start), TimeSpan.FromSeconds(start + 2), "Remote", text, SpeakerId: TranscriptSpeaker.Remote);

@@ -8,7 +8,7 @@ namespace QuietLog.Core.Services;
 
 public sealed class VaultDatabaseService
 {
-    private const int SchemaVersion = 1;
+    private const int SchemaVersion = 2;
     private const int MaxPageSize = 200;
     private const string MeetingColumns = "m.Id, m.Title, COALESCE(m.CapturedUtc, m.CreatedUtc), m.DurationSeconds, m.CaptureWarnings";
     private const string SegmentColumns = "Id, StartSec, EndSec, Speaker, Content, Tag, SpeakerId, PinId";
@@ -42,6 +42,27 @@ public sealed class VaultDatabaseService
         if (existingVersion > SchemaVersion)
             throw new InvalidDataException("This vault was created by a newer version of QuietLog.");
 
+        if (existingVersion < 1)
+            CreateVersionOne(connection, transaction, command);
+
+        // Version 2: FTS5 normally keeps a deleted or edited row's words in its index until a later
+        // merge, so a deleted meeting or corrected line could still be read from the vault file.
+        // Secure-delete removes them at once; optimize purges what earlier versions left behind.
+        command.CommandText = """
+            INSERT INTO MeetingLibraryFts(MeetingLibraryFts, rank) VALUES ('secure-delete', 1);
+            INSERT INTO TranscriptSearchFts(TranscriptSearchFts, rank) VALUES ('secure-delete', 1);
+            INSERT INTO MeetingLibraryFts(MeetingLibraryFts) VALUES ('optimize');
+            INSERT INTO TranscriptSearchFts(TranscriptSearchFts) VALUES ('optimize');
+            """;
+        command.ExecuteNonQuery();
+
+        command.CommandText = $"PRAGMA user_version = {SchemaVersion};";
+        command.ExecuteNonQuery();
+        transaction.Commit();
+    }
+
+    private static void CreateVersionOne(SqliteConnection connection, SqliteTransaction transaction, SqliteCommand command)
+    {
         // Create the original schema for new vaults, then migrate both new and existing vaults
         // in the same transaction as the search index backfill.
         command.CommandText = """
@@ -95,10 +116,6 @@ public sealed class VaultDatabaseService
                 IndexSegment(connection, transaction, meeting.Id, segment);
             IndexMeeting(connection, transaction, meeting.Id, meeting.Title, segments);
         }
-
-        command.CommandText = $"PRAGMA user_version = {SchemaVersion};";
-        command.ExecuteNonQuery();
-        transaction.Commit();
     }
 
     public long SaveMeeting(
