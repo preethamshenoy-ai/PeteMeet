@@ -12,8 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="VaultHeading.Text" xml:space="preserve"><value>Ihre Meetings</value></data>
-  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Meetings durchsuchen (Pro)</value></data>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>Besprechungen</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Besprechungen suchen</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro kaufen</value></data>
   <data name="ModelFastItem.Content" xml:space="preserve"><value>Schnell (Tiny · 75 MB)</value></data>
   <data name="ModelBalancedItem.Content" xml:space="preserve"><value>Ausgewogen (Base · 142 MB)</value></data>
@@ -21,35 +21,53 @@
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Ein</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Aus</value></data>
   <data name="StatusText.Text" xml:space="preserve"><value>Bereit</value></data>
-  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Unabhängig entwickelt von Preetam Shenoy · Keine Bots · Keine Cloud · Keine Abos</value></data>
-  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>QuietLog bei Bildschirmfreigabe ausblenden</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>QuietLog bei unterstützter Bildschirmfreigabe ausblenden</value></data>
   <data name="NewRecordingLabel.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
   <data name="RecordHeading.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
   <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>Ihre Aufnahmen erscheinen hier.</value></data>
   <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
-  <data name="ProCardBody.Text" xml:space="preserve"><value>Ohne 20-Minuten-Limit aufnehmen, alle Meetings durchsuchen und nach Word und als Untertitel exportieren. Einmaliger Kauf.</value></data>
+  <data name="ProCardBody.Text" xml:space="preserve"><value>Längere Aufnahmen, Bibliothekssuche und weitere Exportformate.</value></data>
   <data name="RecordSubheading.Text" xml:space="preserve"><value>Audio und Transkripte bleiben auf diesem PC.</value></data>
   <data name="ModelCardTitle.Text" xml:space="preserve"><value>Sprachmodell</value></data>
-  <data name="DownloadModelButton.Content" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="DownloadModelButton.Content" xml:space="preserve"><value>Sprachmodell herunterladen</value></data>
   <data name="CancelDownloadButton.Content" xml:space="preserve"><value>Abbrechen</value></data>
-  <data name="RecordButtonLabel.Text" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="RecordHint.Text" xml:space="preserve"><value>Verfügbar, sobald das Sprachmodell bereit ist</value></data>
   <data name="RecordingBadge.Text" xml:space="preserve"><value>Aufnahme läuft</value></data>
-  <data name="MeLevelLabel.Text" xml:space="preserve"><value>Ich</value></data>
-  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>Remote</value></data>
-  <data name="PinDecisionLabel.Text" xml:space="preserve"><value>Entscheidung anheften</value></data>
-  <data name="PinActionLabel.Text" xml:space="preserve"><value>Aufgabe anheften</value></data>
-  <data name="StopLabel.Text" xml:space="preserve"><value>Beenden und transkribieren</value></data>
-  <data name="LivePinsHeading.Text" xml:space="preserve"><value>Bisher angeheftet</value></data>
-  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>Angeheftete Punkte erscheinen hier.</value></data>
-  <data name="RecordingNote.Text" xml:space="preserve"><value>Das Transkript wird nach dem Beenden auf diesem PC erstellt.</value></data>
+  <data name="MeLevelLabel.Text" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>Systemaudio</value></data>
+  <data name="LivePinsHeading.Text" xml:space="preserve"><value>Markierte Momente</value></data>
+  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>Markieren Sie Entscheidungen oder Aufgaben für den Überblick.</value></data>
   <data name="RetryButton.Content" xml:space="preserve"><value>Transkription wiederholen</value></data>
-  <data name="CopyConsentLabel.Text" xml:space="preserve"><value>Einwilligungshinweis kopieren</value></data>
-  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>KI-Prompt kopieren</value></data>
-  <data name="ExportLabel.Text" xml:space="preserve"><value>Exportieren</value></data>
+  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>Transkript für externe KI kopieren</value></data>
   <data name="ExportMdItem.Text" xml:space="preserve"><value>Markdown (.md)</value></data>
   <data name="ExportDocxItem.Text" xml:space="preserve"><value>Word (.docx) · Pro</value></data>
   <data name="ExportSrtItem.Text" xml:space="preserve"><value>Untertitel (.srt) · Pro</value></data>
   <data name="TranscriptTab.Text" xml:space="preserve"><value>Transkript</value></data>
-  <data name="HighlightsTab.Text" xml:space="preserve"><value>Wichtige Punkte</value></data>
+  <data name="HighlightsTab.Text" xml:space="preserve"><value>Überblick</value></data>
+  <data name="VaultMoreButton.Content" xml:space="preserve"><value>Weitere Besprechungen laden</value></data>
+  <data name="VaultRetryButton.Content" xml:space="preserve"><value>Bibliothek erneut öffnen</value></data>
+  <data name="RecoveryNoticeButton.Content" xml:space="preserve"><value>Aufnahme wiederherstellen</value></data>
+  <data name="RestoreProButton.Content" xml:space="preserve"><value>Kauf wiederherstellen</value></data>
+  <data name="RecordingSettings.Header" xml:space="preserve"><value>Aufnahmeeinstellungen</value></data>
+  <data name="ModelPicker.Header" xml:space="preserve"><value>Qualität des Sprachmodells</value></data>
+  <data name="AudioSourcesHeading.Text" xml:space="preserve"><value>Audioquellen</value></data>
+  <data name="RecoveryModelPicker.Header" xml:space="preserve"><value>Sprachmodell für Wiederherstellung</value></data>
+  <data name="RecoveryDownloadButton.Content" xml:space="preserve"><value>Modell herunterladen</value></data>
+  <data name="RecoveryRepairButton.Content" xml:space="preserve"><value>Modell ersetzen</value></data>
+  <data name="RecoveryCancelDownloadButton.Content" xml:space="preserve"><value>Download abbrechen</value></data>
+  <data name="DeferRecoveryButton.Content" xml:space="preserve"><value>Später wiederherstellen</value></data>
+  <data name="DiscardRecoveryButton.Content" xml:space="preserve"><value>Aufnahme verwerfen</value></data>
+  <data name="RenameMeetingItem.Text" xml:space="preserve"><value>Besprechung umbenennen</value></data>
+  <data name="DeleteMeetingItem.Text" xml:space="preserve"><value>Besprechung löschen</value></data>
+  <data name="TranscriptSearchBox.PlaceholderText" xml:space="preserve"><value>Im Transkript suchen</value></data>
+  <data name="EditTranscriptButton.Content" xml:space="preserve"><value>Ausgewählte Zeile bearbeiten</value></data>
+  <data name="CopyExcerptButton.Content" xml:space="preserve"><value>Auszug kopieren</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>Aufnahme starten</value></data>
+  <data name="PinDecisionButton.Content" xml:space="preserve"><value>Entscheidung anheften</value></data>
+  <data name="PinActionButton.Content" xml:space="preserve"><value>Aufgabe anheften</value></data>
+  <data name="StopButton.Content" xml:space="preserve"><value>Beenden und transkribieren</value></data>
+  <data name="ExportButton.Content" xml:space="preserve"><value>Exportieren</value></data>
+  <data name="RecoveryFastItem.Content" xml:space="preserve"><value>Schnell (Tiny · 75 MB)</value></data>
+  <data name="RecoveryBalancedItem.Content" xml:space="preserve"><value>Ausgewogen (Base · 142 MB)</value></data>
+  <data name="RecoveryAccurateItem.Content" xml:space="preserve"><value>Präzise (Small · 466 MB)</value></data>
 </root>

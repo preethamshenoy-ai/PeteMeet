@@ -12,7 +12,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="WindowTitle" xml:space="preserve"><value>QuietLog — प्रीतम शेनॉय द्वारा ऑफ़लाइन मीटिंग नोट्स</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>QuietLog</value></data>
   <data name="UntitledMeeting" xml:space="preserve"><value>शीर्षकहीन मीटिंग</value></data>
   <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>मीटिंग {0}</value></data>
   <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-मीटिंग</value></data>
@@ -58,10 +58,10 @@
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>रोकें और प्रतिलेखन करें</value></data>
   <data name="ButtonRetryTranscription" xml:space="preserve"><value>प्रतिलेखन फिर से करें</value></data>
   <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>रिकॉर्डिंग से पहले</value></data>
-  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>QuietLog आपके माइक्रोफ़ोन और सिस्टम ऑडियो को रिकॉर्ड करता है। शुरू करने से पहले सभी को सूचित करें और आवश्यक सहमति लें।</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>रिकॉर्ड करने के लिए ऑडियो चुनें। शुरू करने से पहले सभी को बताएँ और आवश्यक सहमति लें।</value></data>
   <data name="DialogContinue" xml:space="preserve"><value>जारी रखें</value></data>
   <data name="DialogCancel" xml:space="preserve"><value>रद्द करें</value></data>
-  <data name="ConsentNoticeText" xml:space="preserve"><value>नोट: मैं व्यक्तिगत संदर्भ के लिए अपने पीसी पर स्थानीय ऑफ़लाइन नोट्स रिकॉर्ड कर रहा हूँ (कोई बॉट नहीं, कोई क्लाउड अपलोड नहीं)। यदि आप चाहें तो मैं रोक सकता हूँ।</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>मैं इस मीटिंग को QuietLog से रिकॉर्ड कर रहा हूँ। रिकॉर्डिंग और ट्रांसक्रिप्ट मेरे पीसी पर रहते हैं। अगर आप चाहते हैं कि मैं रिकॉर्डिंग रोकूँ, तो मुझे बताइए।</value></data>
   <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>ऑडियो कैप्चर बाधित हुआ। आंशिक मीटिंग स्थानीय रूप से सहेजी गई।</value></data>
   <data name="StatusProUnavailable" xml:space="preserve"><value>इस बिल्ड में Pro उपलब्ध नहीं है।</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
@@ -89,4 +89,68 @@
   <data name="MeetingNoSpeech" xml:space="preserve"><value>इस रिकॉर्डिंग में कोई बोली नहीं मिली।</value></data>
   <data name="MeetingNoPins" xml:space="preserve"><value>इस मीटिंग में कोई पिन नहीं है। रिकॉर्ड करते समय निर्णय और कार्य पिन करें।</value></data>
   <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>QuietLog बंद करने से पहले रिकॉर्डिंग रोकें और ट्रांसक्रिप्ट बनने तक प्रतीक्षा करें।</value></data>
+  <data name="AudioCleanupDeferred" xml:space="preserve"><value>मीटिंग सहेजी गई। QuietLog अगली बार अस्थायी ऑडियो हटाने की फिर कोशिश करेगा।</value></data>
+  <data name="CaptureSourceUnavailable" xml:space="preserve"><value>उपलब्ध नहीं</value></data>
+  <data name="CopyAction" xml:space="preserve"><value>कॉपी करें</value></data>
+  <data name="CopyConsentNote" xml:space="preserve"><value>सहमति संदेश कॉपी करें</value></data>
+  <data name="DeleteAction" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="DeleteMeetingTitle" xml:space="preserve"><value>मीटिंग हटाएँ?</value></data>
+  <data name="DeleteMeetingBodyFormat" xml:space="preserve"><value>लाइब्रेरी से “{0}” और उसका ट्रांसक्रिप्ट हटाएँ?</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>त्यागें</value></data>
+  <data name="DiscardRecordingBody" xml:space="preserve"><value>इस रिकॉर्डिंग का अस्थायी ऑडियो और सभी पिन हट जाएँगे।</value></data>
+  <data name="DiscardRecordingTitle" xml:space="preserve"><value>रिकॉर्डिंग त्यागें?</value></data>
+  <data name="EditTranscriptTitle" xml:space="preserve"><value>ट्रांसक्रिप्ट पंक्ति संपादित करें</value></data>
+  <data name="ExternalAiCopyBody" xml:space="preserve"><value>इसमें शीर्षक और ट्रांसक्रिप्ट है। दूसरे ऐप में कॉपी करने से पहले निजी जानकारी जाँचें या हटाएँ।</value></data>
+  <data name="ExternalAiCopyTitle" xml:space="preserve"><value>बाहरी AI के लिए ट्रांसक्रिप्ट की समीक्षा करें</value></data>
+  <data name="LicenseNotFound" xml:space="preserve"><value>इस Store खाते में QuietLog Pro की कोई सक्रिय खरीद नहीं मिली।</value></data>
+  <data name="MeetingActions" xml:space="preserve"><value>मीटिंग की कार्रवाइयाँ</value></data>
+  <data name="MeetingBrief" xml:space="preserve"><value>सार</value></data>
+  <data name="MeetingBriefEmpty" xml:space="preserve"><value>कोई निर्णय या कार्रवाई पिन नहीं हुई। कही गई बातें देखने के लिए ट्रांसक्रिप्ट खोलें।</value></data>
+  <data name="MeetingDeleted" xml:space="preserve"><value>मीटिंग लाइब्रेरी से हटा दी गई।</value></data>
+  <data name="MeetingInterrupted" xml:space="preserve"><value>रिकॉर्डिंग बीच में रुकी। ट्रांसक्रिप्ट अधूरा हो सकता है।</value></data>
+  <data name="MeetingMissingMicrophone" xml:space="preserve"><value>माइक्रोफ़ोन से कोई भाषण ट्रांसक्राइब नहीं हुआ।</value></data>
+  <data name="MeetingMissingRemote" xml:space="preserve"><value>सिस्टम ऑडियो से कोई भाषण ट्रांसक्राइब नहीं हुआ।</value></data>
+  <data name="MeetingOpening" xml:space="preserve"><value>मीटिंग खुल रही है…</value></data>
+  <data name="MeetingRenamed" xml:space="preserve"><value>मीटिंग का नाम बदल दिया गया।</value></data>
+  <data name="MeetingSaved" xml:space="preserve"><value>मीटिंग इस पीसी पर सहेजी गई।</value></data>
+  <data name="MicrophoneSourceLabel" xml:space="preserve"><value>माइक्रोफ़ोन</value></data>
+  <data name="ModelRepairNeeded" xml:space="preserve"><value>इस स्पीच मॉडल को फिर डाउनलोड करें।</value></data>
+  <data name="ModelRequiredForRecording" xml:space="preserve"><value>रिकॉर्डिंग शुरू करने के लिए मॉडल एक बार डाउनलोड करें।</value></data>
+  <data name="NoAudioSignal" xml:space="preserve"><value>दोनों स्रोतों से आवाज़ का इंतज़ार है। Windows के ऑडियो डिवाइस जाँचें।</value></data>
+  <data name="NoCaptureDevices" xml:space="preserve"><value>रिकॉर्ड करने के लिए माइक्रोफ़ोन या ऑडियो आउटपुट डिवाइस कनेक्ट करें।</value></data>
+  <data name="NoMicrophoneSignal" xml:space="preserve"><value>अभी माइक्रोफ़ोन से सिग्नल नहीं है। माइक्रोफ़ोन और म्यूट सेटिंग जाँचें।</value></data>
+  <data name="NoNearbySpeech" xml:space="preserve"><value>इस पिन के पास कोई ट्रांसक्रिप्ट नहीं है।</value></data>
+  <data name="NoRecoverableAudio" xml:space="preserve"><value>QuietLog इस रिकॉर्डिंग से कोई ऑडियो नहीं पढ़ सका।</value></data>
+  <data name="NoSystemAudioSignal" xml:space="preserve"><value>अभी सिस्टम की आवाज़ नहीं है। जाँचें कि कॉल यहाँ दिख रहा आउटपुट उपयोग कर रही है।</value></data>
+  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>QuietLog बंद होने पर पिन खो सकता है। {0}</value></data>
+  <data name="ProcessingHeading" xml:space="preserve"><value>ट्रांसक्रिप्शन जारी है</value></data>
+  <data name="RecordingDeferred" xml:space="preserve"><value>रिकॉर्डिंग बाद में रिकवरी के लिए इस पीसी पर रखी गई है।</value></data>
+  <data name="RecordingDiscarded" xml:space="preserve"><value>रिकॉर्डिंग और अस्थायी ऑडियो हटा दिए गए।</value></data>
+  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>QuietLog अस्थायी ऑडियो नहीं हटा सका। {0}</value></data>
+  <data name="RecordingOnThisDevice" xml:space="preserve"><value>इस पीसी पर रिकॉर्डिंग जारी है</value></data>
+  <data name="RecordingRecovered" xml:space="preserve"><value>QuietLog को इस पीसी पर एक अधूरी रिकॉर्डिंग मिली।</value></data>
+  <data name="RecordingWithoutMicrophone" xml:space="preserve"><value>केवल सिस्टम ऑडियो रिकॉर्ड हो रहा है।</value></data>
+  <data name="RecordingWithoutSystemAudio" xml:space="preserve"><value>केवल माइक्रोफ़ोन रिकॉर्ड हो रहा है।</value></data>
+  <data name="RecordOutputOnly" xml:space="preserve"><value>केवल सिस्टम ऑडियो रिकॉर्ड करें</value></data>
+  <data name="RecoveryHeading" xml:space="preserve"><value>रिकॉर्डिंग रिकवरी</value></data>
+  <data name="RecoveryInUse" xml:space="preserve"><value>यह रिकॉर्डिंग किसी दूसरी विंडो में खुली है या हटा दी गई है।</value></data>
+  <data name="RecoveryModelReady" xml:space="preserve"><value>मॉडल तैयार है। ट्रांसक्रिप्शन की फिर कोशिश कर सकते हैं।</value></data>
+  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>QuietLog रिकवर करने योग्य रिकॉर्डिंग की जाँच नहीं कर सका। {0}</value></data>
+  <data name="RenameMeetingTitle" xml:space="preserve"><value>मीटिंग का नाम बदलें</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>सहेजें</value></data>
+  <data name="ScreenShareSettingFailed" xml:space="preserve"><value>Windows स्क्रीन शेयरिंग सेटिंग लागू नहीं कर सका।</value></data>
+  <data name="SkipAudioSource" xml:space="preserve"><value>इस स्रोत को रिकॉर्ड न करें</value></data>
+  <data name="SystemAudioSourceLabel" xml:space="preserve"><value>सिस्टम ऑडियो</value></data>
+  <data name="TranscriptExcerptCopied" xml:space="preserve"><value>ट्रांसक्रिप्ट का अंश कॉपी किया गया।</value></data>
+  <data name="TranscriptLineSaved" xml:space="preserve"><value>ट्रांसक्रिप्ट में सुधार सहेजा गया।</value></data>
+  <data name="TranscriptNoResults" xml:space="preserve"><value>आपकी खोज से कोई ट्रांसक्रिप्ट पंक्ति मेल नहीं खाती।</value></data>
+  <data name="TranscriptResultsFormat" xml:space="preserve"><value>मेल खाने वाली पंक्तियाँ: {0}</value></data>
+  <data name="VaultEmpty" xml:space="preserve"><value>आपकी पहली रिकॉर्डिंग यहाँ दिखेगी।</value></data>
+  <data name="VaultNoResults" xml:space="preserve"><value>आपकी खोज से कोई मीटिंग मेल नहीं खाती।</value></data>
+  <data name="VaultOpenFailed" xml:space="preserve"><value>स्थानीय मीटिंग लाइब्रेरी नहीं खुल सकी।</value></data>
+  <data name="VaultOperationFailedFormat" xml:space="preserve"><value>लाइब्रेरी यह काम पूरा नहीं कर सकी। {0}</value></data>
+  <data name="VaultRequiredForRecording" xml:space="preserve"><value>रिकॉर्डिंग शुरू करने से पहले स्थानीय लाइब्रेरी खोलें।</value></data>
+  <data name="VaultSearchPlaceholder" xml:space="preserve"><value>मीटिंग खोजें</value></data>
+  <data name="VaultChooseResult" xml:space="preserve"><value>नोट देखने के लिए मीटिंग चुनें।</value></data>
+  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>अगली बार खुलने पर QuietLog अस्थायी ऑडियो हटाने की फिर कोशिश करेगा।</value></data>
 </root>

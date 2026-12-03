@@ -25,21 +25,11 @@ public sealed class StoreLicenseService
     public async Task<bool> IsProUnlockedAsync(IntPtr windowHandle)
     {
         if (!IsConfigured) return false;
-        try
+        var license = await GetStoreContext(windowHandle).GetAppLicenseAsync();
+        foreach (var addOn in license.AddOnLicenses.Values)
         {
-            var license = await GetStoreContext(windowHandle).GetAppLicenseAsync();
-            foreach (var addOn in license.AddOnLicenses)
-            {
-                if (string.Equals(addOn.Value.SkuStoreId.Split('/')[0], StoreProAddonId, StringComparison.OrdinalIgnoreCase)
-                    && addOn.Value.IsActive)
-                {
-                    return true;
-                }
-            }
-        }
-        catch
-        {
-            // Local unpackaged debug run fallback
+            if (addOn.IsActive && string.Equals(addOn.SkuStoreId.Split('/')[0], StoreProAddonId, StringComparison.OrdinalIgnoreCase))
+                return true;
         }
         return false;
     }

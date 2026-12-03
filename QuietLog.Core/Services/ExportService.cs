@@ -31,12 +31,12 @@ public static class ExportService
         sb.AppendLine($"_{AppStrings.Format(uiCulture, nameof(AppStrings.MarkdownCaptureHeader), timestamp)}_");
         sb.AppendLine();
 
-        var pins = segments.Where(s => !string.IsNullOrEmpty(s.Tag)).ToList();
+        var pins = segments.Where(s => s.PinKind != TranscriptPin.None).ToList();
         if (pins.Count > 0)
         {
             sb.AppendLine($"## {AppStrings.Get(nameof(AppStrings.MarkdownPinsHeading), uiCulture)}");
             foreach (var p in pins)
-                sb.AppendLine($"- **[{FormatMinSec(p.Start)}] [{p.Tag}]** {p.Text}");
+                sb.AppendLine($"- **[{FormatMinSec(p.Start)}] [{p.GetPinLabel(uiCulture)}]** {p.Text}");
             sb.AppendLine();
         }
 
@@ -49,8 +49,9 @@ public static class ExportService
         {
             foreach (var s in segments)
             {
-                var tagPrefix = string.IsNullOrEmpty(s.Tag) ? "" : $"[{s.Tag}] ";
-                sb.AppendLine($"**[{FormatMinSec(s.Start)}] {s.Speaker}:** {tagPrefix}{s.Text}  ");
+                var tag = s.GetPinLabel(uiCulture);
+                var tagPrefix = string.IsNullOrEmpty(tag) ? "" : $"[{tag}] ";
+                sb.AppendLine($"**[{FormatMinSec(s.Start)}] {s.GetSpeakerLabel(uiCulture)}:** {tagPrefix}{s.Text}  ");
             }
         }
         return sb.ToString();
@@ -59,14 +60,15 @@ public static class ExportService
     public static string BuildSrt(IReadOnlyList<TranscriptSegment> segments)
     {
         var sb = new StringBuilder();
-        for (int i = 0; i < segments.Count; i++)
+        var cueNumber = 0;
+        foreach (var segment in segments.Where(s => s.PinKind == TranscriptPin.None
+            && s.SpeakerKind != TranscriptSpeaker.Pin && !string.IsNullOrWhiteSpace(s.Text)))
         {
-            var s = segments[i];
-            var start = s.Start < TimeSpan.Zero ? TimeSpan.Zero : s.Start;
-            var end = s.End > start ? s.End : start.Add(TimeSpan.FromSeconds(3));
-            sb.AppendLine((i + 1).ToString(CultureInfo.InvariantCulture));
+            var start = segment.Start < TimeSpan.Zero ? TimeSpan.Zero : segment.Start;
+            var end = segment.End > start ? segment.End : start.Add(TimeSpan.FromSeconds(3));
+            sb.AppendLine((++cueNumber).ToString(CultureInfo.InvariantCulture));
             sb.AppendLine($"{FormatSrtTime(start)} --> {FormatSrtTime(end)}");
-            sb.AppendLine($"{s.Speaker}: {s.Text}");
+            sb.AppendLine($"{segment.GetSpeakerLabel()}: {string.Join(" ", segment.Text.Split(['\r', '\n'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))}");
             sb.AppendLine();
         }
         return sb.ToString();
@@ -92,8 +94,9 @@ public static class ExportService
 
         foreach (var s in segments)
         {
-            var tag = string.IsNullOrEmpty(s.Tag) ? "" : $" [{s.Tag}]";
-            bodyXml.Append(DocxParagraph($"[{FormatMinSec(s.Start)}] {s.Speaker}{tag}: {s.Text}", bold: false, fontSizeHalfPt: 22));
+            var label = s.GetPinLabel(uiCulture);
+            var tag = string.IsNullOrEmpty(label) ? "" : $" [{label}]";
+            bodyXml.Append(DocxParagraph($"[{FormatMinSec(s.Start)}] {s.GetSpeakerLabel(uiCulture)}{tag}: {s.Text}", bold: false, fontSizeHalfPt: 22));
         }
 
         var documentXml =
@@ -115,20 +118,37 @@ public static class ExportService
             "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>" +
             "</Relationships>";
 
-        if (File.Exists(outputPath)) File.Delete(outputPath);
-        using var zip = ZipFile.Open(outputPath, ZipArchiveMode.Create);
-        WriteZipEntry(zip, "[Content_Types].xml", contentTypesXml);
-        WriteZipEntry(zip, "_rels/.rels", relsXml);
-        WriteZipEntry(zip, "word/document.xml", documentXml);
+        var destination = Path.GetFullPath(outputPath);
+        var temporaryFile = Path.Combine(Path.GetDirectoryName(destination)!, $".quietlog-{Guid.NewGuid():N}.tmp");
+        try
+        {
+            using (var zip = ZipFile.Open(temporaryFile, ZipArchiveMode.Create))
+            {
+                WriteZipEntry(zip, "[Content_Types].xml", contentTypesXml);
+                WriteZipEntry(zip, "_rels/.rels", relsXml);
+                WriteZipEntry(zip, "word/document.xml", documentXml);
+            }
+            File.Move(temporaryFile, destination, overwrite: true);
+        }
+        finally
+        {
+            try { File.Delete(temporaryFile); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
     }
 
-    public static string BuildLlmSummaryPrompt(string title, IReadOnlyList<TranscriptSegment> segments, CultureInfo? culture = null)
+    public static string BuildLlmSummaryPrompt(
+        string title,
+        IReadOnlyList<TranscriptSegment> segments,
+        CultureInfo? culture = null,
+        DateTime? capturedLocal = null)
     {
         var uiCulture = culture ?? CultureInfo.CurrentUICulture;
         var sb = new StringBuilder();
         sb.AppendLine(AppStrings.Get(nameof(AppStrings.LlmSummaryPromptInstruction), uiCulture));
         sb.AppendLine();
-        sb.Append(BuildMarkdown(title, segments, culture: uiCulture));
+        sb.Append(BuildMarkdown(title, segments, capturedLocal, uiCulture));
         return sb.ToString();
     }
 
@@ -140,7 +160,14 @@ public static class ExportService
 
     private static string DocxParagraph(string text, bool bold, int fontSizeHalfPt)
     {
-        var escaped = SecurityElement.Escape(text) ?? string.Empty;
+        var validXml = new StringBuilder(text.Length);
+        foreach (var rune in text.EnumerateRunes())
+        {
+            if (rune.Value is 0x9 or 0xA or 0xD or >= 0x20 and <= 0xD7FF
+                or >= 0xE000 and <= 0xFFFD or >= 0x10000 and <= 0x10FFFF)
+                validXml.Append(rune.ToString());
+        }
+        var escaped = SecurityElement.Escape(validXml.ToString()) ?? string.Empty;
         var bTag = bold ? "<w:b/>" : string.Empty;
         return string.Format(
             CultureInfo.InvariantCulture,

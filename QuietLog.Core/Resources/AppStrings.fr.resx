@@ -12,7 +12,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="WindowTitle" xml:space="preserve"><value>QuietLog — Notes de réunion hors ligne par Preetam Shenoy</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>QuietLog</value></data>
   <data name="UntitledMeeting" xml:space="preserve"><value>Réunion sans titre</value></data>
   <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>Réunion {0}</value></data>
   <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-Reunion</value></data>
@@ -58,10 +58,10 @@
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Arrêter et transcrire</value></data>
   <data name="ButtonRetryTranscription" xml:space="preserve"><value>Réessayer la transcription</value></data>
   <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>Avant l’enregistrement</value></data>
-  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>QuietLog capture votre microphone et l’audio système. Prévenez tout le monde et obtenez les consentements nécessaires avant de commencer.</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>Choisissez le son à enregistrer. Informez les personnes présentes et obtenez le consentement nécessaire avant de démarrer.</value></data>
   <data name="DialogContinue" xml:space="preserve"><value>Continuer</value></data>
   <data name="DialogCancel" xml:space="preserve"><value>Annuler</value></data>
-  <data name="ConsentNoticeText" xml:space="preserve"><value>Note : J'enregistre des notes locales hors ligne sur mon PC pour usage personnel (aucun bot, aucun envoi cloud). Dites-moi si vous préférez que je mette en pause.</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>J’enregistre cette réunion avec QuietLog. L’enregistrement et la transcription restent sur mon ordinateur. Dites-moi si vous souhaitez que j’arrête.</value></data>
   <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>La capture audio a été interrompue. La réunion partielle a été enregistrée localement.</value></data>
   <data name="StatusProUnavailable" xml:space="preserve"><value>Pro n’est pas disponible dans cette version.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
@@ -89,4 +89,68 @@
   <data name="MeetingNoSpeech" xml:space="preserve"><value>Aucune parole n’a été détectée dans cet enregistrement.</value></data>
   <data name="MeetingNoPins" xml:space="preserve"><value>Aucun repère dans cette réunion. Épinglez les décisions et les actions pendant l’enregistrement.</value></data>
   <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Arrêtez l’enregistrement et attendez la transcription avant de fermer QuietLog.</value></data>
+  <data name="AudioCleanupDeferred" xml:space="preserve"><value>Réunion enregistrée. QuietLog réessaiera de supprimer l’audio temporaire au prochain lancement.</value></data>
+  <data name="CaptureSourceUnavailable" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="CopyAction" xml:space="preserve"><value>Copier</value></data>
+  <data name="CopyConsentNote" xml:space="preserve"><value>Copier l’avis de consentement</value></data>
+  <data name="DeleteAction" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="DeleteMeetingTitle" xml:space="preserve"><value>Supprimer la réunion ?</value></data>
+  <data name="DeleteMeetingBodyFormat" xml:space="preserve"><value>Supprimer « {0} » et sa transcription de la bibliothèque ?</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>Abandonner</value></data>
+  <data name="DiscardRecordingBody" xml:space="preserve"><value>L’audio temporaire et les repères de cet enregistrement seront supprimés.</value></data>
+  <data name="DiscardRecordingTitle" xml:space="preserve"><value>Abandonner l’enregistrement ?</value></data>
+  <data name="EditTranscriptTitle" xml:space="preserve"><value>Modifier la ligne de transcription</value></data>
+  <data name="ExternalAiCopyBody" xml:space="preserve"><value>Le titre et la transcription sont inclus. Vérifiez ou retirez les données privées avant de copier dans une autre application.</value></data>
+  <data name="ExternalAiCopyTitle" xml:space="preserve"><value>Vérifier le texte pour une IA externe</value></data>
+  <data name="LicenseNotFound" xml:space="preserve"><value>Aucun achat QuietLog Pro actif n’a été trouvé pour ce compte Store.</value></data>
+  <data name="MeetingActions" xml:space="preserve"><value>Actions de réunion</value></data>
+  <data name="MeetingBrief" xml:space="preserve"><value>Synthèse</value></data>
+  <data name="MeetingBriefEmpty" xml:space="preserve"><value>Aucune décision ni action n’a été épinglée. Ouvrez la transcription pour relire les échanges.</value></data>
+  <data name="MeetingDeleted" xml:space="preserve"><value>Réunion supprimée de la bibliothèque.</value></data>
+  <data name="MeetingInterrupted" xml:space="preserve"><value>La capture a été interrompue. La transcription peut être incomplète.</value></data>
+  <data name="MeetingMissingMicrophone" xml:space="preserve"><value>Aucune parole du microphone n’a été transcrite.</value></data>
+  <data name="MeetingMissingRemote" xml:space="preserve"><value>Aucune parole du son système n’a été transcrite.</value></data>
+  <data name="MeetingOpening" xml:space="preserve"><value>Ouverture de la réunion…</value></data>
+  <data name="MeetingRenamed" xml:space="preserve"><value>Réunion renommée.</value></data>
+  <data name="MeetingSaved" xml:space="preserve"><value>Réunion enregistrée sur cet ordinateur.</value></data>
+  <data name="MicrophoneSourceLabel" xml:space="preserve"><value>Microphone</value></data>
+  <data name="ModelRepairNeeded" xml:space="preserve"><value>Téléchargez à nouveau ce modèle vocal.</value></data>
+  <data name="ModelRequiredForRecording" xml:space="preserve"><value>Téléchargez le modèle une fois pour pouvoir enregistrer.</value></data>
+  <data name="NoAudioSignal" xml:space="preserve"><value>En attente de son sur les deux sources. Vérifiez les périphériques audio de Windows.</value></data>
+  <data name="NoCaptureDevices" xml:space="preserve"><value>Connectez un microphone ou une sortie audio pour enregistrer.</value></data>
+  <data name="NoMicrophoneSignal" xml:space="preserve"><value>Aucun signal du microphone. Vérifiez le microphone et sa mise en sourdine.</value></data>
+  <data name="NoNearbySpeech" xml:space="preserve"><value>Aucune transcription à proximité de ce repère.</value></data>
+  <data name="NoRecoverableAudio" xml:space="preserve"><value>QuietLog n’a pas pu lire l’audio de cet enregistrement.</value></data>
+  <data name="NoSystemAudioSignal" xml:space="preserve"><value>Aucun son système. Vérifiez que l’appel utilise la sortie affichée.</value></data>
+  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>Le repère peut être perdu si QuietLog se ferme. {0}</value></data>
+  <data name="ProcessingHeading" xml:space="preserve"><value>Transcription en cours</value></data>
+  <data name="RecordingDeferred" xml:space="preserve"><value>Enregistrement conservé pour une récupération ultérieure.</value></data>
+  <data name="RecordingDiscarded" xml:space="preserve"><value>Enregistrement et audio temporaire supprimés.</value></data>
+  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>QuietLog n’a pas pu supprimer l’audio temporaire. {0}</value></data>
+  <data name="RecordingOnThisDevice" xml:space="preserve"><value>Enregistrement sur cet ordinateur</value></data>
+  <data name="RecordingRecovered" xml:space="preserve"><value>QuietLog a trouvé un enregistrement inachevé.</value></data>
+  <data name="RecordingWithoutMicrophone" xml:space="preserve"><value>Seul le son système est enregistré.</value></data>
+  <data name="RecordingWithoutSystemAudio" xml:space="preserve"><value>Seul le microphone est enregistré.</value></data>
+  <data name="RecordOutputOnly" xml:space="preserve"><value>Enregistrer uniquement le son système</value></data>
+  <data name="RecoveryHeading" xml:space="preserve"><value>Récupération d’enregistrement</value></data>
+  <data name="RecoveryInUse" xml:space="preserve"><value>L’enregistrement est ouvert dans une autre fenêtre ou a été supprimé.</value></data>
+  <data name="RecoveryModelReady" xml:space="preserve"><value>Modèle prêt. Vous pouvez relancer la transcription.</value></data>
+  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>QuietLog n’a pas pu rechercher les enregistrements récupérables. {0}</value></data>
+  <data name="RenameMeetingTitle" xml:space="preserve"><value>Renommer la réunion</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="ScreenShareSettingFailed" xml:space="preserve"><value>Windows n’a pas pu appliquer le réglage de partage d’écran.</value></data>
+  <data name="SkipAudioSource" xml:space="preserve"><value>Ignorer cette source</value></data>
+  <data name="SystemAudioSourceLabel" xml:space="preserve"><value>Son système</value></data>
+  <data name="TranscriptExcerptCopied" xml:space="preserve"><value>Extrait de la transcription copié.</value></data>
+  <data name="TranscriptLineSaved" xml:space="preserve"><value>Correction de la transcription enregistrée.</value></data>
+  <data name="TranscriptNoResults" xml:space="preserve"><value>Aucune ligne de transcription ne correspond à la recherche.</value></data>
+  <data name="TranscriptResultsFormat" xml:space="preserve"><value>Lignes correspondantes : {0}</value></data>
+  <data name="VaultEmpty" xml:space="preserve"><value>Votre premier enregistrement apparaîtra ici.</value></data>
+  <data name="VaultNoResults" xml:space="preserve"><value>Aucune réunion ne correspond à la recherche.</value></data>
+  <data name="VaultOpenFailed" xml:space="preserve"><value>Impossible d’ouvrir la bibliothèque locale de réunions.</value></data>
+  <data name="VaultOperationFailedFormat" xml:space="preserve"><value>La bibliothèque n’a pas pu terminer cette action. {0}</value></data>
+  <data name="VaultRequiredForRecording" xml:space="preserve"><value>Ouvrez la bibliothèque locale avant de lancer l’enregistrement.</value></data>
+  <data name="VaultSearchPlaceholder" xml:space="preserve"><value>Rechercher des réunions</value></data>
+  <data name="VaultChooseResult" xml:space="preserve"><value>Sélectionnez une réunion pour ouvrir ses notes.</value></data>
+  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>QuietLog réessaiera de supprimer l’audio temporaire au prochain lancement.</value></data>
 </root>

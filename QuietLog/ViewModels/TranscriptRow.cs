@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -7,12 +6,10 @@ using QuietLog.Core.Resources;
 
 namespace QuietLog.ViewModels;
 
-/// <summary>One line of a meeting transcript: either something a speaker said or a pin.</summary>
 public sealed class TranscriptRow
 {
-    private const string DecisionGlyph = ""; // Flag
-    private const string ActionGlyph = "";   // CheckboxComposite
-
+    public long SegmentId { get; private init; }
+    public long? EvidenceSegmentId { get; private init; }
     public bool IsPin { get; private init; }
     public string Speaker { get; private init; } = string.Empty;
     public string Initial { get; private init; } = string.Empty;
@@ -20,30 +17,38 @@ public sealed class TranscriptRow
     public string Text { get; private init; } = string.Empty;
     public string Tag { get; private init; } = string.Empty;
     public string PinLabel { get; private init; } = string.Empty;
+    public string PinExcerpt { get; private init; } = string.Empty;
     public string Glyph { get; private init; } = string.Empty;
     public Brush? AvatarBackground { get; private init; }
     public Brush? AvatarForeground { get; private init; }
+    public string AccessibleText => IsPin ? $"{PinLabel}. {PinExcerpt}" : $"{Speaker}, {Time}. {Text}";
 
-    public static TranscriptRow From(TranscriptSegment segment)
+    public static TranscriptRow From(TranscriptSegment segment, TranscriptSegment? evidence = null)
     {
         var time = FormatTime(segment.Start);
-        if (!string.IsNullOrEmpty(segment.Tag))
+        var label = segment.GetPinLabel();
+        if (segment.PinKind != TranscriptPin.None)
         {
             return new TranscriptRow
             {
+                SegmentId = segment.Id,
+                EvidenceSegmentId = evidence?.Id,
                 IsPin = true,
-                Tag = segment.Tag,
+                Tag = label ?? string.Empty,
                 Time = time,
-                Glyph = segment.Tag == AppStrings.TagDecision ? DecisionGlyph : ActionGlyph,
-                PinLabel = AppStrings.Format(nameof(AppStrings.PinnedAtFormat), segment.Tag, time)
+                Glyph = segment.PinKind == TranscriptPin.Decision ? "\uE7C1" : "\uE73A",
+                PinLabel = AppStrings.Format(nameof(AppStrings.PinnedAtFormat), label ?? string.Empty, time),
+                PinExcerpt = evidence?.Text ?? AppStrings.Get("NoNearbySpeech")
             };
         }
 
-        var isMe = segment.Speaker == AppStrings.SpeakerMe;
+        var speaker = segment.GetSpeakerLabel();
+        var isMe = segment.SpeakerKind == TranscriptSpeaker.Me;
         return new TranscriptRow
         {
-            Speaker = segment.Speaker,
-            Initial = InitialOf(segment.Speaker),
+            SegmentId = segment.Id,
+            Speaker = speaker,
+            Initial = InitialOf(speaker),
             Time = time,
             Text = segment.Text,
             AvatarBackground = ThemeBrush(isMe ? "AccentFillColorDefaultBrush" : "SystemFillColorSolidNeutralBackgroundBrush"),
@@ -51,22 +56,16 @@ public sealed class TranscriptRow
         };
     }
 
-    public static string FormatTime(TimeSpan at)
-        => at.TotalHours >= 1
-            ? at.ToString(@"h\:mm\:ss", CultureInfo.InvariantCulture)
-            : at.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
+    public static string FormatTime(TimeSpan at) => at.TotalHours >= 1
+        ? FormattableString.Invariant($"{(long)at.TotalHours}:{at.Minutes:00}:{at.Seconds:00}")
+        : at.ToString(@"mm\:ss", CultureInfo.InvariantCulture);
 
     private static string InitialOf(string speaker)
     {
         var trimmed = speaker.Trim();
-        return trimmed.Length == 0
-            ? "?"
-            : StringInfo.GetNextTextElement(trimmed).ToUpper(CultureInfo.CurrentCulture);
+        return trimmed.Length == 0 ? "?" : StringInfo.GetNextTextElement(trimmed).ToUpper(CultureInfo.CurrentCulture);
     }
 
-    private static Brush? ThemeBrush(string key)
-    {
-        try { return Application.Current.Resources[key] as Brush; }
-        catch (Exception) { return null; }
-    }
+    private static Brush? ThemeBrush(string key) =>
+        Application.Current.Resources.TryGetValue(key, out var brush) ? brush as Brush : null;
 }

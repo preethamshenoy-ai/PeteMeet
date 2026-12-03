@@ -5,86 +5,127 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:QuietLog.Controls"
     xmlns:vm="using:QuietLog.ViewModels"
-    Title="QuietLog — Offline Meeting Notes by Preetam Shenoy">
-
-    <Window.SystemBackdrop>
-        <MicaBackdrop Kind="Base" />
-    </Window.SystemBackdrop>
-
-    <Grid>
+    Title="QuietLog">
+    <Grid x:Name="WorkspaceRoot" Background="{ThemeResource WorkspaceBackgroundBrush}" SizeChanged="WorkspaceRoot_SizeChanged">
         <Grid.Resources>
-            <DataTemplate x:Key="MeetingItemTemplate" x:DataType="vm:MeetingListItem">
-                <StackPanel Padding="0,8" Spacing="2">
-                    <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="{x:Bind Meta}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
-                </StackPanel>
-            </DataTemplate>
+            <ResourceDictionary>
+                <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+                    <Setter Property="FontFamily" Value="Segoe UI Variable Display" />
+                    <Setter Property="FontSize" Value="34" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+                <Style x:Key="SectionTitleStyle" TargetType="TextBlock" BasedOn="{StaticResource BodyStrongTextBlockStyle}">
+                    <Setter Property="FontSize" Value="16" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+                <Style x:Key="MutedTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+                    <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+                <Style x:Key="CardStyle" TargetType="Border">
+                    <Setter Property="Background" Value="{ThemeResource WorkspaceCardBrush}" />
+                    <Setter Property="BorderBrush" Value="{ThemeResource WorkspaceOutlineBrush}" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="CornerRadius" Value="12" />
+                    <Setter Property="Padding" Value="20" />
+                </Style>
+                <Style x:Key="ListItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="10,0" />
+                </Style>
 
-            <DataTemplate x:Key="SpeechRowTemplate" x:DataType="vm:TranscriptRow">
-                <Grid Padding="0,10" ColumnSpacing="12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Border Width="32" Height="32" CornerRadius="16" VerticalAlignment="Top" Background="{x:Bind AvatarBackground}">
-                        <TextBlock Text="{x:Bind Initial}" Foreground="{x:Bind AvatarForeground}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Grid.Column="1" Spacing="2">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="{x:Bind Speaker}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock Text="{x:Bind Time}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                <DataTemplate x:Key="MeetingItemTemplate" x:DataType="vm:MeetingListItem">
+                    <StackPanel Padding="0,9" Spacing="3">
+                        <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind Title}" />
+                        <TextBlock Text="{x:Bind Meta}" Style="{StaticResource MutedTextStyle}" />
+                        <TextBlock Text="{x:Bind MatchExcerpt}" Visibility="{x:Bind HasMatch}" MaxLines="2" TextTrimming="CharacterEllipsis"
+                            Style="{StaticResource MutedTextStyle}" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:Key="SpeechRowTemplate" x:DataType="vm:TranscriptRow">
+                    <Grid Padding="4,12" ColumnSpacing="12" AutomationProperties.Name="{x:Bind AccessibleText}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border VerticalAlignment="Top" Height="33" Width="33" CornerRadius="10" Background="{x:Bind AvatarBackground}">
+                            <TextBlock Text="{x:Bind Initial}" Foreground="{x:Bind AvatarForeground}" FontSize="13" FontWeight="SemiBold"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="9">
+                                <TextBlock Text="{x:Bind Speaker}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Text="{x:Bind Time}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
                         </StackPanel>
-                        <TextBlock Text="{x:Bind Text}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
-                    </StackPanel>
-                </Grid>
-            </DataTemplate>
-
-            <DataTemplate x:Key="PinRowTemplate" x:DataType="vm:TranscriptRow">
-                <Border Margin="44,4,0,4" Padding="10,4" CornerRadius="4" HorizontalAlignment="Left" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <FontIcon Glyph="{x:Bind Glyph}" FontSize="12" />
-                        <TextBlock Text="{x:Bind PinLabel}" Style="{StaticResource CaptionTextBlockStyle}" />
-                    </StackPanel>
-                </Border>
-            </DataTemplate>
-
-            <DataTemplate x:Key="PinListTemplate" x:DataType="vm:TranscriptRow">
-                <Grid Padding="0,8" ColumnSpacing="10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="14" />
-                    <TextBlock Grid.Column="1" Text="{x:Bind Tag}" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Grid.Column="2" Text="{x:Bind Time}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                </Grid>
-            </DataTemplate>
-
-            <controls:TranscriptTemplateSelector
-                x:Key="TranscriptTemplateSelector"
-                SpeechTemplate="{StaticResource SpeechRowTemplate}"
-                PinTemplate="{StaticResource PinRowTemplate}" />
-
-            <Style x:Key="StretchListItemStyle" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-            </Style>
-
-            <Style x:Key="CardBorderStyle" TargetType="Border">
-                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="8" />
-                <Setter Property="Padding" Value="16" />
-            </Style>
+                    </Grid>
+                </DataTemplate>
+                <DataTemplate x:Key="PinRowTemplate" x:DataType="vm:TranscriptRow">
+                    <Border Margin="46,5,0,5" Padding="9,5" CornerRadius="7" HorizontalAlignment="Left"
+                        Background="{ThemeResource BrandTintBrush}">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <FontIcon Glyph="{x:Bind Glyph}" FontSize="13" Foreground="{ThemeResource BrandTextBrush}" />
+                            <TextBlock Grid.Column="1" Text="{x:Bind PinLabel}" Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap" Foreground="{ThemeResource BrandTextBrush}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+                <DataTemplate x:Key="LivePinTemplate" x:DataType="vm:TranscriptRow">
+                    <Grid Padding="0,7" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Glyph="{x:Bind Glyph}" FontSize="14" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Tag}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind Time}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+                <DataTemplate x:Key="BriefItemTemplate" x:DataType="vm:TranscriptRow">
+                    <Border Style="{StaticResource CardStyle}" Padding="16" Margin="0,4,0,7">
+                        <Grid ColumnSpacing="13" AutomationProperties.Name="{x:Bind AccessibleText}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border Width="34" Height="34" VerticalAlignment="Top" CornerRadius="9" Background="{ThemeResource BrandTintBrush}">
+                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="15" Foreground="{ThemeResource BrandTextBrush}" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="5">
+                                <TextBlock Text="{x:Bind Tag}" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="{x:Bind PinExcerpt}" TextWrapping="Wrap" MaxLines="4" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top" Spacing="6">
+                                <TextBlock Text="{x:Bind Time}" Style="{StaticResource MutedTextStyle}" />
+                                <FontIcon Glyph="&#xE72A;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+                <controls:TranscriptTemplateSelector x:Key="TranscriptTemplates"
+                    SpeechTemplate="{StaticResource SpeechRowTemplate}" PinTemplate="{StaticResource PinRowTemplate}" />
+            </ResourceDictionary>
         </Grid.Resources>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="264" />
+            <ColumnDefinition x:Name="LibraryColumn" Width="264" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <Grid Grid.Column="0" Padding="12,16" RowSpacing="10" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,1,0">
+        <Grid x:Name="LibraryPane" Grid.Column="0" Padding="18,22" RowSpacing="14"
+            Background="{ThemeResource LibraryBackgroundBrush}" BorderBrush="{ThemeResource WorkspaceOutlineBrush}" BorderThickness="0,0,1,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -92,46 +133,67 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="1,0,0,4">
+                <Border Width="36" Height="36" CornerRadius="11" Background="{ThemeResource BrandBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border Height="9" Width="3" CornerRadius="2" Background="{ThemeResource OnBrandBrush}" />
+                        <Border Height="17" Width="3" CornerRadius="2" Background="{ThemeResource OnBrandBrush}" />
+                        <Border Height="12" Width="3" CornerRadius="2" Background="{ThemeResource OnBrandBrush}" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="QuietLog" FontFamily="Segoe UI Variable Display" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
 
-            <Button x:Name="NewRecordingButton" Grid.Row="0" HorizontalAlignment="Stretch" Padding="12,8" Style="{StaticResource AccentButtonStyle}" Click="NewRecordingButton_Click">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE720;" FontSize="16" />
-                    <TextBlock x:Name="NewRecordingLabel" x:Uid="NewRecordingLabel" Text="New recording" />
-                </StackPanel>
+            <Button x:Name="NewRecordingButton" Grid.Row="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                Style="{StaticResource AccentButtonStyle}" Padding="11,9" Click="NewRecordingButton_Click">
+                <Grid ColumnSpacing="9">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE710;" FontSize="15" />
+                    <TextBlock Grid.Column="1" x:Name="NewRecordingLabel" x:Uid="NewRecordingLabel" Text="New recording" TextWrapping="Wrap" />
+                </Grid>
             </Button>
 
-            <TextBox x:Name="VaultSearchBox" x:Uid="VaultSearchBox" Grid.Row="1" PlaceholderText="Search meetings (Pro)" TextChanged="VaultSearchBox_TextChanged" />
+            <StackPanel Grid.Row="2" Spacing="7">
+                <TextBlock x:Uid="VaultHeading" Text="Meeting library" Style="{StaticResource SectionTitleStyle}" />
+                <TextBox x:Name="VaultSearchBox" x:Uid="VaultSearchBox" PlaceholderText="Search meetings" TextChanged="VaultSearchBox_TextChanged" />
+                <TextBlock x:Name="VaultSearchHint" Style="{StaticResource MutedTextStyle}" Visibility="Collapsed" />
+            </StackPanel>
 
-            <TextBlock x:Uid="VaultHeading" Grid.Row="2" Margin="4,8,0,0" Text="Your meetings" Style="{StaticResource BodyStrongTextBlockStyle}" />
-
-            <Grid Grid.Row="3">
-                <ListView
-                    x:Name="MeetingsList"
-                    ItemTemplate="{StaticResource MeetingItemTemplate}"
+            <Grid Grid.Row="3" RowSpacing="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <ListView x:Name="MeetingsList" ItemTemplate="{StaticResource MeetingItemTemplate}" ItemContainerStyle="{StaticResource ListItemStyle}"
                     SelectionChanged="MeetingsList_SelectionChanged" />
-                <TextBlock
-                    x:Name="MeetingsEmptyText"
-                    x:Uid="MeetingsEmptyText"
-                    Margin="4,0"
-                    Text="Recordings you make appear here."
-                    TextWrapping="Wrap"
-                    Style="{StaticResource CaptionTextBlockStyle}"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Visibility="Collapsed" />
+                <StackPanel Spacing="10" VerticalAlignment="Top" Margin="2,6">
+                    <TextBlock x:Name="MeetingsEmptyText" x:Uid="MeetingsEmptyText" Text="Your first recording will appear here."
+                        Style="{StaticResource MutedTextStyle}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+                    <Button x:Name="VaultRetryButton" x:Uid="VaultRetryButton" Content="Retry opening library" Click="VaultRetry_Click"
+                        Visibility="Collapsed" />
+                </StackPanel>
+                <Button x:Name="VaultMoreButton" x:Uid="VaultMoreButton" Grid.Row="1" HorizontalAlignment="Stretch" Content="Load more meetings"
+                    Visibility="Collapsed" Click="VaultMore_Click" />
             </Grid>
 
-            <Border x:Name="ProCard" Grid.Row="4" Style="{StaticResource CardBorderStyle}" Padding="14">
-                <StackPanel Spacing="6">
-                    <TextBlock x:Uid="ProCardTitle" Text="QuietLog Pro" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                    <TextBlock
-                        x:Uid="ProCardBody"
-                        Text="Record without the 20-minute limit, search all your meetings, and export to Word and subtitles. One-time purchase."
-                        TextWrapping="Wrap"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" Margin="0,4,0,0" HorizontalAlignment="Stretch" Content="Get Pro" Click="UnlockProButton_Click" />
-                </StackPanel>
-            </Border>
+            <StackPanel Grid.Row="4" Spacing="10">
+                <Button x:Name="RecoveryNoticeButton" x:Uid="RecoveryNoticeButton" Content="Recover a recording" Click="RecoveryNotice_Click"
+                    HorizontalAlignment="Stretch" Visibility="Collapsed" />
+                <Border x:Name="ProCard" Style="{StaticResource CardStyle}" Padding="12" Visibility="Collapsed">
+                    <StackPanel Spacing="7">
+                        <TextBlock x:Uid="ProCardTitle" Text="QuietLog Pro" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="ProCardBody" Text="Longer recordings, library search, and more export formats."
+                            Style="{StaticResource MutedTextStyle}" />
+                        <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" HorizontalAlignment="Stretch" Content="Get Pro"
+                            Click="UnlockProButton_Click" />
+                        <HyperlinkButton x:Name="RestoreProButton" x:Uid="RestoreProButton"
+                            HorizontalAlignment="Stretch" Content="Restore purchase" Click="RestorePro_Click" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Column="1">
@@ -139,79 +201,73 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-
-            <ScrollViewer x:Name="RecordPanel" Grid.Row="0" VerticalScrollBarVisibility="Auto">
-                <StackPanel MaxWidth="720" Padding="32,28" Spacing="20">
-                    <StackPanel Spacing="4">
-                        <TextBlock x:Uid="RecordHeading" Text="New recording" Style="{StaticResource SubtitleTextBlockStyle}" />
-                        <TextBlock x:Uid="RecordSubheading" Text="Audio and transcripts stay on this PC." TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <ScrollViewer x:Name="RecordPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled"
+                HorizontalContentAlignment="Left" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="RecorderContent" Padding="42,34" Spacing="22" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <TextBlock x:Name="RecordHeading" x:Uid="RecordHeading" Text="New recording" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Uid="RecordSubheading" Text="Audio and transcripts stay on this PC." Style="{StaticResource MutedTextStyle}"
+                            FontSize="14" Margin="0,5,0,0" />
                     </StackPanel>
 
-                    <StackPanel x:Name="IdlePanel" Spacing="20">
-                        <Border Style="{StaticResource CardBorderStyle}">
-                            <Grid ColumnSpacing="12" RowSpacing="12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                    <StackPanel x:Name="IdlePanel" Spacing="15">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="16">
+                                <Grid ColumnSpacing="13">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Height="42" Width="42" CornerRadius="11" VerticalAlignment="Top" Background="{ThemeResource BrandTintBrush}">
+                                        <FontIcon x:Name="ModelStateIcon" Glyph="&#xE896;" FontSize="19" Foreground="{ThemeResource BrandTextBrush}" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                        <TextBlock x:Uid="ModelCardTitle" Text="Speech model" Style="{StaticResource SectionTitleStyle}" />
+                                        <TextBlock x:Name="ModelProfileText" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="ModelStateText" Style="{StaticResource MutedTextStyle}" />
+                                    </StackPanel>
+                                </Grid>
 
-                                <FontIcon x:Name="ModelStateIcon" Glyph="&#xE896;" FontSize="20" VerticalAlignment="Center" />
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-                                    <TextBlock x:Uid="ModelCardTitle" Text="Speech model" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                    <TextBlock x:Name="ModelStateText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <StackPanel x:Name="DownloadRow" Spacing="8">
+                                    <ProgressBar x:Name="ModelProgress" Maximum="100" Visibility="Collapsed" />
+                                    <TextBlock x:Name="ModelProgressText" Style="{StaticResource MutedTextStyle}" Visibility="Collapsed" />
+                                    <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="8">
+                                        <Button x:Name="DownloadModelButton" x:Uid="DownloadModelButton" Style="{StaticResource AccentButtonStyle}"
+                                            Content="Download speech model" Click="DownloadModelButton_Click" />
+                                        <Button x:Name="CancelDownloadButton" x:Uid="CancelDownloadButton" Content="Cancel"
+                                            Visibility="Collapsed" Click="CancelDownloadButton_Click" />
+                                    </controls:WrapPanel>
                                 </StackPanel>
-                                <ComboBox x:Name="ModelPicker" Grid.Column="2" MinWidth="200" VerticalAlignment="Center" SelectedIndex="1" SelectionChanged="ModelPicker_SelectionChanged">
+
+                                <controls:WrapPanel HorizontalSpacing="12" VerticalSpacing="8">
+                                    <Button x:Name="RecordButton" x:Uid="RecordButton" Content="Start recording" Padding="13,8"
+                                        Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click" IsEnabled="False" Visibility="Collapsed" />
+                                    <TextBlock x:Name="RecordHint" x:Uid="RecordHint" Text="Download the model once to enable recording."
+                                        Style="{StaticResource MutedTextStyle}" />
+                                </controls:WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Expander x:Uid="RecordingSettings" Header="Recording settings" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch">
+                            <StackPanel Spacing="14">
+                                <ComboBox x:Name="ModelPicker" x:Uid="ModelPicker" Header="Speech model quality" SelectedIndex="1"
+                                    SelectionChanged="ModelPicker_SelectionChanged" HorizontalAlignment="Stretch" MaxWidth="320">
                                     <ComboBoxItem x:Uid="ModelFastItem" Content="Fast (Tiny · 75 MB)" />
                                     <ComboBoxItem x:Uid="ModelBalancedItem" Content="Balanced (Base · 142 MB)" />
                                     <ComboBoxItem x:Uid="ModelAccurateItem" Content="Accurate (Small · 466 MB)" />
                                 </ComboBox>
-
-                                <Grid x:Name="DownloadRow" Grid.Row="1" Grid.ColumnSpan="3" ColumnSpacing="12">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <ProgressBar x:Name="ModelProgress" VerticalAlignment="Center" Maximum="100" Visibility="Collapsed" />
-                                    <TextBlock x:Name="ModelProgressText" Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
-                                    <Button x:Name="DownloadModelButton" x:Uid="DownloadModelButton" Grid.Column="2" Content="Download" Click="DownloadModelButton_Click" />
-                                    <Button x:Name="CancelDownloadButton" x:Uid="CancelDownloadButton" Grid.Column="2" Content="Cancel" Visibility="Collapsed" Click="CancelDownloadButton_Click" />
-                                </Grid>
-                            </Grid>
-                        </Border>
-
-                        <controls:WrapPanel HorizontalSpacing="16" VerticalSpacing="8">
-                            <Button x:Name="RecordButton" Padding="20,10" IsEnabled="False" Style="{StaticResource AccentButtonStyle}" Click="RecordButton_Click">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon Glyph="&#xE720;" FontSize="16" />
-                                    <TextBlock x:Uid="RecordButtonLabel" Text="Start recording" />
-                                </StackPanel>
-                            </Button>
-                            <TextBlock x:Name="RecordHint" x:Uid="RecordHint" Text="Available when the speech model is ready" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        </controls:WrapPanel>
+                                <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" Header="Hide QuietLog in supported screen sharing"
+                                    OnContent="On" OffContent="Off" Toggled="HideFromShareToggle_Toggled" />
+                            </StackPanel>
+                        </Expander>
                     </StackPanel>
 
-                    <Border x:Name="RecordingCard" Style="{StaticResource CardBorderStyle}" Padding="20" Visibility="Collapsed">
-                        <Grid ColumnSpacing="24">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="3*" />
-                                <ColumnDefinition Width="2*" />
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Spacing="14">
-                                <Border HorizontalAlignment="Left" Padding="10,3" CornerRadius="10" Background="{ThemeResource SystemFillColorCriticalBackgroundBrush}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{ThemeResource SystemFillColorCriticalBrush}" />
-                                        <TextBlock x:Uid="RecordingBadge" Text="Recording" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
-                                    </StackPanel>
-                                </Border>
-                                <TextBlock x:Name="TimerText" Text="00:00:00" FontSize="40" FontWeight="SemiBold" />
-                                <Grid ColumnSpacing="12" RowSpacing="10">
+                    <StackPanel x:Name="RecordingCard" Spacing="14" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="15">
+                                <TextBlock x:Uid="AudioSourcesHeading" Text="Audio sources" Style="{StaticResource SectionTitleStyle}" />
+                                <Grid RowSpacing="6" ColumnSpacing="12">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
@@ -219,149 +275,162 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
-                                    <TextBlock x:Uid="MeLevelLabel" Text="Me" MinWidth="56" VerticalAlignment="Center" />
-                                    <ProgressBar x:Name="MeLevel" Grid.Column="1" Maximum="1" VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
-                                    <TextBlock x:Uid="RemoteLevelLabel" Grid.Row="1" Text="Remote" MinWidth="56" VerticalAlignment="Center" />
-                                    <ProgressBar x:Name="RemoteLevel" Grid.Row="1" Grid.Column="1" Maximum="1" VerticalAlignment="Center" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                    <TextBlock x:Uid="MeLevelLabel" Text="Microphone" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="MeDeviceText" Grid.Column="1" Style="{StaticResource MutedTextStyle}" />
+                                    <ProgressBar x:Name="MeLevel" Grid.ColumnSpan="2" Grid.Row="1" Maximum="1"
+                                        Foreground="{ThemeResource BrandBrush}" />
+                                    <TextBlock x:Uid="RemoteLevelLabel" Grid.Row="2" Text="System audio" FontWeight="SemiBold" Margin="0,6,0,0" />
+                                    <TextBlock x:Name="RemoteDeviceText" Grid.Row="2" Grid.Column="1" Style="{StaticResource MutedTextStyle}" Margin="0,6,0,0" />
+                                    <ProgressBar x:Name="RemoteLevel" Grid.ColumnSpan="2" Grid.Row="3" Maximum="1"
+                                        Foreground="{ThemeResource BrandBrush}" />
                                 </Grid>
+                                <TextBlock x:Name="CaptureWarningText" TextWrapping="Wrap" Visibility="Collapsed"
+                                    Foreground="{ThemeResource SystemFillColorCautionBrush}" AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel Spacing="6">
+                                <TextBlock x:Uid="LivePinsHeading" Text="Pinned moments" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock x:Name="LivePinsEmpty" x:Uid="LivePinsEmpty" Text="Mark a decision or action to find it again in the meeting brief."
+                                    Style="{StaticResource MutedTextStyle}" />
+                                <ItemsControl x:Name="LivePinsList" ItemTemplate="{StaticResource LivePinTemplate}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <Border x:Name="TranscribingCard" Style="{StaticResource CardStyle}" Visibility="Collapsed">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ProgressRing x:Name="TranscribingRing" Width="22" Height="22" Visibility="Collapsed" IsActive="False" />
+                                <TextBlock x:Name="TranscribingText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"
+                                    AutomationProperties.LiveSetting="Polite" />
+                            </Grid>
+                            <StackPanel x:Name="RecoveryOptions" Spacing="12" Visibility="Collapsed">
+                                <TextBlock x:Name="RecoveryTitleText" Style="{StaticResource SectionTitleStyle}" />
+                                <ComboBox x:Name="RecoveryModelPicker" x:Uid="RecoveryModelPicker" Header="Recovery speech model" SelectedIndex="1"
+                                    SelectionChanged="RecoveryModelPicker_SelectionChanged" HorizontalAlignment="Left" MinWidth="220" MaxWidth="330">
+                                    <ComboBoxItem x:Uid="RecoveryFastItem" Content="Fast (Tiny · 75 MB)" />
+                                    <ComboBoxItem x:Uid="RecoveryBalancedItem" Content="Balanced (Base · 142 MB)" />
+                                    <ComboBoxItem x:Uid="RecoveryAccurateItem" Content="Accurate (Small · 466 MB)" />
+                                </ComboBox>
+                                <TextBlock x:Name="RecoveryModelStatus" Style="{StaticResource MutedTextStyle}" />
+                                <ProgressBar x:Name="RecoveryProgress" Maximum="100" Visibility="Collapsed" />
+                                <TextBlock x:Name="RecoveryProgressText" Style="{StaticResource MutedTextStyle}" Visibility="Collapsed" />
                                 <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
-                                    <Button x:Name="PinDecisionButton" Click="PinDecision_Click">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon Glyph="&#xE7C1;" FontSize="14" />
-                                            <TextBlock x:Uid="PinDecisionLabel" Text="Pin decision" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button x:Name="PinActionButton" Click="PinAction_Click">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon Glyph="&#xE73A;" FontSize="14" />
-                                            <TextBlock x:Uid="PinActionLabel" Text="Pin action" />
-                                        </StackPanel>
-                                    </Button>
-                                    <Button x:Name="StopButton" Click="StopButton_Click">
-                                        <Button.Resources>
-                                            <StaticResource x:Key="ButtonBackground" ResourceKey="SystemFillColorCriticalBrush" />
-                                            <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="SystemFillColorCriticalBrush" />
-                                            <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="SystemFillColorCriticalBrush" />
-                                            <StaticResource x:Key="ButtonForeground" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
-                                            <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="TextOnAccentFillColorPrimaryBrush" />
-                                            <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="TextOnAccentFillColorSecondaryBrush" />
-                                        </Button.Resources>
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <FontIcon Glyph="&#xE71A;" FontSize="14" />
-                                            <TextBlock x:Uid="StopLabel" Text="Stop and transcribe" />
-                                        </StackPanel>
-                                    </Button>
+                                    <Button x:Name="RetryButton" x:Uid="RetryButton" Style="{StaticResource AccentButtonStyle}" Content="Retry transcription"
+                                        Click="RetryButton_Click" />
+                                    <Button x:Name="RecoveryDownloadButton" x:Uid="RecoveryDownloadButton" Content="Download model" Click="RecoveryDownload_Click" />
+                                    <Button x:Name="RecoveryRepairButton" x:Uid="RecoveryRepairButton" Content="Replace model" Click="RecoveryRepair_Click" />
+                                    <Button x:Name="RecoveryCancelDownloadButton" x:Uid="RecoveryCancelDownloadButton" Content="Cancel download"
+                                        Click="CancelDownloadButton_Click" />
+                                </controls:WrapPanel>
+                                <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
+                                    <Button x:Name="DeferRecoveryButton" x:Uid="DeferRecoveryButton" Content="Recover later" Click="DeferRecovery_Click" />
+                                    <Button x:Name="DiscardRecoveryButton" x:Uid="DiscardRecoveryButton" Content="Discard recording"
+                                        Click="DiscardRecovery_Click" />
                                 </controls:WrapPanel>
                             </StackPanel>
-
-                            <StackPanel Grid.Column="1" Spacing="6" Padding="20,0,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="1,0,0,0">
-                                <TextBlock x:Uid="LivePinsHeading" Text="Pinned so far" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                <ItemsControl x:Name="LivePinsList" ItemTemplate="{StaticResource PinListTemplate}" />
-                                <TextBlock x:Name="LivePinsEmpty" x:Uid="LivePinsEmpty" Text="Pins you add appear here." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" />
-                                <TextBlock x:Uid="RecordingNote" Margin="0,12,0,0" Text="The transcript is made on this PC after you stop." TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            </StackPanel>
-                        </Grid>
-                    </Border>
-
-                    <Border x:Name="TranscribingCard" Style="{StaticResource CardBorderStyle}" Padding="20" Visibility="Collapsed">
-                        <StackPanel Spacing="14">
-                            <StackPanel Orientation="Horizontal" Spacing="12">
-                                <ProgressRing x:Name="TranscribingRing" Width="24" Height="24" IsActive="False" />
-                                <TextBlock x:Name="TranscribingText" VerticalAlignment="Center" TextWrapping="Wrap" />
-                            </StackPanel>
-                            <Button x:Name="RetryButton" x:Uid="RetryButton" Content="Retry transcription" Style="{StaticResource AccentButtonStyle}" Visibility="Collapsed" Click="RetryButton_Click" />
                         </StackPanel>
                     </Border>
-
-                    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
-
-                    <controls:WrapPanel HorizontalSpacing="32" VerticalSpacing="12">
-                        <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" Header="Hide QuietLog from screen sharing" OnContent="On" OffContent="Off" IsOn="False" Toggled="HideFromShareToggle_Toggled" />
-                        <Button x:Name="CopyConsentButton" Click="Consent_Click">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE8C8;" FontSize="14" />
-                                <TextBlock x:Uid="CopyConsentLabel" Text="Copy consent note" />
-                            </StackPanel>
-                        </Button>
-                    </controls:WrapPanel>
-
-                    <TextBlock
-                        x:Uid="FooterText"
-                        Text="QuietLog · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions"
-                        TextWrapping="Wrap"
-                        Style="{StaticResource CaptionTextBlockStyle}"
-                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                 </StackPanel>
             </ScrollViewer>
-
-            <Grid x:Name="MeetingPanel" Grid.Row="0" Padding="32,24,32,0" RowSpacing="12" Visibility="Collapsed">
+            <Grid x:Name="MeetingPanel" Padding="42,34,42,10" RowSpacing="13" Visibility="Collapsed">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-
-                <Grid ColumnSpacing="8">
+                <Grid ColumnSpacing="13">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <StackPanel Spacing="2">
-                        <TextBlock x:Name="MeetingTitleText" TextWrapping="Wrap" Style="{StaticResource SubtitleTextBlockStyle}" />
-                        <TextBlock x:Name="MeetingMetaText" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Spacing="5">
+                        <TextBlock x:Name="MeetingTitleText" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Name="MeetingMetaText" Style="{StaticResource MutedTextStyle}" FontSize="14" />
                     </StackPanel>
-                    <Button x:Name="CopyPromptButton" Grid.Column="1" VerticalAlignment="Top" Click="CopyPrompt_Click">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE8C8;" FontSize="14" />
-                            <TextBlock x:Uid="CopyPromptLabel" Text="Copy AI prompt" />
-                        </StackPanel>
-                    </Button>
-                    <DropDownButton x:Name="ExportButton" Grid.Column="2" VerticalAlignment="Top">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE896;" FontSize="14" />
-                            <TextBlock x:Uid="ExportLabel" Text="Export" />
-                        </StackPanel>
-                        <DropDownButton.Flyout>
-                            <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                <MenuFlyoutItem x:Name="ExportMdItem" x:Uid="ExportMdItem" Text="Markdown (.md)" Click="ExportMd_Click" />
-                                <MenuFlyoutItem x:Name="ExportDocxItem" x:Uid="ExportDocxItem" Text="Word (.docx) · Pro" Click="ExportDocx_Click" />
-                                <MenuFlyoutItem x:Name="ExportSrtItem" x:Uid="ExportSrtItem" Text="Subtitles (.srt) · Pro" Click="ExportSrt_Click" />
-                            </MenuFlyout>
-                        </DropDownButton.Flyout>
-                    </DropDownButton>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Spacing="7" Margin="0,4,0,0">
+                        <DropDownButton x:Name="ExportButton" x:Uid="ExportButton" Content="Export" IsEnabled="False">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                    <MenuFlyoutItem x:Name="ExportMdItem" x:Uid="ExportMdItem" Text="Markdown (.md)" Click="ExportMd_Click" />
+                                    <MenuFlyoutItem x:Name="ExportDocxItem" x:Uid="ExportDocxItem" Text="Word (.docx) · Pro" Click="ExportDocx_Click" />
+                                    <MenuFlyoutItem x:Name="ExportSrtItem" x:Uid="ExportSrtItem" Text="Subtitles (.srt) · Pro" Click="ExportSrt_Click" />
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem x:Name="CopyPromptButton" x:Uid="CopyPromptLabel" Text="Copy transcript for external AI"
+                                        Click="CopyPrompt_Click" />
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <Button x:Name="MeetingMenuButton" IsEnabled="False" Padding="9,7">
+                            <FontIcon Glyph="&#xE712;" FontSize="17" />
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                    <MenuFlyoutItem x:Uid="RenameMeetingItem" Text="Rename meeting" Click="RenameMeeting_Click" />
+                                    <MenuFlyoutItem x:Uid="DeleteMeetingItem" Text="Delete meeting" Click="DeleteMeeting_Click" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
                 </Grid>
 
-                <SelectorBar x:Name="MeetingTabs" Grid.Row="1" SelectionChanged="MeetingTabs_SelectionChanged">
-                    <SelectorBarItem x:Name="TranscriptTab" x:Uid="TranscriptTab" Text="Transcript" IsSelected="True" />
-                    <SelectorBarItem x:Name="HighlightsTab" x:Uid="HighlightsTab" Text="Highlights" />
+                <TextBlock x:Name="MeetingWarningText" Grid.Row="1" Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                    TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" />
+
+                <SelectorBar x:Name="MeetingTabs" Grid.Row="2" SelectionChanged="MeetingTabs_SelectionChanged" HorizontalAlignment="Left">
+                    <SelectorBarItem x:Name="HighlightsTab" x:Uid="HighlightsTab" Text="Brief" IsSelected="True" />
+                    <SelectorBarItem x:Name="TranscriptTab" x:Uid="TranscriptTab" Text="Transcript" />
                 </SelectorBar>
 
-                <TextBlock x:Name="MeetingEmptyText" Grid.Row="2" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed" />
+                <StackPanel Grid.Row="3" Spacing="7">
+                    <controls:WrapPanel x:Name="TranscriptSearchPanel" HorizontalSpacing="8" VerticalSpacing="8" Visibility="Collapsed">
+                        <TextBox x:Name="TranscriptSearchBox" x:Uid="TranscriptSearchBox" PlaceholderText="Find in transcript"
+                            Width="184" TextChanged="TranscriptSearchBox_TextChanged" />
+                        <Button x:Name="EditTranscriptButton" x:Uid="EditTranscriptButton" Content="Edit selected line" IsEnabled="False"
+                            Click="EditTranscript_Click" />
+                        <Button x:Name="CopyExcerptButton" x:Uid="CopyExcerptButton" Content="Copy excerpt" IsEnabled="False" Click="CopyExcerpt_Click" />
+                    </controls:WrapPanel>
+                    <TextBlock x:Name="TranscriptSearchStatus" Style="{StaticResource MutedTextStyle}" Visibility="Collapsed"
+                        AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock x:Name="MeetingEmptyText" Style="{StaticResource MutedTextStyle}" Visibility="Collapsed"
+                        AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
 
-                <ListView
-                    x:Name="TranscriptList"
-                    Grid.Row="3"
-                    SelectionMode="None"
-                    Padding="0,0,0,16"
-                    ItemContainerStyle="{StaticResource StretchListItemStyle}"
-                    ItemTemplateSelector="{StaticResource TranscriptTemplateSelector}" />
-                <ListView
-                    x:Name="HighlightsList"
-                    Grid.Row="3"
-                    SelectionMode="None"
-                    IsItemClickEnabled="True"
-                    ItemClick="HighlightsList_ItemClick"
-                    ItemContainerStyle="{StaticResource StretchListItemStyle}"
-                    ItemTemplate="{StaticResource PinListTemplate}"
-                    Visibility="Collapsed" />
+                <ListView x:Name="TranscriptList" Grid.Row="4" SelectionMode="Single" IsItemClickEnabled="True" ItemClick="TranscriptList_ItemClick"
+                    SelectionChanged="TranscriptList_SelectionChanged" ItemContainerStyle="{StaticResource ListItemStyle}"
+                    ItemTemplateSelector="{StaticResource TranscriptTemplates}" Padding="0,0,0,8" />
+                <ListView x:Name="HighlightsList" Grid.Row="4" SelectionMode="None" IsItemClickEnabled="True" ItemClick="HighlightsList_ItemClick"
+                    ItemContainerStyle="{StaticResource ListItemStyle}" ItemTemplate="{StaticResource BriefItemTemplate}"
+                    Padding="0,0,0,8" Visibility="Collapsed" />
             </Grid>
-
-            <Border Grid.Row="1" Padding="32,8" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
-                <TextBlock x:Name="StatusText" x:Uid="StatusText" Text="Ready" TextWrapping="Wrap" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Border Grid.Row="1" Padding="20,8" BorderBrush="{ThemeResource WorkspaceOutlineBrush}" BorderThickness="0,1,0,0">
+                <TextBlock x:Name="StatusText" x:Uid="StatusText" Text="Ready" Style="{StaticResource MutedTextStyle}"
+                    AutomationProperties.LiveSetting="Polite" />
             </Border>
         </Grid>
+
+        <Border x:Name="LiveRecordingBar" Grid.Row="1" Grid.ColumnSpan="2" Padding="16,9" Visibility="Collapsed"
+            Background="{ThemeResource RecordingBarBrush}" BorderBrush="{ThemeResource WorkspaceOutlineBrush}" BorderThickness="0,1,0,0">
+            <controls:WrapPanel HorizontalSpacing="14" VerticalSpacing="7">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" Fill="{ThemeResource SystemFillColorCriticalBrush}" />
+                    <TextBlock x:Uid="RecordingBadge" Text="Recording" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock x:Name="TimerText" Text="00:00:00" FontFamily="Consolas" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button x:Name="StopButton" x:Uid="StopButton" Style="{StaticResource AccentButtonStyle}" Content="Stop and transcribe"
+                    Click="StopButton_Click" />
+                <Button x:Name="PinDecisionButton" x:Uid="PinDecisionButton" Content="Pin decision" Click="PinDecision_Click" />
+                <Button x:Name="PinActionButton" x:Uid="PinActionButton" Content="Pin action" Click="PinAction_Click" />
+            </controls:WrapPanel>
+        </Border>
     </Grid>
 </Window>

@@ -12,8 +12,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="VaultHeading.Text" xml:space="preserve"><value>会議一覧</value></data>
-  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>会議を検索 (Pro)</value></data>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>会議ライブラリ</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>会議を検索</value></data>
   <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro を購入</value></data>
   <data name="ModelFastItem.Content" xml:space="preserve"><value>高速 (Tiny · 75 MB)</value></data>
   <data name="ModelBalancedItem.Content" xml:space="preserve"><value>標準 (Base · 142 MB)</value></data>
@@ -21,35 +21,53 @@
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>オン</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>オフ</value></data>
   <data name="StatusText.Text" xml:space="preserve"><value>準備完了</value></data>
-  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Preetam Shenoy による個人開発 · ボットなし · クラウドなし · サブスクなし</value></data>
-  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>画面共有で QuietLog を非表示にする</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>対応する画面共有で QuietLog を非表示にする</value></data>
   <data name="NewRecordingLabel.Text" xml:space="preserve"><value>新しい録音</value></data>
   <data name="RecordHeading.Text" xml:space="preserve"><value>新しい録音</value></data>
   <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>録音した会議がここに表示されます。</value></data>
   <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
-  <data name="ProCardBody.Text" xml:space="preserve"><value>20 分の制限なしで録音し、すべての会議を検索して、Word や字幕に書き出せます。買い切りです。</value></data>
+  <data name="ProCardBody.Text" xml:space="preserve"><value>長時間録音、ライブラリ検索、追加の書き出し形式。</value></data>
   <data name="RecordSubheading.Text" xml:space="preserve"><value>音声と文字起こしはこの PC 内にとどまります。</value></data>
   <data name="ModelCardTitle.Text" xml:space="preserve"><value>音声モデル</value></data>
-  <data name="DownloadModelButton.Content" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="DownloadModelButton.Content" xml:space="preserve"><value>音声モデルをダウンロード</value></data>
   <data name="CancelDownloadButton.Content" xml:space="preserve"><value>キャンセル</value></data>
-  <data name="RecordButtonLabel.Text" xml:space="preserve"><value>録音開始</value></data>
   <data name="RecordHint.Text" xml:space="preserve"><value>音声モデルの準備ができると使用できます</value></data>
   <data name="RecordingBadge.Text" xml:space="preserve"><value>録音中</value></data>
-  <data name="MeLevelLabel.Text" xml:space="preserve"><value>自分</value></data>
-  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>相手</value></data>
-  <data name="PinDecisionLabel.Text" xml:space="preserve"><value>決定をピン留め</value></data>
-  <data name="PinActionLabel.Text" xml:space="preserve"><value>アクションをピン留め</value></data>
-  <data name="StopLabel.Text" xml:space="preserve"><value>停止して文字起こし</value></data>
-  <data name="LivePinsHeading.Text" xml:space="preserve"><value>これまでのピン</value></data>
-  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>追加したピンがここに表示されます。</value></data>
-  <data name="RecordingNote.Text" xml:space="preserve"><value>文字起こしは停止後にこの PC 上で作成されます。</value></data>
+  <data name="MeLevelLabel.Text" xml:space="preserve"><value>マイク</value></data>
+  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>システム音声</value></data>
+  <data name="LivePinsHeading.Text" xml:space="preserve"><value>ピン留めした場面</value></data>
+  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>決定事項やアクションをピン留めすると概要から確認できます。</value></data>
   <data name="RetryButton.Content" xml:space="preserve"><value>文字起こしを再試行</value></data>
-  <data name="CopyConsentLabel.Text" xml:space="preserve"><value>同意の案内をコピー</value></data>
-  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>AI プロンプトをコピー</value></data>
-  <data name="ExportLabel.Text" xml:space="preserve"><value>書き出し</value></data>
+  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>外部 AI 用に文字起こしをコピー</value></data>
   <data name="ExportMdItem.Text" xml:space="preserve"><value>Markdown (.md)</value></data>
   <data name="ExportDocxItem.Text" xml:space="preserve"><value>Word (.docx) · Pro</value></data>
   <data name="ExportSrtItem.Text" xml:space="preserve"><value>字幕 (.srt) · Pro</value></data>
   <data name="TranscriptTab.Text" xml:space="preserve"><value>文字起こし</value></data>
-  <data name="HighlightsTab.Text" xml:space="preserve"><value>ハイライト</value></data>
+  <data name="HighlightsTab.Text" xml:space="preserve"><value>概要</value></data>
+  <data name="VaultMoreButton.Content" xml:space="preserve"><value>さらに会議を表示</value></data>
+  <data name="VaultRetryButton.Content" xml:space="preserve"><value>ライブラリを開き直す</value></data>
+  <data name="RecoveryNoticeButton.Content" xml:space="preserve"><value>録音を復元</value></data>
+  <data name="RestoreProButton.Content" xml:space="preserve"><value>購入を復元</value></data>
+  <data name="RecordingSettings.Header" xml:space="preserve"><value>録音設定</value></data>
+  <data name="ModelPicker.Header" xml:space="preserve"><value>音声モデルの品質</value></data>
+  <data name="AudioSourcesHeading.Text" xml:space="preserve"><value>音声ソース</value></data>
+  <data name="RecoveryModelPicker.Header" xml:space="preserve"><value>復元用の音声モデル</value></data>
+  <data name="RecoveryDownloadButton.Content" xml:space="preserve"><value>モデルをダウンロード</value></data>
+  <data name="RecoveryRepairButton.Content" xml:space="preserve"><value>モデルを置き換える</value></data>
+  <data name="RecoveryCancelDownloadButton.Content" xml:space="preserve"><value>ダウンロードをキャンセル</value></data>
+  <data name="DeferRecoveryButton.Content" xml:space="preserve"><value>後で復元</value></data>
+  <data name="DiscardRecoveryButton.Content" xml:space="preserve"><value>録音を破棄</value></data>
+  <data name="RenameMeetingItem.Text" xml:space="preserve"><value>会議名を変更</value></data>
+  <data name="DeleteMeetingItem.Text" xml:space="preserve"><value>会議を削除</value></data>
+  <data name="TranscriptSearchBox.PlaceholderText" xml:space="preserve"><value>文字起こし内を検索</value></data>
+  <data name="EditTranscriptButton.Content" xml:space="preserve"><value>選択した行を編集</value></data>
+  <data name="CopyExcerptButton.Content" xml:space="preserve"><value>抜粋をコピー</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>録音開始</value></data>
+  <data name="PinDecisionButton.Content" xml:space="preserve"><value>決定をピン留め</value></data>
+  <data name="PinActionButton.Content" xml:space="preserve"><value>アクションをピン留め</value></data>
+  <data name="StopButton.Content" xml:space="preserve"><value>停止して文字起こし</value></data>
+  <data name="ExportButton.Content" xml:space="preserve"><value>書き出し</value></data>
+  <data name="RecoveryFastItem.Content" xml:space="preserve"><value>高速 (Tiny · 75 MB)</value></data>
+  <data name="RecoveryBalancedItem.Content" xml:space="preserve"><value>標準 (Base · 142 MB)</value></data>
+  <data name="RecoveryAccurateItem.Content" xml:space="preserve"><value>高精度 (Small · 466 MB)</value></data>
 </root>

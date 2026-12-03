@@ -52,6 +52,9 @@ public sealed class SpeechTrackWriter : IDisposable
     /// <summary>Number of samples that came from the device (excludes silence padding).</summary>
     public long CapturedSamples { get; private set; }
 
+    /// <summary>Whether a device supplied a sample above a -60 dBFS peak.</summary>
+    public bool HasSignal { get; private set; }
+
     public TimeSpan Duration => TimeSpan.FromSeconds((double)SamplesWritten / TargetSampleRate);
 
     /// <summary>
@@ -103,7 +106,11 @@ public sealed class SpeechTrackWriter : IDisposable
             var frames = DecodeToMono(_source, buffer, offset, count);
             if (frames == 0) return;
             for (int i = 0; i < frames; i++)
+            {
+                if (!float.IsFinite(_mono[i])) _mono[i] = 0;
                 _peak = Math.Max(_peak, Math.Abs(_mono[i]));
+            }
+            HasSignal |= _peak > 0.001f;
 
             var incoming = (long)Math.Round(frames * (double)TargetSampleRate / _source.SampleRate);
             var expectedEnd = (long)(sessionPositionAtEnd.TotalSeconds * TargetSampleRate);
@@ -197,7 +204,7 @@ public sealed class SpeechTrackWriter : IDisposable
         if (_pcm16.Length < bytes) _pcm16 = new byte[bytes];
         for (int i = 0; i < count; i++)
         {
-            var v = (short)Math.Clamp((int)MathF.Round(samples[i] * 32767f), short.MinValue, short.MaxValue);
+            var v = (short)Math.Clamp(MathF.Round(samples[i] * 32767f), short.MinValue, short.MaxValue);
             _pcm16[2 * i] = (byte)v;
             _pcm16[2 * i + 1] = (byte)(v >> 8);
         }
