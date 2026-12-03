@@ -24,11 +24,11 @@
   <data name="ModelAccurateItem.Content" xml:space="preserve"><value>Preciso (Small · 466 MB)</value></data>
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Oculto al compartir</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Visible</value></data>
-  <data name="StatusText.Text" xml:space="preserve"><value>Listo · 00:00 · 100% sin conexión</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Listo · 00:00 · Procesamiento local</value></data>
   <data name="ExportMdButton.Content" xml:space="preserve"><value>Exportar .md</value></data>
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>Exportar .docx (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>Exportar .srt (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>Copiar prompt IA</value></data>
   <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>La transcripción aparecerá aquí.</value></data>
-  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Desarrollado independientemente por Preetam Shenoy · Sin bots · Sin nube · Sin suscripciones</value></data>
+  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Desarrollado independientemente por Preetam Shenoy · Sin bots · Sin nube · Sin suscripciones</value></data>
 </root>

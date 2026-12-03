@@ -67,7 +67,14 @@ public static class AppStrings
     public static string StatusProUnlocked => Get(nameof(StatusProUnlocked));
     public static string ButtonStartRecording => Get(nameof(ButtonStartRecording));
     public static string ButtonStopAndTranscribe => Get(nameof(ButtonStopAndTranscribe));
+    public static string ButtonRetryTranscription => Get(nameof(ButtonRetryTranscription));
+    public static string DialogBeforeRecordingTitle => Get(nameof(DialogBeforeRecordingTitle));
+    public static string DialogBeforeRecordingContent => Get(nameof(DialogBeforeRecordingContent));
+    public static string DialogContinue => Get(nameof(DialogContinue));
+    public static string DialogCancel => Get(nameof(DialogCancel));
     public static string ConsentNoticeText => Get(nameof(ConsentNoticeText));
+    public static string StatusAudioInterruptedSaved => Get(nameof(StatusAudioInterruptedSaved));
+    public static string StatusProUnavailable => Get(nameof(StatusProUnavailable));
     public static string FileTypeMarkdown => Get(nameof(FileTypeMarkdown));
     public static string FileTypeWordDocument => Get(nameof(FileTypeWordDocument));
     public static string FileTypeSubRip => Get(nameof(FileTypeSubRip));

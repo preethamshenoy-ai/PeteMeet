@@ -1,6 +1,6 @@
 # QuietLog: Microsoft Store (Partner Center) upload procedure
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-03
 **Folder:** `C:\Users\preetamshenoy\Programming\SpyLog`
 **Repository:** https://github.com/preethamshenoy-ai/PeteMeet (working branch `feat/quietlog-v1.1`, PR #1 open into `main`)
 
@@ -35,9 +35,9 @@ after each step.
 
 | Item | State |
 |---|---|
-| Code | PR #1 (`feat/quietlog-v1.1`) has the Store-readiness changes and is **not merged**. 40 of 40 tests pass. |
-| Product name reserved in Partner Center | **Not done**, as far as this repository records. Check in Partner Center first. |
-| Package identity in the manifest | **Placeholder** (`Publisher="CN=PreetamShenoy"`). Partner Center rejects these packages until section 5 is done. |
+| Code | PR #1 (`feat/quietlog-v1.1`) has the Store-readiness changes and is **not merged**. 40 of 40 tests pass. Follow-up certification fixes are present in the working tree but are not committed or pushed. |
+| Product name reserved in Partner Center | **Done 2026-12-03:** `QuietLog: Offline Meeting Notes`, Store ID `9MXBR716LQJP`, status *In draft*. Partner Center drops the reservation unless the app is submitted within three months (by about 2027-03-03). |
+| Package identity in the manifest | **Placeholder** (`Name="PreetamShenoy.QuietLog"`, `Publisher="CN=PreetamShenoy"`). The Partner Center values are in section 10; section 5 puts them in the manifest once the working tree is clean. |
 | QuietLog Pro add-on | **Not created.** The app hides *Unlock Pro* until a build has its Store ID. |
 | Privacy policy and support pages | **Not published.** A draft is in [README.md](README.md#privacy-disclosure-draft). |
 | Upload packages | Only test builds exist, with the placeholder identity. **Not uploadable.** |
@@ -316,26 +316,30 @@ Values to record:
 
 | Field | Value |
 |---|---|
-| Reserved name(s) | |
-| Package/Identity/Name | |
-| Package/Identity/Publisher | |
-| App Store ID / Package Family Name | |
+| Reserved name(s) | `QuietLog: Offline Meeting Notes` (2026-12-03) |
+| Package/Identity/Name | `PreetamShenoy.QuietLogOfflineMeetingNotes` |
+| Package/Identity/Publisher | `CN=9EB9AD0D-A7E1-41FE-9350-58CBA5BDD1DC` (PublisherDisplayName `Preetam Shenoy`) |
+| App Store ID / Package Family Name | `9MXBR716LQJP` / `PreetamShenoy.QuietLogOfflineMeetingNotes_2rp36cd9831vm` |
 | Pro add-on Store ID / content type chosen | |
 | Privacy policy URL / support URL | |
 | Commit packaged | |
 | Screenshot folder | |
-| Store link | |
+| Store link | `https://apps.microsoft.com/detail/9MXBR716LQJP` (live only after release) |
 
 | Date | Who | Step | Result |
 |---|---|---|---|
 | 2026-11-29 | Claude | Ran the section 6 test, build and check blocks with a test Store ID, output in a temporary folder | Tests 40 of 40 passed. Both `.msix` files built in about 30 seconds each (47.8 MB x64, 46.2 MB arm64). The check showed the placeholder identity, `1.0.0.0`, x64 and arm64, and `ProIdInside : True`. These test packages are not uploadable. Sections 7 to 9 have not been run. |
 | 2026-11-29 | Claude | Tried `UapAppxPackageBuildMode=StoreUpload` with `dotnet build` | Fails on x64 and ARM64 (`System.Security.Permissions` not found); switched to plain `.msix` upload |
+| 2026-12-03 | Codex | Corrected Store-facing copy and localized consent/recovery UI | Removed the inaccurate `100% Offline` claim before the first model download, localized the consent dialog and recovery messages in all six supported languages, and removed the v1.1 footer mismatch. Changes are local only; Partner Center setup and submission remain undone. |
+| 2026-12-03 | Codex | Attempted to open Partner Center to begin setup | Browser attachment was blocked by the desktop session's network-policy requirement. No Partner Center account changes were made. |
+| 2026-12-03 | Claude | Reviewed the uncommitted Codex fixes, ran the tests and an x64 Release build | The 8 new strings are in all six `.resx` files and the status and footer changes are in all six `.resw` files. No hard-coded UI strings remain in `MainWindow.xaml.cs`. Tests 40 of 40 passed; the app built with 0 warnings and 0 errors. One wording point for the publisher: the footer still says "Zero Cloud" although the speech model downloads from Hugging Face. Changes are still uncommitted. |
+| 2026-12-03 | Claude | Opened Partner Center in the publisher's signed-in Chrome, *Apps and games* overview (read only) | 4 products listed, none is QuietLog. The name is not reserved. Hidden products (*Show/hide products*) were not checked. No changes made. |
+| 2026-12-03 | Claude, on the publisher's yes in chat | Section 4 step 1: *New product* > *MSIX or PWA app*, reserved `QuietLog: Offline Meeting Notes` | Name was available and is reserved. Product is *In draft*, Store ID `9MXBR716LQJP`. |
+| 2026-12-03 | Claude | Section 4 step 2: copied *Product identity* into the values table | Publisher matches the NeuroOrbit value. `Name` differs from the manifest placeholder (`PreetamShenoy.QuietLog`). Manifest not edited yet: section 5 needs a clean working tree first. |
 
 ## Known gaps to decide before submitting
 
 These came up while writing this procedure. They are the publisher's call, and none blocks the upload by itself:
 
-- The app footer says `QuietLog v1.1`, but the package version is `1.0.0.0`.
-- The status line reads `100% Offline`, although the first recording needs internet for the model download. Reviewers check that text is accurate (policy 10.1).
-- The consent dialog ("Before recording") is English-only, though the app is in six languages. `PROGRESS.md` lists this gap.
+- The app still needs a clean signed-package smoke test after the Partner Center identity and add-on Store ID are configured.
 - No recording recovery after an app restart, and no automatic switch when the audio device changes (from `PROGRESS.md`).

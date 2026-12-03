@@ -24,11 +24,11 @@
   <data name="ModelAccurateItem.Content" xml:space="preserve"><value>高精度 (Small · 466 MB)</value></data>
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>画面共有で非表示</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>表示</value></data>
-  <data name="StatusText.Text" xml:space="preserve"><value>準備完了 · 00:00 · 100% オフライン</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>準備完了 · 00:00 · ローカル処理</value></data>
   <data name="ExportMdButton.Content" xml:space="preserve"><value>.md エクスポート</value></data>
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>.docx エクスポート (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>.srt エクスポート (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>AI プロンプトをコピー</value></data>
   <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>文字起こしがここに表示されます。</value></data>
-  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Preetam Shenoy による個人開発 · ボットなし · クラウドなし · サブスクなし</value></data>
+  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Preetam Shenoy による個人開発 · ボットなし · クラウドなし · サブスクなし</value></data>
 </root>

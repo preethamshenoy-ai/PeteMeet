@@ -29,9 +29,9 @@
   <data name="TagAction" xml:space="preserve"><value>Action</value></data>
   <data name="PinMarkedTextFormat" xml:space="preserve"><value>Marked {0} at {1}</value></data>
   <data name="StatusPinnedFormat" xml:space="preserve"><value>Pinned [{0}] at {1}</value></data>
-  <data name="StatusReady" xml:space="preserve"><value>Ready · 00:00 · 100% Offline</value></data>
-  <data name="StatusRecordingOffline" xml:space="preserve"><value>Recording · 00:00 · 100% Offline</value></data>
-  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Recording · {0} · Mic + System Audio (Offline)</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Ready · 00:00 · Local processing</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>Recording · 00:00 · Local processing</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Recording · {0} · Mic + System Audio (local)</value></data>
   <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>Recording · {0} · Free 20:00 cap approaching (Unlock Pro for unlimited)</value></data>
   <data name="StatusFreeLimitReached" xml:space="preserve"><value>20:00 Free Limit Reached — Stopping &amp; Saving Locally...</value></data>
   <data name="StatusPreparingWhisper" xml:space="preserve"><value>Preparing local Whisper engine...</value></data>
@@ -56,9 +56,16 @@
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro unlocked — thank you!</value></data>
   <data name="ButtonStartRecording" xml:space="preserve"><value>Start Recording</value></data>
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stop &amp; Transcribe</value></data>
+  <data name="ButtonRetryTranscription" xml:space="preserve"><value>Retry transcription</value></data>
+  <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>Before recording</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>QuietLog captures your microphone and system audio. Notify everyone and obtain any required consent before you start.</value></data>
+  <data name="DialogContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>Note: I'm recording local offline notes on my PC for personal reference (no bot, no cloud upload). Let me know if you prefer I pause.</value></data>
+  <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>Audio capture was interrupted. The partial meeting was saved locally.</value></data>
+  <data name="StatusProUnavailable" xml:space="preserve"><value>Pro is unavailable in this build.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word Document</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip Subtitles</value></data>
-  <data name="DownloadingModelFormat" xml:space="preserve"><value>Downloading offline {0} model once to your PC...</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>Downloading the {0} model once to your PC...</value></data>
 </root>

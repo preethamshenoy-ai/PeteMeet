@@ -1,6 +1,6 @@
 # PeteMeet / QuietLog — Progress Log
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-03
 
 **Workspace:** `c:\Users\preetamshenoy\Programming\SpyLog`  
 **Repository:** https://github.com/preethamshenoy-ai/PeteMeet  
@@ -9,6 +9,8 @@
 ## Latest status | 2026-11-29
 
 The Store-readiness changes are in PR #1 for review. Local verification produced unsigned x64 and ARM64 Release MSIX packages. The Microsoft Store release is pending Partner Center configuration and signed-package validation.
+
+Follow-up certification fixes are now prepared locally: the UI no longer claims "100% Offline" before the first model download, consent and recovery messages are localized across all six supported languages, and the footer no longer advertises v1.1 while the first Store package is version 1.0.0.0. These follow-up changes are not yet committed or pushed.
 
 - Retargeted the app, core library and tests to .NET 10. Updated Windows App SDK and SQLite, bundled the .NET runtime for both architectures, and fixed capability ordering in the MSIX manifest.
 - Added a consent confirmation before capture and moved speech model preparation ahead of recording. Disabled screen-share hiding by default, removed the conflicting global shortcuts, and blocked window closure during active capture or transcription.
@@ -31,7 +33,7 @@ The full submission steps, including the Partner Center values to record and a h
 - [ ] Build the Store submission bundle and verify signed installations on clean x64 and ARM64 PCs. Test initial model download, offline transcription, audio-device interruption, the free-tier limit, Pro purchase and restoration, and run the Windows App Certification Kit.
 - [ ] Complete Partner Center submission after validation.
 
-Known gaps include recording recovery after app restart, automatic audio-device switching, and localization of the new consent and recovery messages.
+Known gaps include recording recovery after app restart and automatic audio-device switching.
 
 ## Previous status | 2026-11-28
 

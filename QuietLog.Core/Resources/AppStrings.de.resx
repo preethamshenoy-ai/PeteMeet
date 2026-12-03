@@ -29,9 +29,9 @@
   <data name="TagAction" xml:space="preserve"><value>Aufgabe</value></data>
   <data name="PinMarkedTextFormat" xml:space="preserve"><value>{0} markiert bei {1}</value></data>
   <data name="StatusPinnedFormat" xml:space="preserve"><value>[{0}] bei {1} angeheftet</value></data>
-  <data name="StatusReady" xml:space="preserve"><value>Bereit · 00:00 · 100 % Offline</value></data>
-  <data name="StatusRecordingOffline" xml:space="preserve"><value>Aufnahme · 00:00 · 100 % Offline</value></data>
-  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Aufnahme · {0} · Mikrofon + Systemaudio (Offline)</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Bereit · 00:00 · Lokale Verarbeitung</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>Aufnahme · 00:00 · Lokale Verarbeitung</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Aufnahme · {0} · Mikrofon + Systemaudio (lokal)</value></data>
   <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>Aufnahme · {0} · Kostenloses 20:00-Limit fast erreicht (Pro für unbegrenzt freischalten)</value></data>
   <data name="StatusFreeLimitReached" xml:space="preserve"><value>Kostenloses 20:00-Limit erreicht — Wird gestoppt &amp; lokal gespeichert...</value></data>
   <data name="StatusPreparingWhisper" xml:space="preserve"><value>Lokale Whisper-Engine wird vorbereitet...</value></data>
@@ -56,9 +56,16 @@
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro freigeschaltet — vielen Dank!</value></data>
   <data name="ButtonStartRecording" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stoppen &amp; transkribieren</value></data>
+  <data name="ButtonRetryTranscription" xml:space="preserve"><value>Transkription wiederholen</value></data>
+  <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>Vor der Aufnahme</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>QuietLog erfasst Ihr Mikrofon und Systemaudio. Informieren Sie alle Beteiligten und holen Sie die erforderliche Zustimmung ein, bevor Sie beginnen.</value></data>
+  <data name="DialogContinue" xml:space="preserve"><value>Weiter</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>Hinweis: Ich nehme lokale Offline-Notizen auf meinem PC für persönliche Zwecke auf (kein Bot, kein Cloud-Upload). Bitte sagen Sie Bescheid, falls ich pausieren soll.</value></data>
+  <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>Die Audioaufnahme wurde unterbrochen. Die teilweise Aufzeichnung wurde lokal gespeichert.</value></data>
+  <data name="StatusProUnavailable" xml:space="preserve"><value>Pro ist in diesem Build nicht verfügbar.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word-Dokument</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip-Untertitel</value></data>
-  <data name="DownloadingModelFormat" xml:space="preserve"><value>Lade das Offline-Modell {0} einmalig auf Ihren PC herunter...</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>Lade das {0}-Modell einmalig auf Ihren PC herunter...</value></data>
 </root>

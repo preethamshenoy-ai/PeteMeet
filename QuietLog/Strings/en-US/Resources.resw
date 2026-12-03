@@ -24,11 +24,11 @@
   <data name="ModelAccurateItem.Content" xml:space="preserve"><value>Accurate (Small · 466 MB)</value></data>
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Hidden on Share</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Visible</value></data>
-  <data name="StatusText.Text" xml:space="preserve"><value>Ready · 00:00 · 100% Offline</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Ready · 00:00 · Local processing</value></data>
   <data name="ExportMdButton.Content" xml:space="preserve"><value>Export .md</value></data>
   <data name="ExportDocxButton.Content" xml:space="preserve"><value>Export .docx (Pro)</value></data>
   <data name="ExportSrtButton.Content" xml:space="preserve"><value>Export .srt (Pro)</value></data>
   <data name="CopyPromptButton.Content" xml:space="preserve"><value>Copy AI Prompt</value></data>
   <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Your transcript appears here.</value></data>
-  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog v1.1 · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions</value></data>
+  <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions</value></data>
 </root>

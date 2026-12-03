@@ -66,7 +66,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock x:Name="StatusText" x:Uid="StatusText" Grid.Column="0" Text="Ready · 00:00 · 100% Offline" VerticalAlignment="Center" Opacity="0.8" />
+                <TextBlock x:Name="StatusText" x:Uid="StatusText" Grid.Column="0" Text="Ready · 00:00 · Local processing" VerticalAlignment="Center" Opacity="0.8" />
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                     <Button x:Uid="ExportMdButton" Content="Export .md" Click="ExportMd_Click" />
                     <Button x:Uid="ExportDocxButton" Content="Export .docx (Pro)" Click="ExportDocx_Click" />
@@ -87,7 +87,7 @@
             <TextBlock
                 x:Uid="FooterText"
                 Grid.Row="3"
-                Text="QuietLog v1.1 · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions"
+                Text="QuietLog · Built independently by Preetam Shenoy · Zero Bots · Zero Cloud · Zero Subscriptions"
                 FontSize="12"
                 Opacity="0.65" />
         </Grid>

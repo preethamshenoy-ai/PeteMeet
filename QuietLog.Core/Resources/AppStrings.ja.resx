@@ -29,9 +29,9 @@
   <data name="TagAction" xml:space="preserve"><value>アクション</value></data>
   <data name="PinMarkedTextFormat" xml:space="preserve"><value>{1} に {0} をマークしました</value></data>
   <data name="StatusPinnedFormat" xml:space="preserve"><value>{1} に [{0}] をピン留めしました</value></data>
-  <data name="StatusReady" xml:space="preserve"><value>準備完了 · 00:00 · 100% オフライン</value></data>
-  <data name="StatusRecordingOffline" xml:space="preserve"><value>録音中 · 00:00 · 100% オフライン</value></data>
-  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>録音中 · {0} · マイク + システム音声 (オフライン)</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>準備完了 · 00:00 · ローカル処理</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>録音中 · 00:00 · ローカル処理</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>録音中 · {0} · マイク + システム音声 (ローカル)</value></data>
   <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>録音中 · {0} · 無料版 20:00 上限に近づいています (Pro で無制限)</value></data>
   <data name="StatusFreeLimitReached" xml:space="preserve"><value>無料版の 20:00 上限に達しました — 停止してローカルに保存中...</value></data>
   <data name="StatusPreparingWhisper" xml:space="preserve"><value>ローカル Whisper エンジンを準備中...</value></data>
@@ -56,9 +56,16 @@
   <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro が有効になりました — ありがとうございます！</value></data>
   <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始</value></data>
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし</value></data>
+  <data name="ButtonRetryTranscription" xml:space="preserve"><value>文字起こしを再試行</value></data>
+  <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>録音を開始する前に</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>QuietLog はマイクとシステム音声を録音します。開始する前に全員へ知らせ、必要な同意を得てください。</value></data>
+  <data name="DialogContinue" xml:space="preserve"><value>続行</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>キャンセル</value></data>
   <data name="ConsentNoticeText" xml:space="preserve"><value>お知らせ: 個人メモ用に PC 上でローカル・オフライン録音を行っています（ボットなし、クラウド送信なし）。一時停止をご希望の場合はお知らせください。</value></data>
+  <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>音声のキャプチャが中断されました。録音途中の会議をローカルに保存しました。</value></data>
+  <data name="StatusProUnavailable" xml:space="preserve"><value>このビルドでは Pro を利用できません。</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word 文書</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip 字幕</value></data>
-  <data name="DownloadingModelFormat" xml:space="preserve"><value>オフライン用 {0} モデルを PC に初回ダウンロード中...</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>{0} モデルを PC に初回ダウンロード中...</value></data>
 </root>

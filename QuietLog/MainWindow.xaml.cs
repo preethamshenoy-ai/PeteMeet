@@ -112,10 +112,10 @@ public sealed partial class MainWindow : Window
                 var consent = new ContentDialog
                 {
                     XamlRoot = RecordButton.XamlRoot,
-                    Title = "Before recording",
-                    Content = "QuietLog captures your microphone and system audio. Notify everyone and obtain any required consent before you start.",
-                    PrimaryButtonText = "Continue",
-                    CloseButtonText = "Cancel"
+                    Title = AppStrings.DialogBeforeRecordingTitle,
+                    Content = AppStrings.DialogBeforeRecordingContent,
+                    PrimaryButtonText = AppStrings.DialogContinue,
+                    CloseButtonText = AppStrings.DialogCancel
                 };
                 try
                 {
@@ -201,7 +201,7 @@ public sealed partial class MainWindow : Window
             RefreshVaultList();
 
             StatusText.Text = interrupted
-                ? "Audio capture was interrupted. The partial meeting was saved."
+                ? AppStrings.StatusAudioInterruptedSaved
                 : AppStrings.Format(nameof(AppStrings.StatusSavedLocallyFormat), _currentSegments.Count);
         }
         catch (Exception ex)
@@ -210,7 +210,7 @@ public sealed partial class MainWindow : Window
         }
         finally
         {
-            RecordButton.Content = _pendingAudio != null ? "Retry transcription" : AppStrings.ButtonStartRecording;
+            RecordButton.Content = _pendingAudio != null ? AppStrings.ButtonRetryTranscription : AppStrings.ButtonStartRecording;
             RecordButton.IsEnabled = true;
             _stopLock.Release();
         }
@@ -323,7 +323,7 @@ public sealed partial class MainWindow : Window
         if (_purchaseInProgress || _preparing || _audio.IsRecording || _stopLock.CurrentCount == 0) return;
         if (!_license.IsConfigured)
         {
-            StatusText.Text = "Pro is unavailable in this build.";
+            StatusText.Text = AppStrings.StatusProUnavailable;
             return;
         }
         _purchaseInProgress = true;
