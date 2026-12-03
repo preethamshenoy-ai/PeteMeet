@@ -21,11 +21,11 @@
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>On</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Off</value></data>
   <data name="StatusText.Text" xml:space="preserve"><value>Ready</value></data>
-  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>Hide QuietLog in supported screen sharing</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>Hide Sotto in supported screen sharing</value></data>
   <data name="NewRecordingLabel.Text" xml:space="preserve"><value>New recording</value></data>
   <data name="RecordHeading.Text" xml:space="preserve"><value>New recording</value></data>
   <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>Recordings you make appear here.</value></data>
-  <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>Sotto Pro</value></data>
   <data name="ProCardBody.Text" xml:space="preserve"><value>Longer recordings, library search, and more export formats.</value></data>
   <data name="RecordSubheading.Text" xml:space="preserve"><value>Audio and transcripts stay on this PC.</value></data>
   <data name="ModelCardTitle.Text" xml:space="preserve"><value>Speech model</value></data>

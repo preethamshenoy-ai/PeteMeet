@@ -293,7 +293,7 @@ public sealed class RecordingSessionRepository : IDisposable
         DeleteManagedFile(Path.Combine(directory, LeaseFilename));
         var marker = Path.Combine(directory, DeletedFilename);
         if (Directory.EnumerateFileSystemEntries(directory).Any(path => path != marker))
-            throw new IOException("The recording folder contains files QuietLog did not create.");
+            throw new IOException("The recording folder contains files Sotto did not create.");
         DeleteManagedFile(marker);
         Directory.Delete(directory);
     }

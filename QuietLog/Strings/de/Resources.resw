@@ -21,11 +21,11 @@
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Ein</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Aus</value></data>
   <data name="StatusText.Text" xml:space="preserve"><value>Bereit</value></data>
-  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>QuietLog bei unterstützter Bildschirmfreigabe ausblenden</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>Sotto bei unterstützter Bildschirmfreigabe ausblenden</value></data>
   <data name="NewRecordingLabel.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
   <data name="RecordHeading.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
   <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>Ihre Aufnahmen erscheinen hier.</value></data>
-  <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>Sotto Pro</value></data>
   <data name="ProCardBody.Text" xml:space="preserve"><value>Längere Aufnahmen, Bibliothekssuche und weitere Exportformate.</value></data>
   <data name="RecordSubheading.Text" xml:space="preserve"><value>Audio und Transkripte bleiben auf diesem PC.</value></data>
   <data name="ModelCardTitle.Text" xml:space="preserve"><value>Sprachmodell</value></data>

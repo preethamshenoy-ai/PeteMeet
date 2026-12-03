@@ -12,12 +12,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="WindowTitle" xml:space="preserve"><value>QuietLog</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Sotto</value></data>
   <data name="UntitledMeeting" xml:space="preserve"><value>無題の会議</value></data>
   <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>会議 {0}</value></data>
-  <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-会議</value></data>
-  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の QuietLog でオフライン記録 · {0}</value></data>
-  <data name="DocxCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の QuietLog でオフライン記録 ({0})</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>Sotto-会議</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の Sotto でオフライン記録 · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の Sotto でオフライン記録 ({0})</value></data>
   <data name="MarkdownPinsHeading" xml:space="preserve"><value>ピン留めされた決定事項とアクション</value></data>
   <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>文字起こし全文</value></data>
   <data name="MarkdownNoSegments" xml:space="preserve"><value>文字起こしセグメントは記録されていません。</value></data>
@@ -50,10 +50,10 @@
   <data name="StatusPromptCopied" xml:space="preserve"><value>要約プロンプト + 文字起こしをクリップボードにコピーしました</value></data>
   <data name="StatusConsentCopied" xml:space="preserve"><value>録音同意メッセージをクリップボードにコピーしました</value></data>
   <data name="StatusClipboardBusy" xml:space="preserve"><value>クリップボードが使用中です — もう一度お試しください</value></data>
-  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>会議を横断する保管庫検索は QuietLog Pro の機能です。</value></data>
-  <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) エクスポートには QuietLog Pro が必要です。</value></data>
-  <data name="StatusSrtProRequired" xml:space="preserve"><value>字幕 (.srt) エクスポートには QuietLog Pro が必要です。</value></data>
-  <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro が有効になりました — ありがとうございます！</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>会議を横断する保管庫検索は Sotto Pro の機能です。</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) エクスポートには Sotto Pro が必要です。</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>字幕 (.srt) エクスポートには Sotto Pro が必要です。</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>Sotto Pro が有効になりました — ありがとうございます！</value></data>
   <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始</value></data>
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし</value></data>
   <data name="ButtonRetryTranscription" xml:space="preserve"><value>文字起こしを再試行</value></data>
@@ -61,7 +61,7 @@
   <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>録音する音声を選んでください。開始前に参加者全員へ知らせ、必要な同意を得てください。</value></data>
   <data name="DialogContinue" xml:space="preserve"><value>続行</value></data>
   <data name="DialogCancel" xml:space="preserve"><value>キャンセル</value></data>
-  <data name="ConsentNoticeText" xml:space="preserve"><value>この会議を QuietLog で録音します。録音と文字起こしは私の PC に保存されます。録音の停止をご希望の場合はお知らせください。</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>この会議を Sotto で録音します。録音と文字起こしは私の PC に保存されます。録音の停止をご希望の場合はお知らせください。</value></data>
   <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>音声のキャプチャが中断されました。録音途中の会議をローカルに保存しました。</value></data>
   <data name="StatusProUnavailable" xml:space="preserve"><value>このビルドでは Pro を利用できません。</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
@@ -69,9 +69,9 @@
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip 字幕</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>{0} モデルを PC に初回ダウンロード中...</value></data>
   <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>マイクへのアクセスがオフになっています</value></data>
-  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows によって QuietLog のマイク使用がブロックされています。設定で QuietLog のマイクへのアクセスをオンにしてから、もう一度 [録音開始] を選択してください。</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows によって Sotto のマイク使用がブロックされています。設定で Sotto のマイクへのアクセスをオンにしてから、もう一度 [録音開始] を選択してください。</value></data>
   <data name="DialogOpenSettings" xml:space="preserve"><value>設定を開く</value></data>
-  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>QuietLog のマイクへのアクセスがオフになっています。Windows の設定でオンにしてから、もう一度お試しください。</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Sotto のマイクへのアクセスがオフになっています。Windows の設定でオンにしてから、もう一度お試しください。</value></data>
   <data name="StatusNoMicrophone" xml:space="preserve"><value>マイクが見つかりません。マイクを接続してから、もう一度 [録音開始] を選択してください。</value></data>
   <data name="ModelStateReady" xml:space="preserve"><value>この PC で使用できます。オフラインで動作します。</value></data>
   <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>未ダウンロード · 約 {0} MB</value></data>
@@ -88,7 +88,7 @@
   <data name="HighlightsTabFormat" xml:space="preserve"><value>ハイライト ({0})</value></data>
   <data name="MeetingNoSpeech" xml:space="preserve"><value>この録音では音声が検出されませんでした。</value></data>
   <data name="MeetingNoPins" xml:space="preserve"><value>この会議にはピンがありません。録音中に決定事項やアクションをピン留めできます。</value></data>
-  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>QuietLog を閉じる前に、録音を停止して文字起こしが終わるまでお待ちください。</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Sotto を閉じる前に、録音を停止して文字起こしが終わるまでお待ちください。</value></data>
   <data name="AudioCleanupDeferred" xml:space="preserve"><value>会議を保存しました。次回起動時に一時音声の削除を再試行します。</value></data>
   <data name="CaptureSourceUnavailable" xml:space="preserve"><value>利用できません</value></data>
   <data name="CopyAction" xml:space="preserve"><value>コピー</value></data>
@@ -102,7 +102,7 @@
   <data name="EditTranscriptTitle" xml:space="preserve"><value>文字起こしの行を編集</value></data>
   <data name="ExternalAiCopyBody" xml:space="preserve"><value>タイトルと文字起こしが含まれます。別のアプリに貼り付ける前に機密情報を確認または削除してください。</value></data>
   <data name="ExternalAiCopyTitle" xml:space="preserve"><value>外部 AI に渡す内容を確認</value></data>
-  <data name="LicenseNotFound" xml:space="preserve"><value>この Store アカウントに有効な QuietLog Pro の購入がありません。</value></data>
+  <data name="LicenseNotFound" xml:space="preserve"><value>この Store アカウントに有効な Sotto Pro の購入がありません。</value></data>
   <data name="MeetingActions" xml:space="preserve"><value>会議の操作</value></data>
   <data name="MeetingBrief" xml:space="preserve"><value>概要</value></data>
   <data name="MeetingBriefEmpty" xml:space="preserve"><value>決定事項やアクションはピン留めされていません。発言を確認するには文字起こしを開いてください。</value></data>
@@ -122,7 +122,7 @@
   <data name="NoNearbySpeech" xml:space="preserve"><value>このピンの付近に文字起こしがありません。</value></data>
   <data name="NoRecoverableAudio" xml:space="preserve"><value>この録音から音声を読み取れませんでした。</value></data>
   <data name="NoSystemAudioSignal" xml:space="preserve"><value>システム音声がありません。通話が表示中の出力先を使っているか確認してください。</value></data>
-  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>QuietLog を閉じるとピンが失われる可能性があります。{0}</value></data>
+  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>Sotto を閉じるとピンが失われる可能性があります。{0}</value></data>
   <data name="ProcessingHeading" xml:space="preserve"><value>文字起こし中</value></data>
   <data name="RecordingDeferred" xml:space="preserve"><value>後で復元できるよう録音を保持しました。</value></data>
   <data name="RecordingDiscarded" xml:space="preserve"><value>録音と一時音声を破棄しました。</value></data>

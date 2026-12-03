@@ -8,7 +8,7 @@ public static class FilenameSanitizer
 {
     private static readonly char[] ExtraInvalid = ['<', '>', ':', '"', '/', '\\', '|', '?', '*'];
 
-    public static string Sanitize(string? name, string fallback = "QuietLog-Meeting")
+    public static string Sanitize(string? name, string fallback = "Sotto-Meeting")
     {
         if (string.IsNullOrWhiteSpace(name)) return fallback;
         var invalid = Path.GetInvalidFileNameChars().Concat(ExtraInvalid).ToHashSet();

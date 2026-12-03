@@ -40,7 +40,7 @@ public sealed class VaultDatabaseService
         if (existingVersion == SchemaVersion)
             return;
         if (existingVersion > SchemaVersion)
-            throw new InvalidDataException("This vault was created by a newer version of QuietLog.");
+            throw new InvalidDataException("This vault was created by a newer version of Sotto.");
 
         if (existingVersion < 1)
             CreateVersionOne(connection, transaction, command);

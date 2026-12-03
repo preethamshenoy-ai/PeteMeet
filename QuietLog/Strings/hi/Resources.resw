@@ -21,11 +21,11 @@
   <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>चालू</value></data>
   <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>बंद</value></data>
   <data name="StatusText.Text" xml:space="preserve"><value>तैयार</value></data>
-  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>समर्थित स्क्रीन शेयरिंग में QuietLog छिपाएँ</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>समर्थित स्क्रीन शेयरिंग में Sotto छिपाएँ</value></data>
   <data name="NewRecordingLabel.Text" xml:space="preserve"><value>नई रिकॉर्डिंग</value></data>
   <data name="RecordHeading.Text" xml:space="preserve"><value>नई रिकॉर्डिंग</value></data>
   <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>आपकी रिकॉर्डिंग यहां दिखाई देंगी।</value></data>
-  <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>Sotto Pro</value></data>
   <data name="ProCardBody.Text" xml:space="preserve"><value>लंबी रिकॉर्डिंग, लाइब्रेरी में खोज और अधिक एक्सपोर्ट फ़ॉर्मैट।</value></data>
   <data name="RecordSubheading.Text" xml:space="preserve"><value>ऑडियो और ट्रांसक्रिप्ट इसी पीसी पर रहते हैं।</value></data>
   <data name="ModelCardTitle.Text" xml:space="preserve"><value>स्पीच मॉडल</value></data>

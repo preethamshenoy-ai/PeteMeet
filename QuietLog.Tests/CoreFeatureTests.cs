@@ -28,7 +28,7 @@ public sealed class CoreFeatureTests
     [Theory]
     [InlineData("Meeting 2026-11-28 19:30", "Meeting 2026-11-28 19-30")]
     [InlineData("Client/Sync: Q4*Plan?", "Client-Sync- Q4-Plan")]
-    [InlineData("   ", "QuietLog-Meeting")]
+    [InlineData("   ", "Sotto-Meeting")]
     public void FilenameSanitizer_ProducesValidWindowsFilenames(string input, string expected)
     {
         Assert.Equal(expected, FilenameSanitizer.Sanitize(input));

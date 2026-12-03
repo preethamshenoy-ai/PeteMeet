@@ -12,12 +12,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="WindowTitle" xml:space="preserve"><value>QuietLog</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Sotto</value></data>
   <data name="UntitledMeeting" xml:space="preserve"><value>Unbenanntes Meeting</value></data>
   <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>Meeting {0}</value></data>
-  <data name="DefaultMeetingFilename" xml:space="preserve"><value>QuietLog-Meeting</value></data>
-  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit QuietLog von Preetam Shenoy · {0}</value></data>
-  <data name="DocxCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit QuietLog von Preetam Shenoy ({0})</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>Sotto-Meeting</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit Sotto von Preetam Shenoy · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit Sotto von Preetam Shenoy ({0})</value></data>
   <data name="MarkdownPinsHeading" xml:space="preserve"><value>Markierte Entscheidungen &amp; Aufgaben</value></data>
   <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>Vollständiges Transkript</value></data>
   <data name="MarkdownNoSegments" xml:space="preserve"><value>Keine Transkriptsegmente aufgezeichnet.</value></data>
@@ -50,10 +50,10 @@
   <data name="StatusPromptCopied" xml:space="preserve"><value>Zusammenfassungs-Prompt + Transkript in die Zwischenablage kopiert</value></data>
   <data name="StatusConsentCopied" xml:space="preserve"><value>Einwilligungshinweis in die Zwischenablage kopiert</value></data>
   <data name="StatusClipboardBusy" xml:space="preserve"><value>Zwischenablage belegt — bitte erneut kopieren</value></data>
-  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>Die Tresor-Suche über alle Meetings ist eine QuietLog Pro-Funktion.</value></data>
-  <data name="StatusDocxProRequired" xml:space="preserve"><value>Für den Word-Export (.docx) ist QuietLog Pro erforderlich.</value></data>
-  <data name="StatusSrtProRequired" xml:space="preserve"><value>Für den Untertitel-Export (.srt) ist QuietLog Pro erforderlich.</value></data>
-  <data name="StatusProUnlocked" xml:space="preserve"><value>QuietLog Pro freigeschaltet — vielen Dank!</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>Die Tresor-Suche über alle Meetings ist eine Sotto Pro-Funktion.</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>Für den Word-Export (.docx) ist Sotto Pro erforderlich.</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>Für den Untertitel-Export (.srt) ist Sotto Pro erforderlich.</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>Sotto Pro freigeschaltet — vielen Dank!</value></data>
   <data name="ButtonStartRecording" xml:space="preserve"><value>Aufnahme starten</value></data>
   <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stoppen &amp; transkribieren</value></data>
   <data name="ButtonRetryTranscription" xml:space="preserve"><value>Transkription wiederholen</value></data>
@@ -61,7 +61,7 @@
   <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>Wählen Sie die Audioquellen aus. Informieren Sie alle und holen Sie vor dem Start die erforderliche Zustimmung ein.</value></data>
   <data name="DialogContinue" xml:space="preserve"><value>Weiter</value></data>
   <data name="DialogCancel" xml:space="preserve"><value>Abbrechen</value></data>
-  <data name="ConsentNoticeText" xml:space="preserve"><value>Ich zeichne diese Besprechung mit QuietLog auf. Aufnahme und Transkript bleiben auf meinem PC. Bitte sagen Sie mir, wenn ich aufhören soll.</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>Ich zeichne diese Besprechung mit Sotto auf. Aufnahme und Transkript bleiben auf meinem PC. Bitte sagen Sie mir, wenn ich aufhören soll.</value></data>
   <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>Die Audioaufnahme wurde unterbrochen. Die teilweise Aufzeichnung wurde lokal gespeichert.</value></data>
   <data name="StatusProUnavailable" xml:space="preserve"><value>Pro ist in diesem Build nicht verfügbar.</value></data>
   <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
@@ -69,9 +69,9 @@
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip-Untertitel</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>Lade das {0}-Modell einmalig auf Ihren PC herunter...</value></data>
   <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>Mikrofonzugriff ist deaktiviert</value></data>
-  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows verhindert, dass QuietLog Ihr Mikrofon verwendet. Aktivieren Sie in den Einstellungen den Mikrofonzugriff für QuietLog und wählen Sie dann erneut „Aufnahme starten“.</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows verhindert, dass Sotto Ihr Mikrofon verwendet. Aktivieren Sie in den Einstellungen den Mikrofonzugriff für Sotto und wählen Sie dann erneut „Aufnahme starten“.</value></data>
   <data name="DialogOpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
-  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Der Mikrofonzugriff für QuietLog ist deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen und versuchen Sie es erneut.</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Der Mikrofonzugriff für Sotto ist deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen und versuchen Sie es erneut.</value></data>
   <data name="StatusNoMicrophone" xml:space="preserve"><value>Kein Mikrofon gefunden. Schließen Sie ein Mikrofon an und wählen Sie dann erneut „Aufnahme starten“.</value></data>
   <data name="ModelStateReady" xml:space="preserve"><value>Auf diesem PC bereit. Funktioniert offline.</value></data>
   <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>Noch nicht heruntergeladen · etwa {0} MB</value></data>
@@ -88,7 +88,7 @@
   <data name="HighlightsTabFormat" xml:space="preserve"><value>Wichtige Punkte ({0})</value></data>
   <data name="MeetingNoSpeech" xml:space="preserve"><value>In dieser Aufnahme wurde keine Sprache erkannt.</value></data>
   <data name="MeetingNoPins" xml:space="preserve"><value>Keine Markierungen in diesem Meeting. Heften Sie während der Aufnahme Entscheidungen und Aufgaben an.</value></data>
-  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Beenden Sie die Aufnahme und warten Sie auf das Transkript, bevor Sie QuietLog schließen.</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Beenden Sie die Aufnahme und warten Sie auf das Transkript, bevor Sie Sotto schließen.</value></data>
   <data name="AudioCleanupDeferred" xml:space="preserve"><value>Besprechung gespeichert. Temporäres Audio wird beim nächsten Start erneut entfernt.</value></data>
   <data name="CaptureSourceUnavailable" xml:space="preserve"><value>Nicht verfügbar</value></data>
   <data name="CopyAction" xml:space="preserve"><value>Kopieren</value></data>
@@ -120,22 +120,22 @@
   <data name="NoCaptureDevices" xml:space="preserve"><value>Schließen Sie ein Mikrofon oder ein Audioausgabegerät an, um aufzunehmen.</value></data>
   <data name="NoMicrophoneSignal" xml:space="preserve"><value>Noch kein Mikrofonsignal. Prüfen Sie Mikrofon und Stummschaltung.</value></data>
   <data name="NoNearbySpeech" xml:space="preserve"><value>Kein Transkript an dieser Markierung.</value></data>
-  <data name="NoRecoverableAudio" xml:space="preserve"><value>QuietLog konnte aus dieser Aufnahme kein Audio lesen.</value></data>
+  <data name="NoRecoverableAudio" xml:space="preserve"><value>Sotto konnte aus dieser Aufnahme kein Audio lesen.</value></data>
   <data name="NoSystemAudioSignal" xml:space="preserve"><value>Noch kein Systemton. Prüfen Sie, ob der Anruf die angezeigte Ausgabe verwendet.</value></data>
   <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>Die Markierung kann beim Schließen verloren gehen. {0}</value></data>
   <data name="ProcessingHeading" xml:space="preserve"><value>Transkription läuft</value></data>
   <data name="RecordingDeferred" xml:space="preserve"><value>Aufnahme zur späteren Wiederherstellung behalten.</value></data>
   <data name="RecordingDiscarded" xml:space="preserve"><value>Aufnahme und temporäres Audio verworfen.</value></data>
-  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>QuietLog konnte das temporäre Audio nicht löschen. {0}</value></data>
+  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>Sotto konnte das temporäre Audio nicht löschen. {0}</value></data>
   <data name="RecordingOnThisDevice" xml:space="preserve"><value>Aufnahme auf diesem PC</value></data>
-  <data name="RecordingRecovered" xml:space="preserve"><value>QuietLog hat eine nicht abgeschlossene Aufnahme gefunden.</value></data>
+  <data name="RecordingRecovered" xml:space="preserve"><value>Sotto hat eine nicht abgeschlossene Aufnahme gefunden.</value></data>
   <data name="RecordingWithoutMicrophone" xml:space="preserve"><value>Nur Systemaudio wird aufgenommen.</value></data>
   <data name="RecordingWithoutSystemAudio" xml:space="preserve"><value>Nur das Mikrofon wird aufgenommen.</value></data>
   <data name="RecordOutputOnly" xml:space="preserve"><value>Nur Systemaudio aufnehmen</value></data>
   <data name="RecoveryHeading" xml:space="preserve"><value>Aufnahme wiederherstellen</value></data>
   <data name="RecoveryInUse" xml:space="preserve"><value>Die Aufnahme ist in einem anderen Fenster geöffnet oder wurde entfernt.</value></data>
   <data name="RecoveryModelReady" xml:space="preserve"><value>Modell bereit. Sie können die Transkription erneut starten.</value></data>
-  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>QuietLog konnte nicht nach Aufnahmen zur Wiederherstellung suchen. {0}</value></data>
+  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>Sotto konnte nicht nach Aufnahmen zur Wiederherstellung suchen. {0}</value></data>
   <data name="RenameMeetingTitle" xml:space="preserve"><value>Besprechung umbenennen</value></data>
   <data name="SaveAction" xml:space="preserve"><value>Speichern</value></data>
   <data name="ScreenShareSettingFailed" xml:space="preserve"><value>Windows konnte die Einstellung zur Bildschirmfreigabe nicht anwenden.</value></data>
@@ -152,5 +152,5 @@
   <data name="VaultRequiredForRecording" xml:space="preserve"><value>Öffnen Sie die lokale Bibliothek vor der Aufnahme.</value></data>
   <data name="VaultSearchPlaceholder" xml:space="preserve"><value>Besprechungen suchen</value></data>
   <data name="VaultChooseResult" xml:space="preserve"><value>Wählen Sie eine Besprechung, um ihre Notizen zu öffnen.</value></data>
-  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>QuietLog versucht beim nächsten Start erneut, das temporäre Audio zu entfernen.</value></data>
+  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>Sotto versucht beim nächsten Start erneut, das temporäre Audio zu entfernen.</value></data>
 </root>

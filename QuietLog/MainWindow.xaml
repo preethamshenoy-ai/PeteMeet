@@ -5,7 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:QuietLog.Controls"
     xmlns:vm="using:QuietLog.ViewModels"
-    Title="QuietLog">
+    Title="Sotto">
     <Grid x:Name="WorkspaceRoot" Background="{ThemeResource WorkspaceBackgroundBrush}" SizeChanged="WorkspaceRoot_SizeChanged">
         <Grid.Resources>
             <ResourceDictionary>
@@ -141,7 +141,7 @@
                         <Border Height="12" Width="3" CornerRadius="2" Background="{ThemeResource OnBrandBrush}" />
                     </StackPanel>
                 </Border>
-                <TextBlock Text="QuietLog" FontFamily="Segoe UI Variable Display" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="Sotto" FontFamily="Segoe UI Variable Display" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
             </StackPanel>
 
             <Button x:Name="NewRecordingButton" Grid.Row="1" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
@@ -184,7 +184,7 @@
                     HorizontalAlignment="Stretch" Visibility="Collapsed" />
                 <Border x:Name="ProCard" Style="{StaticResource CardStyle}" Padding="12" Visibility="Collapsed">
                     <StackPanel Spacing="7">
-                        <TextBlock x:Uid="ProCardTitle" Text="QuietLog Pro" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock x:Uid="ProCardTitle" Text="Sotto Pro" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <TextBlock x:Uid="ProCardBody" Text="Longer recordings, library search, and more export formats."
                             Style="{StaticResource MutedTextStyle}" />
                         <Button x:Name="UnlockProButton" x:Uid="UnlockProButton" HorizontalAlignment="Stretch" Content="Get Pro"
@@ -257,7 +257,7 @@
                                     <ComboBoxItem x:Uid="ModelBalancedItem" Content="Balanced (Base · 142 MB)" />
                                     <ComboBoxItem x:Uid="ModelAccurateItem" Content="Accurate (Small · 466 MB)" />
                                 </ComboBox>
-                                <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" Header="Hide QuietLog in supported screen sharing"
+                                <ToggleSwitch x:Name="HideFromShareToggle" x:Uid="HideFromShareToggle" Header="Hide Sotto in supported screen sharing"
                                     OnContent="On" OffContent="Off" Toggled="HideFromShareToggle_Toggled" />
                             </StackPanel>
                         </Expander>

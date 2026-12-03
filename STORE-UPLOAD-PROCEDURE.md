@@ -1,6 +1,6 @@
-# QuietLog: Microsoft Store (Partner Center) upload procedure
+# Sotto (code name QuietLog): Microsoft Store (Partner Center) upload procedure
 
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-04
 **Folder:** `C:\Users\preetamshenoy\Programming\SpyLog`
 **Repository:** https://github.com/preethamshenoy-ai/PeteMeet (working branch `feat/quietlog-v1.1`, PR #1 open into `main`)
 
@@ -11,7 +11,7 @@ This file is the single source for getting QuietLog into the Microsoft Store. It
 Paste this into ChatGPT, followed by this whole file if ChatGPT cannot read files on this PC:
 
 ```text
-You are continuing the Microsoft Store submission of QuietLog, a WinUI 3 desktop app.
+You are continuing the Microsoft Store submission of Sotto (called QuietLog in the code), a WinUI 3 desktop app.
 The procedure is in STORE-UPLOAD-PROCEDURE.md in C:\Users\preetamshenoy\Programming\SpyLog.
 Read all of it before doing anything. Follow section 1 ("Rules for the assistant") exactly.
 Start at section 2 ("Where things stand"), tell me the first step that is not done,
@@ -31,18 +31,18 @@ after each step.
 7. **When anything differs from this file** (a Partner Center screen, an error, a value), stop, quote what you see, and ask. Don't guess.
 8. **Log every step** in section 10 with the date, who did it and the result.
 
-## 2. Where things stand (2026-11-29)
+## 2. Where things stand (2026-12-04)
 
 | Item | State |
 |---|---|
-| Code | PR #1 (`feat/quietlog-v1.1`) has the Store-readiness changes and is **not merged**. 41 of 41 tests pass. The follow-up work is committed locally (`ccbeb70`, `5acc98c`, `f9e3f7b`, `54c64fc`) and is **not pushed**. |
-| Product name reserved in Partner Center | **Done 2026-12-03:** `QuietLog: Offline Meeting Notes`, Store ID `9MXBR716LQJP`, status *In draft*. Partner Center drops the reservation unless the app is submitted within three months (by about 2027-03-03). |
+| Code | PR #1 (`feat/quietlog-v1.1`) is **not merged**. The branch is pushed up to `d2c8d4f` (long-silence transcription fix, FTS5 secure-delete, Whisper.net NoAvx runtime). 64 of 64 tests pass. The rename to Sotto (2026-12-04) is **not committed**. |
+| Product name reserved in Partner Center | **Done 2026-12-03:** `QuietLog: Offline Meeting Notes`, Store ID `9MXBR716LQJP`, status *In draft*. Partner Center drops the reservation unless the app is submitted within three months (by about 2027-03-03). **Renamed 2026-12-04 to `Sotto: Private Meeting Notes`:** the manifest and the app use the new name, but it is **not reserved yet**. The publisher reserves it on the same product (section 4 step 1) before uploading, or Partner Center rejects the packages. |
 | Package identity in the manifest | **Done 2026-12-03** (section 5): `Name` and `Publisher` now match Partner Center. Committed in `5acc98c`. |
-| QuietLog Pro add-on | **Created 2026-12-03**, durable, product ID `quietlog_pro`, Store ID `9NDN6R05SQR6`. Submission 1 is a draft: *Pricing and availability* and *Store listings* are complete; *Properties* is incomplete until the privacy policy URL exists; *Age ratings* not started. **Not submitted.** |
-| Privacy policy and support pages | **Drafted 2026-12-03, not published.** [docs/site](docs/site) has `index.html`, `privacy.html` and `support.html`. Publishing them is the publisher's decision (rule 2). |
-| Upload packages | **Rebuilt 2026-12-03** (section 6) from `54c64fc`, the redesigned window, in `QuietLog\AppPackages\Store`, with the Partner Center identity and the Pro add-on Store ID. Not uploaded. Sections 7 and 8 come first. |
-| Windows App Certification Kit | **x64: PASS** on 2026-12-03 (`Partial run: FALSE`) for the build before the redesign, with one optional test failing (*Blocked executables*, see section 10). **Rerun it on the current packages.** ARM64 not tested: it needs an Arm PC. |
-| Installed-app testing (capture, transcription, purchase) | **In progress** (section 7 step 2). Model download, cancel, recording, transcription and the meeting view work. Still to check: system audio in the *Remote* track, *Cancel* in the consent dialog, offline recording, *Export*, *Copy AI prompt*, *Reset*. |
+| QuietLog Pro add-on | **Created 2026-12-03**, durable, product ID `quietlog_pro`, Store ID `9NDN6R05SQR6`. Submission 1 is a draft: *Pricing and availability* and *Store listings* are complete (but the listing title still says `QuietLog Pro`: change it to `Sotto Pro`); *Properties* is incomplete until the privacy policy URL exists; *Age ratings* not started. **Not submitted.** |
+| Privacy policy and support pages | **Drafted 2026-12-03, renamed to Sotto 2026-12-04, not published.** [docs/site](docs/site) has `index.html`, `privacy.html` and `support.html`. Publishing them is the publisher's decision (rule 2). |
+| Upload packages | **Rebuilt 2026-12-04** (section 6) from `d2c8d4f` plus the uncommitted Sotto rename, in `QuietLog\AppPackages\Store`, with the Partner Center identity and the Pro add-on Store ID. Not uploaded. Sections 7 and 8 come first, and the new name must be reserved. |
+| Windows App Certification Kit | **x64: PASS** on 2026-12-04 (`Partial run: FALSE`) for the current Sotto package. 23 of 24 tests pass; the one failure is the optional *Blocked executables* test, the same as on 2026-12-03 (see section 10). ARM64 not tested: it needs an Arm PC. |
+| Installed-app testing (capture, transcription, purchase) | **In progress** (section 7 step 2). The test copy was uninstalled on 2026-12-04 so the kit could run: install the current x64 package again (section 7 step 2) to continue, and download a speech model again. Model download, cancel, recording, transcription and the meeting view work. Still to check: system audio in the *Remote* track, *Cancel* in the consent dialog, offline recording, *Export*, *Copy AI prompt*, *Reset*. |
 | Store screenshots | **None.** |
 
 Do the steps in this order: section 3 (publisher), section 4 (publisher), section 5, section 6, section 7, section 8 (publisher reviews), section 9.
@@ -54,13 +54,13 @@ Do the steps in this order: section 3 (publisher), section 4 (publisher), sectio
 | Partner Center account | The publisher's **Individual** developer account, the same one that publishes ScreenCue and NeuroOrbit |
 | Publisher display name | `Preetam Shenoy` |
 | Publisher (expected) | `CN=9EB9AD0D-A7E1-41FE-9350-58CBA5BDD1DC`, the value NeuroOrbit uses from the same account. **Copy the real value from Partner Center**; don't rely on this one. |
-| Package display name in the manifest | `QuietLog: Offline Meeting Notes` (Start menu name: `QuietLog`) |
+| Package display name in the manifest | `Sotto: Private Meeting Notes` (Start menu name: `Sotto`), since 2026-12-04; before that `QuietLog: Offline Meeting Notes`. These keep the old name, and customers don't see them: the package identity `Name` (`PreetamShenoy.QuietLogOfflineMeetingNotes`), the Store ID, the add-on product ID `quietlog_pro`, the project and namespace names, and the app data folder `QuietLog` (renaming it would orphan saved meetings). |
 | Package version | `1.0.0.0` for the first submission. The fourth number must stay `0`. |
 | Architectures | x64 and ARM64, one `.msix` each, uploaded in the same submission |
 | Minimum Windows | Windows 10 version 2004 (10.0.19041) |
 | Capabilities | `internetClient` (speech model download), `microphone`, `runFullTrust` (restricted; needs the justification in section 8) |
 | App price | Free |
-| Pro add-on | Durable, USD 2.99, one-time (from the PRD) |
+| Pro add-on | `Sotto Pro`: durable, USD 2.99, one-time (from the PRD) |
 | Free tier | Each recording stops at 20 minutes, with a warning at 19 minutes. Vault search and `.docx` / `.srt` export are Pro only. |
 | Pro unlocks | No recording time limit, search across saved meetings, `.docx` and `.srt` export |
 | Speech models | Downloaded on first use from Hugging Face (`huggingface.co/sandrohanea/whisper.net`) to `%LOCALAPPDATA%\QuietLog\Models`. Fast 75 MB, Balanced 142 MB (default), Accurate 466 MB. |
@@ -72,6 +72,7 @@ Do the steps in this order: section 3 (publisher), section 4 (publisher), sectio
 Sign in at https://partner.microsoft.com/dashboard with the Individual account.
 
 1. **Reserve the name.** *Apps and games* > *New product* > *MSIX or PWA app*. Reserve `QuietLog: Offline Meeting Notes`, the display name already in the manifest. If that name is taken, reserve another and tell the assistant, which will change `DisplayName` in the manifest to match. If Partner Center later rejects the package because a display name doesn't match a reserved name, reserve `QuietLog` as well.
+   **Rename (2026-12-04):** the product is now `Sotto: Private Meeting Notes`. On the existing product, reserve that name as well (*Product management* > *Manage app names*). The Store ID and package identity stay the same. If the name is taken, tell the assistant, which will change `DisplayName` in the manifest and the app strings. If Partner Center rejects the package because the Start menu name `Sotto` isn't reserved, reserve `Sotto` as well.
 2. **Copy the identity.** *Product management* > *Product identity*. Copy these values into section 10 (they are not secret; they ship inside every package):
    - `Package/Identity/Name`
    - `Package/Identity/Publisher`
@@ -80,7 +81,7 @@ Sign in at https://partner.microsoft.com/dashboard with the Individual account.
 3. **Create the Pro add-on.** On the QuietLog product: *Add-ons* > *Create a new add-on*.
    - Product type: **Durable**. Product ID: `quietlog_pro`. The product ID can't be changed later and customers never see it.
    - After it is created, copy the add-on's **Store ID** (12 characters, starts with `9`) into section 10. The build needs it.
-   - Add-on submission: *Properties*: product lifetime **Forever**, and the content type that best fits a feature unlock (record your choice in section 10). *Pricing and availability*: base price **USD 2.99**. *Store listings* (English, United States): title `QuietLog Pro`, description: "Removes the 20-minute recording limit and adds search across your saved meetings, plus Word (.docx) and subtitle (.srt) export. One-time purchase."
+   - Add-on submission: *Properties*: product lifetime **Forever**, and the content type that best fits a feature unlock (record your choice in section 10). *Pricing and availability*: base price **USD 2.99**. *Store listings* (English, United States): title `Sotto Pro`, description: "Removes the 20-minute recording limit and adds search across your saved meetings, plus Word (.docx) and subtitle (.srt) export. One-time purchase."
    - Submit the add-on when the app is submitted (section 9). Until the add-on is live, *Get Pro* in the app opens a purchase that fails.
 4. **Publish a privacy policy and a support page.** Store policy 10.5.1 requires a privacy policy for apps that capture audio, and Partner Center requires one for `runFullTrust` apps. ScreenCue and NeuroOrbit use GitHub Pages sites under `preethamshenoy-ai` (for example `preethamshenoy-ai/neuroorbit-site`). The assistant may draft `privacy.html` and `support.html` from the [README draft](README.md#privacy-disclosure-draft), but publishing them is the publisher's decision (rule 2). The policy must also:
    - name Hugging Face as the source of the speech model download, and say the download sends no audio or transcripts;
@@ -111,7 +112,7 @@ Prerequisites: section 4 steps 1 and 2 are done and the values are in section 10
      Version="1.0.0.0" />
 
    <Properties>
-     <DisplayName>QuietLog: Offline Meeting Notes</DisplayName>   <!-- must equal a reserved name -->
+     <DisplayName>Sotto: Private Meeting Notes</DisplayName>   <!-- must equal a reserved name -->
      <PublisherDisplayName>Preetam Shenoy</PublisherDisplayName>  <!-- must equal Partner Center -->
    ```
 
@@ -135,7 +136,7 @@ Prerequisites: section 5 is done and you have the Pro add-on Store ID. .NET SDK 
    dotnet test QuietLog.Tests\QuietLog.Tests.csproj
    ```
 
-   Expect a line with `Failed: 0` and `Passed: 41`. Stop if anything fails.
+   Expect a line with `Failed: 0` and `Passed: 64`. Stop if anything fails.
 
 2. Build both packages. Put the real add-on Store ID in the first line:
 
@@ -225,13 +226,13 @@ Prerequisites: section 5 is done and you have the Pro add-on Store ID. .NET SDK 
    Add-AppxPackage -Register (Join-Path $dir 'AppxManifest.xml')
    ```
 
-   Then start QuietLog from the Start menu, not from a build folder, and check:
+   Then start Sotto from the Start menu, not from a build folder, and check:
    - With a model that isn't downloaded, *Start recording* is greyed out with "Available when the speech model is ready". *Download* shows a progress bar; *Cancel* stops it and leaves no partial file.
    - *Start recording* shows the "Before recording" consent dialog, and *Cancel* doesn't record.
    - Play any audio and speak for about 30 seconds, then *Stop and transcribe*. While recording, the *Me* and *Remote* bars move. The transcript shows "Me" and "Remote" lines and the meeting opens and appears under *Your meetings*.
    - With the model downloaded, turn off Wi-Fi and record again. Transcription must still work. This backs the "works offline after the first download" claim.
    - *Export* > *Markdown (.md)* and *Copy AI prompt* work.
-   - The *QuietLog Pro* card and *Get Pro* appear. Don't buy anything: the add-on is not live yet, so the purchase is expected to fail.
+   - The *Sotto Pro* card and *Get Pro* appear. Don't buy anything: the add-on is not live yet, so the purchase is expected to fail.
 
    Uninstall this copy afterwards, because it uses the same identity as the Store app:
 
@@ -261,20 +262,20 @@ On the QuietLog product: *Start your submission*. Every section must show *Compl
 
 **Store listings: English (United States).** The package also contains German, Spanish, French, Hindi and Japanese. If Partner Center marks those listings as required, stop and ask the publisher; don't machine-translate without a yes.
 
-- **Product name:** `QuietLog: Offline Meeting Notes`
+- **Product name:** `Sotto: Private Meeting Notes`
 - **Description** (draft; check every sentence against the smoke test):
 
-  > QuietLog records your meetings and turns them into searchable notes on your own PC. No meeting bot joins your call, and your audio and transcripts are not uploaded.
+  > Sotto records your meetings and turns them into searchable notes on your own PC. No meeting bot joins your call, and your audio and transcripts are not uploaded.
   >
-  > QuietLog captures your microphone and your PC's audio output as separate tracks, so the transcript shows what you said ("Me") and what you heard ("Remote"). Pin decisions and action items while you talk, then export your notes.
+  > Sotto captures your microphone and your PC's audio output as separate tracks, so the transcript shows what you said ("Me") and what you heard ("Remote"). Pin decisions and action items while you talk, then export your notes.
   >
-  > Before your first recording, QuietLog downloads a speech model once (75 MB to 466 MB, depending on the model you choose). After that, recording and transcription work offline.
+  > Before your first recording, Sotto downloads a speech model once (75 MB to 466 MB, depending on the model you choose). After that, recording and transcription work offline.
   >
   > Free: recordings of up to 20 minutes each, decision and action pins, Markdown export, a ready-made summary prompt you can paste into the AI tool you choose, and a consent notice you can send to participants.
   >
-  > QuietLog Pro (one-time purchase): no time limit, search across all your saved meetings, and Word (.docx) and subtitle (.srt) export.
+  > Sotto Pro (one-time purchase): no time limit, search across all your saved meetings, and Word (.docx) and subtitle (.srt) export.
   >
-  > QuietLog doesn't notify other participants. Tell everyone in the meeting that you are recording, and get any consent the law requires where you and they are.
+  > Sotto doesn't notify other participants. Tell everyone in the meeting that you are recording, and get any consent the law requires where you and they are.
 
 - **Product features:**
   - Records your microphone and system audio as separate tracks
@@ -294,11 +295,11 @@ Don't use "100% offline" in the listing: the first run needs internet for the mo
 **Submission options**
 - *Restricted capabilities* justification for `runFullTrust`:
 
-  > QuietLog is a WinUI 3 desktop app packaged with MSIX. runFullTrust is the standard capability for packaged desktop apps; QuietLog uses it to capture the PC's audio output (WASAPI loopback) alongside the microphone while the user records. Its only network use is the one-time download of speech model files. Audio and transcripts stay on the PC.
+  > Sotto is a WinUI 3 desktop app packaged with MSIX. runFullTrust is the standard capability for packaged desktop apps; Sotto uses it to capture the PC's audio output (WASAPI loopback) alongside the microphone while the user records. Its only network use is the one-time download of speech model files. Audio and transcripts stay on the PC.
 
 - *Notes for certification*:
 
-  > No account is needed. First select Download on the Speech model card to download the selected speech model (Balanced, 142 MB, by default), so an internet connection is needed once. Then select Start recording; a dialog explains that QuietLog captures the microphone and system audio, and Continue starts recording. Play any audio or speak for 30 seconds, then select Stop and transcribe; the transcript appears and the meeting is saved under Your meetings. Free recordings stop automatically at 20 minutes. Get Pro opens the Microsoft Store purchase dialog for the QuietLog Pro durable add-on, which removes the limit and enables vault search and .docx/.srt export. The "Hide QuietLog from screen sharing" switch is off by default; it only excludes QuietLog's own window from screen capture.
+  > No account is needed. First select Download on the Speech model card to download the selected speech model (Balanced, 142 MB, by default), so an internet connection is needed once. Then select Start recording; a dialog explains that QuietLog captures the microphone and system audio, and Continue starts recording. Play any audio or speak for 30 seconds, then select Stop and transcribe; the transcript appears and the meeting is saved under Your meetings. Free recordings stop automatically at 20 minutes. Get Pro opens the Microsoft Store purchase dialog for the Sotto Pro durable add-on, which removes the limit and enables vault search and .docx/.srt export. The "Hide Sotto in supported screen sharing" switch is off by default; it only excludes Sotto's own window from screen capture.
 
 ## 9. Submit and release (publisher clicks; assistant may prepare)
 
@@ -316,13 +317,13 @@ Values to record:
 
 | Field | Value |
 |---|---|
-| Reserved name(s) | `QuietLog: Offline Meeting Notes` (2026-12-03) |
+| Reserved name(s) | `QuietLog: Offline Meeting Notes` (2026-12-03). `Sotto: Private Meeting Notes`: **not reserved yet** (renamed 2026-12-04) |
 | Package/Identity/Name | `PreetamShenoy.QuietLogOfflineMeetingNotes` |
 | Package/Identity/Publisher | `CN=9EB9AD0D-A7E1-41FE-9350-58CBA5BDD1DC` (PublisherDisplayName `Preetam Shenoy`) |
 | App Store ID / Package Family Name | `9MXBR716LQJP` / `PreetamShenoy.QuietLogOfflineMeetingNotes_2rp36cd9831vm` |
 | Pro add-on Store ID / content type chosen | `9NDN6R05SQR6` / *Electronic software download* |
 | Privacy policy URL / support URL | |
-| Commit packaged | `54c64fc` (2026-12-03, redesigned window) |
+| Commit packaged | `d2c8d4f` plus the uncommitted Sotto rename (2026-12-04) |
 | Screenshot folder | |
 | Store link | `https://apps.microsoft.com/detail/9MXBR716LQJP` (live only after release) |
 
@@ -352,6 +353,9 @@ Values to record:
 | 2026-12-03 | Claude, on the publisher's yes in chat | Redesigned the main window (exception to rule 3, approved in chat after a mockup) | The publisher asked why *Start Recording* worked before the model was downloaded (one click ran consent, microphone check, download, then started recording by itself when the download ended) and found the UI too plain. New layout: sidebar with *New recording*, search, meetings with date and length, and a *QuietLog Pro* card with *Get Pro*; a *Speech model* card that shows whether the chosen model is on the PC, with *Download*, a progress bar and *Cancel* (a cancelled or failed download leaves no partial file); *Start recording* is greyed out until the model is ready and never starts by itself; while recording, a timer, *Me* and *Remote* level bars, *Pin decision*, *Pin action*, *Stop and transcribe* and the pins so far; a meeting view with speaker rows, pins in the transcript, a *Highlights* tab, *Copy AI prompt* and an *Export* menu. 16 new code strings and 21 new XAML strings in all six languages; 9 old XAML strings removed. New test for the level meter: 41 of 41 pass. Store description, reviewer notes, the section 7 checklist and the drafted support and privacy pages updated to the new button names and flow. |
 | 2026-12-03 | Claude, on the publisher's request | Committed everything | `5acc98c` manifest identity and procedure, `f9e3f7b` drafted site pages, `54c64fc` redesign with the earlier microphone and layout fixes, on `feat/quietlog-v1.1`. Not pushed. |
 | 2026-12-03 | Claude, with the publisher using the app at the same time | Section 6 and section 7 step 2: rebuilt both packages from `54c64fc`, reinstalled x64 over the test copy (data kept), smoke test of the new window | x64 87 s and ARM64 builds, only the `mspdbcmf.exe` warning; both 1.0.0.0 with the Partner Center identity and `ProIdInside=True` (x64 47.8 MB, ARM64 46.3 MB). The Balanced model was found and shown as ready. Choosing Fast showed "Not downloaded yet · about 75 MB" with *Start recording* greyed out; *Download* showed 17 MB of 75 MB after 6 s; *Cancel* said "Download cancelled." and left only `ggml-base.bin` in `Models`. The saved meeting opened with speaker rows and tabs. Two recordings were started and saved (meetings 13:14 and 13:16, *Me* lines only). The app window disappeared once with no entry in the Windows event log, most likely closed by hand during the shared session; it did not recur. The text-to-speech clip meant for the *Remote* check played only after the recording had stopped, so **system audio capture is still unchecked**. |
+| 2026-12-04 | Claude, on the publisher's request | Section 6: tests, then rebuilt both packages from `d2c8d4f` | Tests 64 of 64 passed. x64 built in 32 s and ARM64 in 25 s, each with only the `mspdbcmf.exe` warning. Both `PreetamShenoy.QuietLogOfflineMeetingNotes`, `CN=9EB9AD0D-A7E1-41FE-9350-58CBA5BDD1DC`, `1.0.0.0`, `ProIdInside : True`; x64 49.4 MB, ARM64 47.8 MB, about 1.5 MB larger because `d2c8d4f` adds the Whisper.net NoAvx runtime. Both packages carry native Whisper files for every architecture (x64, x86, ARM64, plus Linux `.so` files from the NoAvx package); the x86 and ARM64 files were already in the x64 package when the kit passed on 2026-12-03. Superseded by the rename build below. |
+| 2026-12-04 | Claude, on the publisher's choice in chat (exception to rule 3) | Renamed the product from QuietLog to `Sotto: Private Meeting Notes` | Changed user-facing text only: manifest `DisplayName` and Start menu name (`Sotto`), the window title and labels in `MainWindow.xaml`, every app string that named the product in all six languages (`AppStrings*.resx`, `Resources.resw`), the default export file name (`Sotto-Meeting`), two error messages, and the three [docs/site](docs/site) drafts. Kept the internal names listed in section 3. The app logos have no text and are unchanged. Tests 64 of 64 passed. Rebuilt both packages: same identity, `1.0.0.0`, `Sotto: Private Meeting Notes`, Start menu `Sotto`, `ProIdInside : True`, x64 49.4 MB, ARM64 47.8 MB. **The new name is not reserved in Partner Center yet.** Not committed. |
+| 2026-12-04 | Claude, on the publisher's yes in chat (publisher approved the admin prompt) | Uninstalled the test copy, then section 7 step 1: Windows App Certification Kit 10.0.26100.7705 on the Sotto `QuietLog_1.0.0.0_x64.msix`, report in `QuietLog\AppPackages\Store\wack-report-x64.xml` | Uninstalling removed the app data folder (Balanced model and test meetings). Kit: `Overall: PASS`, `Partial run: FALSE`, in about 5 minutes. 23 of 24 tests passed, including *Platform appropriate files*, so the Whisper files for other architectures are accepted. The one failure is the **optional** *Blocked executables* test, the same as on 2026-12-03: it names process-launch references and strings such as "cmd" in the bundled .NET runtime and Windows App SDK files and in the `QuietLog.exe` launcher, and none of the Whisper files. The kit removed the package afterwards; nothing is left installed. |
 
 ## Known gaps to decide before submitting
 
