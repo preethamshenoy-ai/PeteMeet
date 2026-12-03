@@ -6,8 +6,8 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="PreetamShenoy.QuietLog"
-    Publisher="CN=PreetamShenoy"
+    Name="PreetamShenoy.QuietLogOfflineMeetingNotes"
+    Publisher="CN=9EB9AD0D-A7E1-41FE-9350-58CBA5BDD1DC"
     Version="1.0.0.0" />
 
   <Properties>
