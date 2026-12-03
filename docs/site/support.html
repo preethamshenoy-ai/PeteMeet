@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuietLog support</title>
+    <style>
+      :root { color-scheme: dark; font-family: "Segoe UI", sans-serif; }
+      body { max-width: 760px; margin: 0 auto; padding: 48px 24px; background: #0f1419; color: #f2f5f8; line-height: 1.65; }
+      h1 { margin-bottom: .1rem; } h2 { margin-top: 2rem; } p, li, td, th { color: #b4c0cc; } a { color: #8fd3ff; } strong { color: #e4eaf0; }
+      table { border-collapse: collapse; } th, td { text-align: left; padding: 4px 16px 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>QuietLog support</h1>
+    <p>QuietLog records your meetings and turns them into notes on your own PC, made by Preetam Shenoy. It captures your microphone and your PC's audio as separate tracks, so the transcript shows what you said ("Me") and what you heard ("Remote").</p>
+
+    <h2>System requirements</h2>
+    <ul>
+      <li>Windows 10 version 2004 or later, or Windows 11 (x64 or Arm64)</li>
+      <li>A microphone, to record your side of the conversation</li>
+      <li>An internet connection the first time you use each speech model, and free disk space for it (75 MB to 466 MB)</li>
+    </ul>
+
+    <h2>Getting started</h2>
+    <ol>
+      <li>Choose a speech model. <strong>Balanced</strong> is the default.</li>
+      <li>Select <strong>Start Recording</strong>, read the "Before recording" reminder, and select <strong>Continue</strong>. The first time you use a model, QuietLog downloads it before it starts recording.</li>
+      <li>During the meeting, select <strong>Pin [Decision]</strong> or <strong>Pin [Action]</strong> to mark a moment.</li>
+      <li>Select <strong>Stop &amp; Transcribe</strong>. The transcript appears, and the meeting is saved in the <strong>Local Meeting Vault</strong> on the left. Select a meeting there to open it again.</li>
+      <li>Use <strong>Export .md</strong> to save your notes, or <strong>Copy AI Prompt</strong> to copy the transcript with a summary request that you can paste into the AI tool you choose.</li>
+    </ol>
+    <p>QuietLog does not notify the other people in a meeting. Tell everyone that you are recording, and get any consent the law requires where you and they are. <strong>Copy Consent</strong> copies a short notice you can paste into the meeting chat.</p>
+
+    <h2>Speech models</h2>
+    <table>
+      <tr><th>Model</th><th>Download</th><th>Use it for</th></tr>
+      <tr><td>Fast</td><td>75 MB</td><td>Quickest transcription, on slower PCs</td></tr>
+      <tr><td>Balanced</td><td>142 MB</td><td>Most meetings</td></tr>
+      <tr><td>Accurate</td><td>466 MB</td><td>Best accuracy; transcription takes longer</td></tr>
+    </table>
+    <p>QuietLog detects the spoken language automatically. Each model is downloaded once and then works offline.</p>
+
+    <h2>Free and Pro</h2>
+    <p><strong>Free:</strong> recordings of up to 20 minutes each, Decision and Action pins, Markdown export, the consent notice and the AI prompt. QuietLog warns you at 19 minutes, then stops and saves the meeting at 20 minutes.</p>
+    <p><strong>QuietLog Pro</strong> is a one-time purchase through Microsoft Store. It removes the time limit, lets you search across all your saved meetings, and adds Word (.docx) and subtitle (.srt) export. Select <strong>Unlock Pro (one-time purchase)</strong> to buy it; Microsoft Store shows the price before you pay.</p>
+    <p><strong>Pro on another PC:</strong> Pro belongs to the Microsoft account you bought it with. Sign in to Microsoft Store with that account, then open QuietLog.</p>
+
+    <h2>Hidden on Share</h2>
+    <p>The <strong>Hidden on Share</strong> switch asks Windows to leave QuietLog's own window out of screenshots and screen sharing. It is off by default and changes nothing about what QuietLog records.</p>
+
+    <h2>Troubleshooting</h2>
+    <p><strong>The model download failed.</strong> Check your internet connection, then select <strong>Start Recording</strong> again. The download starts over.</p>
+    <p><strong>"Transcription failed".</strong> Select <strong>Retry transcription</strong>. QuietLog keeps the recording until it has been transcribed.</p>
+    <p><strong>The transcript has no "Me" lines, or no "Remote" lines.</strong> QuietLog records the default microphone and the default audio output that Windows is using when you start. Check them in Windows Settings &gt; System &gt; Sound before you record, and check that QuietLog is allowed in Settings &gt; Privacy &amp; security &gt; Microphone.</p>
+    <p><strong>The recording stopped by itself.</strong> In the free version, recordings stop at 20 minutes. QuietLog also stops if the microphone or audio output it is using is unplugged or stops working. It transcribes and saves what it captured up to that point, and you can start a new recording. Switching the Windows default device during a recording does not move the recording to the new device.</p>
+    <p><strong>The window won't close.</strong> QuietLog stays open while it is recording, transcribing or completing a purchase, so nothing is lost. Stop the recording or wait for it to finish, then close the window.</p>
+    <p><strong>"Clipboard busy".</strong> Another app is using the clipboard. Select the copy button again.</p>
+    <p><strong>Start over.</strong> To remove all meetings and downloaded models, reset the app in Windows Settings &gt; Apps &gt; Installed apps &gt; QuietLog &gt; Advanced options.</p>
+
+    <h2>Your data</h2>
+    <p>Your audio, transcripts and notes stay on your PC. The <a href="privacy.html">privacy policy</a> lists what QuietLog stores, its only network connections, and how to remove your data.</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:pete.studioz.ai@gmail.com">pete.studioz.ai@gmail.com</a> with your Windows version, your QuietLog version, and the steps that lead to the problem.</p>
+
+    <p><a href="privacy.html">Privacy policy</a></p>
+  </body>
+</html>
