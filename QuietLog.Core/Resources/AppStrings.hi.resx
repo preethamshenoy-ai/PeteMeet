@@ -68,4 +68,25 @@
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word दस्तावेज़</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip उपशीर्षक</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>आपके पीसी पर {0} मॉडल एक बार डाउनलोड हो रहा है...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>माइक्रोफ़ोन एक्सेस बंद है</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows, QuietLog को आपके माइक्रोफ़ोन का उपयोग करने से रोक रहा है। सेटिंग्स में QuietLog के लिए माइक्रोफ़ोन एक्सेस चालू करें, फिर "रिकॉर्डिंग शुरू करें" को दोबारा चुनें।</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>सेटिंग्स खोलें</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>QuietLog के लिए माइक्रोफ़ोन एक्सेस बंद है। इसे Windows सेटिंग्स में चालू करें, फिर दोबारा कोशिश करें।</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करें, फिर "रिकॉर्डिंग शुरू करें" को दोबारा चुनें।</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>इस पीसी पर तैयार। ऑफ़लाइन काम करता है।</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>अभी डाउनलोड नहीं हुआ · लगभग {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>लगभग {1} MB में से {0} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>स्पीच मॉडल डाउनलोड हो गया। अब आप रिकॉर्ड कर सकते हैं।</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>डाउनलोड रद्द किया गया।</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>स्पीच मॉडल डाउनलोड नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें, फिर दोबारा कोशिश करें।</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>नई रिकॉर्डिंग</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>मौजूदा रिकॉर्डिंग</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} मिनट</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>1 पिन</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>{0} पिन</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} पिन किया गया · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>मुख्य बिंदु ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>इस रिकॉर्डिंग में कोई बोली नहीं मिली।</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>इस मीटिंग में कोई पिन नहीं है। रिकॉर्ड करते समय निर्णय और कार्य पिन करें।</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>QuietLog बंद करने से पहले रिकॉर्डिंग रोकें और ट्रांसक्रिप्ट बनने तक प्रतीक्षा करें।</value></data>
 </root>

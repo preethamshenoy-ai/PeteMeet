@@ -206,4 +206,21 @@ public sealed class SpeechTrackWriterTests : IDisposable
         var (_, samples, _) = ReadBack(copy);
         Assert.True(samples >= 5 * 16000, $"Expected header flushed for at least 5 s, got {samples} samples");
     }
+
+    [Fact]
+    public void TakePeakLevel_ReportsLoudestDeviceSampleThenResets()
+    {
+        var format = WaveFormat.CreateIeeeFloatWaveFormat(48000, 2);
+        using var writer = new SpeechTrackWriter(Path.Combine(_dir, "peak.wav"));
+        writer.SetSourceFormat(format);
+        Assert.Equal(0f, writer.TakePeakLevel());
+
+        FeedRealtime(writer, FloatSine(48000, 2, 0.5, amplitude: 0.5f), format, TimeSpan.Zero);
+        Assert.InRange(writer.TakePeakLevel(), 0.49f, 0.51f);
+        Assert.Equal(0f, writer.TakePeakLevel());
+
+        // Silence padding for a stalled device is not device audio, so it must not move the meter.
+        writer.PadTo(TimeSpan.FromSeconds(3));
+        Assert.Equal(0f, writer.TakePeakLevel());
+    }
 }

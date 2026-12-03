@@ -68,4 +68,25 @@
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word-Dokument</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip-Untertitel</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>Lade das {0}-Modell einmalig auf Ihren PC herunter...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>Mikrofonzugriff ist deaktiviert</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows verhindert, dass QuietLog Ihr Mikrofon verwendet. Aktivieren Sie in den Einstellungen den Mikrofonzugriff für QuietLog und wählen Sie dann erneut „Aufnahme starten“.</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Der Mikrofonzugriff für QuietLog ist deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen und versuchen Sie es erneut.</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>Kein Mikrofon gefunden. Schließen Sie ein Mikrofon an und wählen Sie dann erneut „Aufnahme starten“.</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>Auf diesem PC bereit. Funktioniert offline.</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>Noch nicht heruntergeladen · etwa {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>{0} MB von etwa {1} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>Sprachmodell heruntergeladen. Sie können jetzt aufnehmen.</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>Download abgebrochen.</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>Das Sprachmodell konnte nicht heruntergeladen werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>Neue Aufnahme</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>Aktuelle Aufnahme</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} Min.</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>1 Markierung</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>{0} Markierungen</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} angeheftet · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>Wichtige Punkte ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>In dieser Aufnahme wurde keine Sprache erkannt.</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>Keine Markierungen in diesem Meeting. Heften Sie während der Aufnahme Entscheidungen und Aufgaben an.</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Beenden Sie die Aufnahme und warten Sie auf das Transkript, bevor Sie QuietLog schließen.</value></data>
 </root>

@@ -38,6 +38,10 @@ public sealed class AudioCaptureService : IDisposable
         catch
         {
             Dispose();
+            // The folder is new for this session and holds only the empty track files.
+            try { Directory.Delete(sessionDir, recursive: true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
             throw;
         }
     }
@@ -57,6 +61,18 @@ public sealed class AudioCaptureService : IDisposable
         {
             if (!_stopping) CaptureInterrupted?.Invoke();
         };
+    }
+
+    /// <summary>
+    /// Loudest sample (0 to 1) on each track since the last call. Remote stays at 0 while nothing
+    /// plays through the speakers, because Windows sends no loopback audio during silence.
+    /// </summary>
+    public (float Me, float Remote) TakeLevels()
+    {
+        lock (_gate)
+        {
+            return (_local?.TakePeakLevel() ?? 0f, _remote?.TakePeakLevel() ?? 0f);
+        }
     }
 
     public (string? Remote16k, string? Me16k) StopAndResample(string sessionDir)

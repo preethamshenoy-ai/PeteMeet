@@ -68,4 +68,25 @@
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word Document</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip Subtitles</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>Downloading the {0} model once to your PC...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>Microphone access is off</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows is blocking QuietLog from using your microphone. Turn on microphone access for QuietLog in Settings, then select Start Recording again.</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Microphone access is off for QuietLog. Turn it on in Windows Settings, then try again.</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>No microphone found. Connect a microphone, then select Start Recording again.</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>Ready on this PC. Works offline.</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>Not downloaded yet · about {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>{0} MB of about {1} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>Speech model downloaded. You can record now.</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>Download cancelled.</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>Couldn't download the speech model. Check your internet connection, then try again.</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>New recording</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>Current recording</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} min</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>1 pin</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>{0} pins</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} pinned · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>Highlights ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>No speech was found in this recording.</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>No pins in this meeting. Pin decisions and actions while you record.</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Stop the recording and wait for the transcript before closing QuietLog.</value></data>
 </root>

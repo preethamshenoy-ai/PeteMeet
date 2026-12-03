@@ -12,23 +12,44 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="VaultHeading.Text" xml:space="preserve"><value>स्थानीय मीटिंग वॉल्ट</value></data>
-  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>सभी मीटिंग खोजें (Pro)...</value></data>
-  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro अनलॉक करें (एकमुश्त)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
-  <data name="PinDecisionButton.Content" xml:space="preserve"><value>पिन [निर्णय]</value></data>
-  <data name="PinActionButton.Content" xml:space="preserve"><value>पिन [कार्य]</value></data>
-  <data name="CopyConsentButton.Content" xml:space="preserve"><value>सहमति कॉपी करें</value></data>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>आपकी मीटिंग्स</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>मीटिंग्स खोजें (Pro)</value></data>
+  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro पाएं</value></data>
   <data name="ModelFastItem.Content" xml:space="preserve"><value>तेज़ (Tiny · 75 MB)</value></data>
   <data name="ModelBalancedItem.Content" xml:space="preserve"><value>संतुलित (Base · 142 MB)</value></data>
   <data name="ModelAccurateItem.Content" xml:space="preserve"><value>सटीक (Small · 466 MB)</value></data>
-  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>शेयर में छिपा</value></data>
-  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>दृश्यमान</value></data>
-  <data name="StatusText.Text" xml:space="preserve"><value>तैयार · 00:00 · स्थानीय प्रोसेसिंग</value></data>
-  <data name="ExportMdButton.Content" xml:space="preserve"><value>निर्यात .md</value></data>
-  <data name="ExportDocxButton.Content" xml:space="preserve"><value>निर्यात .docx (Pro)</value></data>
-  <data name="ExportSrtButton.Content" xml:space="preserve"><value>निर्यात .srt (Pro)</value></data>
-  <data name="CopyPromptButton.Content" xml:space="preserve"><value>AI प्रॉम्प्ट कॉपी करें</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>आपका प्रतिलेख यहाँ दिखाई देगा।</value></data>
+  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>चालू</value></data>
+  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>बंद</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>तैयार</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · प्रीतम शेनॉय द्वारा स्वतंत्र रूप से निर्मित · कोई बॉट नहीं · कोई क्लाउड नहीं · कोई सदस्यता नहीं</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>स्क्रीन शेयरिंग में QuietLog छिपाएं</value></data>
+  <data name="NewRecordingLabel.Text" xml:space="preserve"><value>नई रिकॉर्डिंग</value></data>
+  <data name="RecordHeading.Text" xml:space="preserve"><value>नई रिकॉर्डिंग</value></data>
+  <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>आपकी रिकॉर्डिंग यहां दिखाई देंगी।</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
+  <data name="ProCardBody.Text" xml:space="preserve"><value>20 मिनट की सीमा के बिना रिकॉर्ड करें, सभी मीटिंग्स खोजें, और Word व सबटाइटल में एक्सपोर्ट करें। एक बार की खरीद।</value></data>
+  <data name="RecordSubheading.Text" xml:space="preserve"><value>ऑडियो और ट्रांसक्रिप्ट इसी पीसी पर रहते हैं।</value></data>
+  <data name="ModelCardTitle.Text" xml:space="preserve"><value>स्पीच मॉडल</value></data>
+  <data name="DownloadModelButton.Content" xml:space="preserve"><value>डाउनलोड करें</value></data>
+  <data name="CancelDownloadButton.Content" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="RecordButtonLabel.Text" xml:space="preserve"><value>रिकॉर्डिंग शुरू करें</value></data>
+  <data name="RecordHint.Text" xml:space="preserve"><value>स्पीच मॉडल तैयार होने पर उपलब्ध</value></data>
+  <data name="RecordingBadge.Text" xml:space="preserve"><value>रिकॉर्डिंग जारी</value></data>
+  <data name="MeLevelLabel.Text" xml:space="preserve"><value>मैं</value></data>
+  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>दूरस्थ</value></data>
+  <data name="PinDecisionLabel.Text" xml:space="preserve"><value>निर्णय पिन करें</value></data>
+  <data name="PinActionLabel.Text" xml:space="preserve"><value>कार्य पिन करें</value></data>
+  <data name="StopLabel.Text" xml:space="preserve"><value>रोकें और ट्रांसक्राइब करें</value></data>
+  <data name="LivePinsHeading.Text" xml:space="preserve"><value>अब तक पिन किए गए</value></data>
+  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>आपके जोड़े गए पिन यहां दिखेंगे।</value></data>
+  <data name="RecordingNote.Text" xml:space="preserve"><value>रोकने के बाद ट्रांसक्रिप्ट इसी पीसी पर बनती है।</value></data>
+  <data name="RetryButton.Content" xml:space="preserve"><value>प्रतिलेखन फिर से करें</value></data>
+  <data name="CopyConsentLabel.Text" xml:space="preserve"><value>सहमति नोट कॉपी करें</value></data>
+  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>AI प्रॉम्प्ट कॉपी करें</value></data>
+  <data name="ExportLabel.Text" xml:space="preserve"><value>एक्सपोर्ट</value></data>
+  <data name="ExportMdItem.Text" xml:space="preserve"><value>Markdown (.md)</value></data>
+  <data name="ExportDocxItem.Text" xml:space="preserve"><value>Word (.docx) · Pro</value></data>
+  <data name="ExportSrtItem.Text" xml:space="preserve"><value>सबटाइटल (.srt) · Pro</value></data>
+  <data name="TranscriptTab.Text" xml:space="preserve"><value>ट्रांसक्रिप्ट</value></data>
+  <data name="HighlightsTab.Text" xml:space="preserve"><value>मुख्य बिंदु</value></data>
 </root>

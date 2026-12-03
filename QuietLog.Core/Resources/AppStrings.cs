@@ -79,4 +79,25 @@ public static class AppStrings
     public static string FileTypeWordDocument => Get(nameof(FileTypeWordDocument));
     public static string FileTypeSubRip => Get(nameof(FileTypeSubRip));
     public static string DownloadingModelFormat => Get(nameof(DownloadingModelFormat));
+    public static string DialogMicrophoneBlockedTitle => Get(nameof(DialogMicrophoneBlockedTitle));
+    public static string DialogMicrophoneBlockedContent => Get(nameof(DialogMicrophoneBlockedContent));
+    public static string DialogOpenSettings => Get(nameof(DialogOpenSettings));
+    public static string StatusMicrophoneBlocked => Get(nameof(StatusMicrophoneBlocked));
+    public static string StatusNoMicrophone => Get(nameof(StatusNoMicrophone));
+    public static string ModelStateReady => Get(nameof(ModelStateReady));
+    public static string ModelStateNotDownloadedFormat => Get(nameof(ModelStateNotDownloadedFormat));
+    public static string ModelDownloadProgressFormat => Get(nameof(ModelDownloadProgressFormat));
+    public static string StatusModelDownloaded => Get(nameof(StatusModelDownloaded));
+    public static string StatusModelDownloadCancelled => Get(nameof(StatusModelDownloadCancelled));
+    public static string StatusModelDownloadFailed => Get(nameof(StatusModelDownloadFailed));
+    public static string ButtonNewRecording => Get(nameof(ButtonNewRecording));
+    public static string ButtonCurrentRecording => Get(nameof(ButtonCurrentRecording));
+    public static string DurationMinutesFormat => Get(nameof(DurationMinutesFormat));
+    public static string PinCountOne => Get(nameof(PinCountOne));
+    public static string PinCountFormat => Get(nameof(PinCountFormat));
+    public static string PinnedAtFormat => Get(nameof(PinnedAtFormat));
+    public static string HighlightsTabFormat => Get(nameof(HighlightsTabFormat));
+    public static string MeetingNoSpeech => Get(nameof(MeetingNoSpeech));
+    public static string MeetingNoPins => Get(nameof(MeetingNoPins));
+    public static string StatusFinishBeforeClosing => Get(nameof(StatusFinishBeforeClosing));
 }

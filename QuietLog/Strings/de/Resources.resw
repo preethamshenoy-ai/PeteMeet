@@ -12,23 +12,44 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="VaultHeading.Text" xml:space="preserve"><value>Lokaler Meeting-Tresor</value></data>
-  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Alle Meetings durchsuchen (Pro)...</value></data>
-  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro freischalten (Einmalig)</value></data>
-  <data name="RecordButton.Content" xml:space="preserve"><value>Aufnahme starten</value></data>
-  <data name="PinDecisionButton.Content" xml:space="preserve"><value>Anheften [Entscheidung]</value></data>
-  <data name="PinActionButton.Content" xml:space="preserve"><value>Anheften [Aufgabe]</value></data>
-  <data name="CopyConsentButton.Content" xml:space="preserve"><value>Hinweis kopieren</value></data>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>Ihre Meetings</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Meetings durchsuchen (Pro)</value></data>
+  <data name="UnlockProButton.Content" xml:space="preserve"><value>Pro kaufen</value></data>
   <data name="ModelFastItem.Content" xml:space="preserve"><value>Schnell (Tiny · 75 MB)</value></data>
   <data name="ModelBalancedItem.Content" xml:space="preserve"><value>Ausgewogen (Base · 142 MB)</value></data>
   <data name="ModelAccurateItem.Content" xml:space="preserve"><value>Präzise (Small · 466 MB)</value></data>
-  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Beim Teilen verborgen</value></data>
-  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Sichtbar</value></data>
-  <data name="StatusText.Text" xml:space="preserve"><value>Bereit · 00:00 · Lokale Verarbeitung</value></data>
-  <data name="ExportMdButton.Content" xml:space="preserve"><value>.md exportieren</value></data>
-  <data name="ExportDocxButton.Content" xml:space="preserve"><value>.docx exportieren (Pro)</value></data>
-  <data name="ExportSrtButton.Content" xml:space="preserve"><value>.srt exportieren (Pro)</value></data>
-  <data name="CopyPromptButton.Content" xml:space="preserve"><value>KI-Prompt kopieren</value></data>
-  <data name="TranscriptBox.PlaceholderText" xml:space="preserve"><value>Hier erscheint Ihr Transkript.</value></data>
+  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>Ein</value></data>
+  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Aus</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Bereit</value></data>
   <data name="FooterText.Text" xml:space="preserve"><value>QuietLog · Unabhängig entwickelt von Preetam Shenoy · Keine Bots · Keine Cloud · Keine Abos</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>QuietLog bei Bildschirmfreigabe ausblenden</value></data>
+  <data name="NewRecordingLabel.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
+  <data name="RecordHeading.Text" xml:space="preserve"><value>Neue Aufnahme</value></data>
+  <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>Ihre Aufnahmen erscheinen hier.</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>QuietLog Pro</value></data>
+  <data name="ProCardBody.Text" xml:space="preserve"><value>Ohne 20-Minuten-Limit aufnehmen, alle Meetings durchsuchen und nach Word und als Untertitel exportieren. Einmaliger Kauf.</value></data>
+  <data name="RecordSubheading.Text" xml:space="preserve"><value>Audio und Transkripte bleiben auf diesem PC.</value></data>
+  <data name="ModelCardTitle.Text" xml:space="preserve"><value>Sprachmodell</value></data>
+  <data name="DownloadModelButton.Content" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="CancelDownloadButton.Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="RecordButtonLabel.Text" xml:space="preserve"><value>Aufnahme starten</value></data>
+  <data name="RecordHint.Text" xml:space="preserve"><value>Verfügbar, sobald das Sprachmodell bereit ist</value></data>
+  <data name="RecordingBadge.Text" xml:space="preserve"><value>Aufnahme läuft</value></data>
+  <data name="MeLevelLabel.Text" xml:space="preserve"><value>Ich</value></data>
+  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>Remote</value></data>
+  <data name="PinDecisionLabel.Text" xml:space="preserve"><value>Entscheidung anheften</value></data>
+  <data name="PinActionLabel.Text" xml:space="preserve"><value>Aufgabe anheften</value></data>
+  <data name="StopLabel.Text" xml:space="preserve"><value>Beenden und transkribieren</value></data>
+  <data name="LivePinsHeading.Text" xml:space="preserve"><value>Bisher angeheftet</value></data>
+  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>Angeheftete Punkte erscheinen hier.</value></data>
+  <data name="RecordingNote.Text" xml:space="preserve"><value>Das Transkript wird nach dem Beenden auf diesem PC erstellt.</value></data>
+  <data name="RetryButton.Content" xml:space="preserve"><value>Transkription wiederholen</value></data>
+  <data name="CopyConsentLabel.Text" xml:space="preserve"><value>Einwilligungshinweis kopieren</value></data>
+  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>KI-Prompt kopieren</value></data>
+  <data name="ExportLabel.Text" xml:space="preserve"><value>Exportieren</value></data>
+  <data name="ExportMdItem.Text" xml:space="preserve"><value>Markdown (.md)</value></data>
+  <data name="ExportDocxItem.Text" xml:space="preserve"><value>Word (.docx) · Pro</value></data>
+  <data name="ExportSrtItem.Text" xml:space="preserve"><value>Untertitel (.srt) · Pro</value></data>
+  <data name="TranscriptTab.Text" xml:space="preserve"><value>Transkript</value></data>
+  <data name="HighlightsTab.Text" xml:space="preserve"><value>Wichtige Punkte</value></data>
 </root>

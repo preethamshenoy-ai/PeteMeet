@@ -5,7 +5,6 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using QuietLog.Core.Models;
-using QuietLog.Core.Resources;
 using Whisper.net;
 using Whisper.net.Ggml;
 
@@ -36,24 +35,63 @@ public sealed class WhisperTranscriptionService
         _ => GgmlType.Base
     };
 
-    public async Task<string> EnsureModelAsync(
+    /// <summary>Download size shown in the model picker, used because the download stream has no length.</summary>
+    public static int ApproximateSizeMb(LocalModelProfile profile) => profile switch
+    {
+        LocalModelProfile.FastTiny => 75,
+        LocalModelProfile.AccurateSmall => 466,
+        _ => 142
+    };
+
+    public static string ModelName(LocalModelProfile profile) => MapModel(profile).ToString();
+
+    public string GetModelPath(LocalModelProfile profile)
+        => Path.Combine(_modelsDir, $"ggml-{MapModel(profile).ToString().ToLowerInvariant()}.bin");
+
+    public bool IsModelDownloaded(LocalModelProfile profile) => File.Exists(GetModelPath(profile));
+
+    /// <summary>
+    /// Downloads the model once and reports progress in whole megabytes. A cancelled or failed
+    /// download leaves no partial file behind, so the model never shows as ready by mistake.
+    /// </summary>
+    public async Task<string> DownloadModelAsync(
         LocalModelProfile profile,
-        IProgress<string>? statusProgress = null,
+        IProgress<long>? receivedMb = null,
         CancellationToken ct = default)
     {
-        var ggml = MapModel(profile);
-        var modelPath = Path.Combine(_modelsDir, $"ggml-{ggml.ToString().ToLowerInvariant()}.bin");
+        var modelPath = GetModelPath(profile);
         if (File.Exists(modelPath)) return modelPath;
 
-        statusProgress?.Report(AppStrings.Format(nameof(AppStrings.DownloadingModelFormat), ggml));
         var tempPath = modelPath + ".downloading";
-        using (var modelStream = await WhisperGgmlDownloader.GetGgmlModelAsync(ggml, cancellationToken: ct))
-        await using (var fileWriter = File.Create(tempPath))
+        try
         {
-            await modelStream.CopyToAsync(fileWriter, ct);
+            using (var modelStream = await WhisperGgmlDownloader.GetGgmlModelAsync(MapModel(profile), cancellationToken: ct))
+            await using (var fileWriter = File.Create(tempPath))
+            {
+                var buffer = new byte[81920];
+                long received = 0;
+                long reportedMb = -1;
+                int read;
+                while ((read = await modelStream.ReadAsync(buffer, ct)) > 0)
+                {
+                    await fileWriter.WriteAsync(buffer.AsMemory(0, read), ct);
+                    received += read;
+                    var mb = received / (1024 * 1024);
+                    if (mb == reportedMb) continue;
+                    reportedMb = mb;
+                    receivedMb?.Report(mb);
+                }
+            }
+            File.Move(tempPath, modelPath, overwrite: true);
+            return modelPath;
         }
-        File.Move(tempPath, modelPath, overwrite: true);
-        return modelPath;
+        catch
+        {
+            try { File.Delete(tempPath); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            throw;
+        }
     }
 
     public async Task<List<TranscriptSegment>> TranscribeWavAsync(

@@ -35,6 +35,7 @@ public sealed class SpeechTrackWriter : IDisposable
     private FloatQueue? _queue;
     private ISampleProvider? _resampler;
     private TimeSpan _lastFlush;
+    private float _peak;
     private bool _disposed;
 
     public SpeechTrackWriter(string path)
@@ -52,6 +53,20 @@ public sealed class SpeechTrackWriter : IDisposable
     public long CapturedSamples { get; private set; }
 
     public TimeSpan Duration => TimeSpan.FromSeconds((double)SamplesWritten / TargetSampleRate);
+
+    /// <summary>
+    /// Returns the loudest device sample (0 to 1) written since the last call and starts a new
+    /// measurement, so the UI can show a live level meter for this track.
+    /// </summary>
+    public float TakePeakLevel()
+    {
+        lock (_gate)
+        {
+            var peak = _peak;
+            _peak = 0;
+            return peak;
+        }
+    }
 
     /// <summary>Sets (or changes, after a device restart) the format of the incoming device audio.</summary>
     public void SetSourceFormat(WaveFormat format)
@@ -87,6 +102,8 @@ public sealed class SpeechTrackWriter : IDisposable
 
             var frames = DecodeToMono(_source, buffer, offset, count);
             if (frames == 0) return;
+            for (int i = 0; i < frames; i++)
+                _peak = Math.Max(_peak, Math.Abs(_mono[i]));
 
             var incoming = (long)Math.Round(frames * (double)TargetSampleRate / _source.SampleRate);
             var expectedEnd = (long)(sessionPositionAtEnd.TotalSeconds * TargetSampleRate);

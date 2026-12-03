@@ -68,4 +68,25 @@
   <data name="FileTypeWordDocument" xml:space="preserve"><value>Word 文書</value></data>
   <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip 字幕</value></data>
   <data name="DownloadingModelFormat" xml:space="preserve"><value>{0} モデルを PC に初回ダウンロード中...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>マイクへのアクセスがオフになっています</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows によって QuietLog のマイク使用がブロックされています。設定で QuietLog のマイクへのアクセスをオンにしてから、もう一度 [録音開始] を選択してください。</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>QuietLog のマイクへのアクセスがオフになっています。Windows の設定でオンにしてから、もう一度お試しください。</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>マイクが見つかりません。マイクを接続してから、もう一度 [録音開始] を選択してください。</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>この PC で使用できます。オフラインで動作します。</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>未ダウンロード · 約 {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>{0} MB / 約 {1} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>音声モデルをダウンロードしました。録音できます。</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>ダウンロードをキャンセルしました。</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>音声モデルをダウンロードできませんでした。インターネット接続を確認してから、もう一度お試しください。</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>新しい録音</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>現在の録音</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>ピン 1 件</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>ピン {0} 件</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} をピン留め · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>ハイライト ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>この録音では音声が検出されませんでした。</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>この会議にはピンがありません。録音中に決定事項やアクションをピン留めできます。</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>QuietLog を閉じる前に、録音を停止して文字起こしが終わるまでお待ちください。</value></data>
 </root>
