@@ -35,14 +35,14 @@ after each step.
 
 | Item | State |
 |---|---|
-| Code | PR #1 (`feat/quietlog-v1.1`) has the Store-readiness changes and is **not merged**. 40 of 40 tests pass. The follow-up certification fixes are committed locally as `ccbeb70` and are **not pushed**. |
+| Code | PR #1 (`feat/quietlog-v1.1`) has the Store-readiness changes and is **not merged**. 41 of 41 tests pass. The follow-up work is committed locally (`ccbeb70`, `5acc98c`, `f9e3f7b`, `54c64fc`) and is **not pushed**. |
 | Product name reserved in Partner Center | **Done 2026-12-03:** `QuietLog: Offline Meeting Notes`, Store ID `9MXBR716LQJP`, status *In draft*. Partner Center drops the reservation unless the app is submitted within three months (by about 2027-03-03). |
-| Package identity in the manifest | **Done 2026-12-03** (section 5): `Name` and `Publisher` now match Partner Center. The manifest edit is **not committed**. |
+| Package identity in the manifest | **Done 2026-12-03** (section 5): `Name` and `Publisher` now match Partner Center. Committed in `5acc98c`. |
 | QuietLog Pro add-on | **Created 2026-12-03**, durable, product ID `quietlog_pro`, Store ID `9NDN6R05SQR6`. Submission 1 is a draft: *Pricing and availability* and *Store listings* are complete; *Properties* is incomplete until the privacy policy URL exists; *Age ratings* not started. **Not submitted.** |
 | Privacy policy and support pages | **Drafted 2026-12-03, not published.** [docs/site](docs/site) has `index.html`, `privacy.html` and `support.html`. Publishing them is the publisher's decision (rule 2). |
-| Upload packages | **Built 2026-12-03** (section 6) in `QuietLog\AppPackages\Store`, with the Partner Center identity and the Pro add-on Store ID. Not uploaded. Sections 7 and 8 come first. |
-| Windows App Certification Kit | **x64: PASS** on 2026-12-03 (`Partial run: FALSE`), with one optional test failing (*Blocked executables*, see section 10). ARM64 not tested: it needs an Arm PC. |
-| Installed-app testing (capture, transcription, purchase) | **Not done.** |
+| Upload packages | **Rebuilt 2026-12-03** (section 6) from `54c64fc`, the redesigned window, in `QuietLog\AppPackages\Store`, with the Partner Center identity and the Pro add-on Store ID. Not uploaded. Sections 7 and 8 come first. |
+| Windows App Certification Kit | **x64: PASS** on 2026-12-03 (`Partial run: FALSE`) for the build before the redesign, with one optional test failing (*Blocked executables*, see section 10). **Rerun it on the current packages.** ARM64 not tested: it needs an Arm PC. |
+| Installed-app testing (capture, transcription, purchase) | **In progress** (section 7 step 2). Model download, cancel, recording, transcription and the meeting view work. Still to check: system audio in the *Remote* track, *Cancel* in the consent dialog, offline recording, *Export*, *Copy AI prompt*, *Reset*. |
 | Store screenshots | **None.** |
 
 Do the steps in this order: section 3 (publisher), section 4 (publisher), section 5, section 6, section 7, section 8 (publisher reviews), section 9.
@@ -81,7 +81,7 @@ Sign in at https://partner.microsoft.com/dashboard with the Individual account.
    - Product type: **Durable**. Product ID: `quietlog_pro`. The product ID can't be changed later and customers never see it.
    - After it is created, copy the add-on's **Store ID** (12 characters, starts with `9`) into section 10. The build needs it.
    - Add-on submission: *Properties*: product lifetime **Forever**, and the content type that best fits a feature unlock (record your choice in section 10). *Pricing and availability*: base price **USD 2.99**. *Store listings* (English, United States): title `QuietLog Pro`, description: "Removes the 20-minute recording limit and adds search across your saved meetings, plus Word (.docx) and subtitle (.srt) export. One-time purchase."
-   - Submit the add-on when the app is submitted (section 9). Until the add-on is live, *Unlock Pro* in the app opens a purchase that fails.
+   - Submit the add-on when the app is submitted (section 9). Until the add-on is live, *Get Pro* in the app opens a purchase that fails.
 4. **Publish a privacy policy and a support page.** Store policy 10.5.1 requires a privacy policy for apps that capture audio, and Partner Center requires one for `runFullTrust` apps. ScreenCue and NeuroOrbit use GitHub Pages sites under `preethamshenoy-ai` (for example `preethamshenoy-ai/neuroorbit-site`). The assistant may draft `privacy.html` and `support.html` from the [README draft](README.md#privacy-disclosure-draft), but publishing them is the publisher's decision (rule 2). The policy must also:
    - name Hugging Face as the source of the speech model download, and say the download sends no audio or transcripts;
    - give the support contact. Use the support email the publisher uses for the other apps (it is in `..\IQ-Enhancer\STORE.md`), or ask.
@@ -135,7 +135,7 @@ Prerequisites: section 5 is done and you have the Pro add-on Store ID. .NET SDK 
    dotnet test QuietLog.Tests\QuietLog.Tests.csproj
    ```
 
-   Expect a line with `Failed: 0` and `Passed: 40`. Stop if anything fails.
+   Expect a line with `Failed: 0` and `Passed: 41`. Stop if anything fails.
 
 2. Build both packages. Put the real add-on Store ID in the first line:
 
@@ -191,7 +191,7 @@ Prerequisites: section 5 is done and you have the Pro add-on Store ID. .NET SDK 
      } | Format-List
    ```
 
-   Both entries must show the Partner Center `Name` and `Publisher`, the intended `Version`, arch `x64` and `arm64`, and `ProIdInside : True`. If `ProIdInside` is `False`, the build did not receive the Store ID and *Unlock Pro* will be hidden. Rebuild and don't upload.
+   Both entries must show the Partner Center `Name` and `Publisher`, the intended `Version`, arch `x64` and `arm64`, and `ProIdInside : True`. If `ProIdInside` is `False`, the build did not receive the Store ID and the *QuietLog Pro* card will be hidden. Rebuild and don't upload.
 
 ## 7. Test before uploading (assistant runs, publisher watches)
 
@@ -226,12 +226,12 @@ Prerequisites: section 5 is done and you have the Pro add-on Store ID. .NET SDK 
    ```
 
    Then start QuietLog from the Start menu, not from a build folder, and check:
-   - *Start Recording* shows the "Before recording" consent dialog, and *Cancel* doesn't record.
-   - The first recording downloads the selected model and shows progress.
-   - Play any audio and speak for about 30 seconds, then *Stop and transcribe*. The transcript shows "Me" and "Remote" lines and the meeting appears in the vault.
+   - With a model that isn't downloaded, *Start recording* is greyed out with "Available when the speech model is ready". *Download* shows a progress bar; *Cancel* stops it and leaves no partial file.
+   - *Start recording* shows the "Before recording" consent dialog, and *Cancel* doesn't record.
+   - Play any audio and speak for about 30 seconds, then *Stop and transcribe*. While recording, the *Me* and *Remote* bars move. The transcript shows "Me" and "Remote" lines and the meeting opens and appears under *Your meetings*.
    - With the model downloaded, turn off Wi-Fi and record again. Transcription must still work. This backs the "works offline after the first download" claim.
-   - *Export .md* and *Copy AI Prompt* work.
-   - *Unlock Pro* appears. Don't buy anything: the add-on is not live yet, so the purchase is expected to fail.
+   - *Export* > *Markdown (.md)* and *Copy AI prompt* work.
+   - The *QuietLog Pro* card and *Get Pro* appear. Don't buy anything: the add-on is not live yet, so the purchase is expected to fail.
 
    Uninstall this copy afterwards, because it uses the same identity as the Store app:
 
@@ -268,7 +268,7 @@ On the QuietLog product: *Start your submission*. Every section must show *Compl
   >
   > QuietLog captures your microphone and your PC's audio output as separate tracks, so the transcript shows what you said ("Me") and what you heard ("Remote"). Pin decisions and action items while you talk, then export your notes.
   >
-  > The first recording downloads a speech model (75 MB to 466 MB, depending on the model you choose). After that, recording and transcription work offline.
+  > Before your first recording, QuietLog downloads a speech model once (75 MB to 466 MB, depending on the model you choose). After that, recording and transcription work offline.
   >
   > Free: recordings of up to 20 minutes each, decision and action pins, Markdown export, a ready-made summary prompt you can paste into the AI tool you choose, and a consent notice you can send to participants.
   >
@@ -298,7 +298,7 @@ Don't use "100% offline" in the listing: the first run needs internet for the mo
 
 - *Notes for certification*:
 
-  > No account is needed. Select Start Recording; a dialog explains that QuietLog captures the microphone and system audio, and Continue starts recording. The first recording downloads the selected speech model (Balanced, 142 MB, by default), so an internet connection is needed once. Play any audio or speak for 30 seconds, then select Stop and transcribe; the transcript appears and the meeting is saved in the local vault. Free recordings stop automatically at 20 minutes. Unlock Pro opens the Microsoft Store purchase dialog for the QuietLog Pro durable add-on, which removes the limit and enables vault search and .docx/.srt export. The "Hidden on Share" toggle is off by default; it only excludes QuietLog's own window from screen capture.
+  > No account is needed. First select Download on the Speech model card to download the selected speech model (Balanced, 142 MB, by default), so an internet connection is needed once. Then select Start recording; a dialog explains that QuietLog captures the microphone and system audio, and Continue starts recording. Play any audio or speak for 30 seconds, then select Stop and transcribe; the transcript appears and the meeting is saved under Your meetings. Free recordings stop automatically at 20 minutes. Get Pro opens the Microsoft Store purchase dialog for the QuietLog Pro durable add-on, which removes the limit and enables vault search and .docx/.srt export. The "Hide QuietLog from screen sharing" switch is off by default; it only excludes QuietLog's own window from screen capture.
 
 ## 9. Submit and release (publisher clicks; assistant may prepare)
 
@@ -322,7 +322,7 @@ Values to record:
 | App Store ID / Package Family Name | `9MXBR716LQJP` / `PreetamShenoy.QuietLogOfflineMeetingNotes_2rp36cd9831vm` |
 | Pro add-on Store ID / content type chosen | `9NDN6R05SQR6` / *Electronic software download* |
 | Privacy policy URL / support URL | |
-| Commit packaged | `ccbeb70` plus the uncommitted manifest identity change (2026-12-03) |
+| Commit packaged | `54c64fc` (2026-12-03, redesigned window) |
 | Screenshot folder | |
 | Store link | `https://apps.microsoft.com/detail/9MXBR716LQJP` (live only after release) |
 
@@ -349,6 +349,9 @@ Values to record:
 | 2026-12-03 | Claude, on the publisher's yes in chat | Code fixes for the smoke-test failures (exception to rule 3, approved in chat) | New `QuietLog/Services/MicrophoneAccessService.cs`: after the consent dialog and before the model download, QuietLog asks Windows for microphone access (`MediaCapture.InitializeAsync`, audio only), which shows Windows' own prompt the first time. If access is off it shows "Microphone access is off" with *Open Settings* (`ms-settings:privacy-microphone`); with no microphone it says so; an access-denied error from capture itself gets the same handling. `AudioCaptureService` deletes the new session folder when capture fails to start. The model download reports progress ("... 50 MB of about 142 MB"). Layout: new `QuietLog/Controls/WrapPanel.cs`; the recording controls, model picker and *Hidden on Share* wrap instead of scrolling sideways, the status text has its own row, the export buttons wrap, and the window opens at 1200 × 800 (scaled for the display, centred, limited to the work area) with a 720 × 520 minimum. 6 new strings in all six languages. Tests 40 of 40 passed; x64 build 0 warnings. Not committed. |
 | 2026-12-03 | Claude | Uninstalled the first test copy, rebuilt both Store packages (section 6) and reinstalled x64 | Uninstalling removed the app's data folder (`%LOCALAPPDATA%\Packages\PreetamShenoy.QuietLogOfflineMeetingNotes_2rp36cd9831vm`) and its microphone consent entry, which confirms the privacy policy's uninstall claim (*Reset* not yet checked). Rebuilt packages: x64 47.8 MB, arm64 46.2 MB, same identity, `1.0.0.0`, `ProIdInside=True`. Window opened at 1800 × 1128 physical pixels on this 150% display; every control is inside the window. |
 | 2026-12-03 | Claude with the publisher | Section 7 step 2: smoke test, second attempt | Microphone consent is now `Allow`. The Balanced model downloaded with MB progress shown. Recording ran (the `Me` track grew to 882,122 bytes in about 27 s), transcription finished, and the meeting was saved with 5 segments, all labelled Me. **The Remote (system audio) track received no audio** and was dropped: to be checked whether audio was playing during the test. Still to check: *Cancel* in the consent dialog, offline recording, *Export .md*, *Copy AI Prompt*, *Unlock Pro*. |
+| 2026-12-03 | Claude, on the publisher's yes in chat | Redesigned the main window (exception to rule 3, approved in chat after a mockup) | The publisher asked why *Start Recording* worked before the model was downloaded (one click ran consent, microphone check, download, then started recording by itself when the download ended) and found the UI too plain. New layout: sidebar with *New recording*, search, meetings with date and length, and a *QuietLog Pro* card with *Get Pro*; a *Speech model* card that shows whether the chosen model is on the PC, with *Download*, a progress bar and *Cancel* (a cancelled or failed download leaves no partial file); *Start recording* is greyed out until the model is ready and never starts by itself; while recording, a timer, *Me* and *Remote* level bars, *Pin decision*, *Pin action*, *Stop and transcribe* and the pins so far; a meeting view with speaker rows, pins in the transcript, a *Highlights* tab, *Copy AI prompt* and an *Export* menu. 16 new code strings and 21 new XAML strings in all six languages; 9 old XAML strings removed. New test for the level meter: 41 of 41 pass. Store description, reviewer notes, the section 7 checklist and the drafted support and privacy pages updated to the new button names and flow. |
+| 2026-12-03 | Claude, on the publisher's request | Committed everything | `5acc98c` manifest identity and procedure, `f9e3f7b` drafted site pages, `54c64fc` redesign with the earlier microphone and layout fixes, on `feat/quietlog-v1.1`. Not pushed. |
+| 2026-12-03 | Claude, with the publisher using the app at the same time | Section 6 and section 7 step 2: rebuilt both packages from `54c64fc`, reinstalled x64 over the test copy (data kept), smoke test of the new window | x64 87 s and ARM64 builds, only the `mspdbcmf.exe` warning; both 1.0.0.0 with the Partner Center identity and `ProIdInside=True` (x64 47.8 MB, ARM64 46.3 MB). The Balanced model was found and shown as ready. Choosing Fast showed "Not downloaded yet · about 75 MB" with *Start recording* greyed out; *Download* showed 17 MB of 75 MB after 6 s; *Cancel* said "Download cancelled." and left only `ggml-base.bin` in `Models`. The saved meeting opened with speaker rows and tabs. Two recordings were started and saved (meetings 13:14 and 13:16, *Me* lines only). The app window disappeared once with no entry in the Windows event log, most likely closed by hand during the shared session; it did not recur. The text-to-speech clip meant for the *Remote* check played only after the recording had stopped, so **system audio capture is still unchecked**. |
 
 ## Known gaps to decide before submitting
 
