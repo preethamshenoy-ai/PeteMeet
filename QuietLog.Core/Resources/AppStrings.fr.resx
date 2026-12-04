@@ -91,6 +91,7 @@
   <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Arrêtez l’enregistrement et attendez la transcription avant de fermer Sotto.</value></data>
   <data name="AudioCleanupDeferred" xml:space="preserve"><value>Réunion enregistrée. Sotto réessaiera de supprimer l’audio temporaire au prochain lancement.</value></data>
   <data name="CaptureSourceUnavailable" xml:space="preserve"><value>Indisponible</value></data>
+  <data name="CaptureSourceNotRecorded" xml:space="preserve"><value>Non enregistré</value></data>
   <data name="CopyAction" xml:space="preserve"><value>Copier</value></data>
   <data name="CopyConsentNote" xml:space="preserve"><value>Copier l’avis de consentement</value></data>
   <data name="DeleteAction" xml:space="preserve"><value>Supprimer</value></data>

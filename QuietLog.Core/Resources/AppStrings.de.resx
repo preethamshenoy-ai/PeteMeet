@@ -91,6 +91,7 @@
   <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Beenden Sie die Aufnahme und warten Sie auf das Transkript, bevor Sie Sotto schließen.</value></data>
   <data name="AudioCleanupDeferred" xml:space="preserve"><value>Besprechung gespeichert. Temporäres Audio wird beim nächsten Start erneut entfernt.</value></data>
   <data name="CaptureSourceUnavailable" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="CaptureSourceNotRecorded" xml:space="preserve"><value>Wird nicht aufgenommen</value></data>
   <data name="CopyAction" xml:space="preserve"><value>Kopieren</value></data>
   <data name="CopyConsentNote" xml:space="preserve"><value>Einwilligungshinweis kopieren</value></data>
   <data name="DeleteAction" xml:space="preserve"><value>Löschen</value></data>

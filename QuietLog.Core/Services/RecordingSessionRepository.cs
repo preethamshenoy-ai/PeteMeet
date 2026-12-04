@@ -29,10 +29,11 @@ public sealed class RecordingSessionRepository : IDisposable
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuietLog", "Sessions"));
     }
 
-    public RecordingSession Create(string title, DateTime startedUtc, string modelProfile, bool captureMicrophone)
+    public RecordingSession Create(string title, DateTime startedUtc, string modelProfile, bool captureMicrophone,
+        bool captureSystemAudio = true)
     {
         var session = new RecordingSession(Guid.NewGuid().ToString("N"), title, startedUtc.ToUniversalTime(),
-            modelProfile, captureMicrophone, null, Array.Empty<TranscriptSegment>());
+            modelProfile, captureMicrophone, null, Array.Empty<TranscriptSegment>(), CaptureSystemAudio: captureSystemAudio);
         Directory.CreateDirectory(GetDirectory(session));
         if (!TryClaim(session)) throw new IOException("Could not claim the new recording folder.");
         try

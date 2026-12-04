@@ -280,7 +280,12 @@ public sealed partial class MainWindow
         }
     }
 
-    private static string DeviceLabel(string? name) => name ?? AppStrings.Get("CaptureSourceUnavailable");
+    // A source turned off in the "Before recording" dialog reads "Not recorded"; one that was chosen but
+    // can't be used (for example, microphone access is blocked) reads "Unavailable".
+    private static string DeviceLabel(CaptureEndpoint? chosen, bool recording) =>
+        chosen == null ? AppStrings.Get("CaptureSourceNotRecorded")
+        : recording ? chosen.Name
+        : AppStrings.Get("CaptureSourceUnavailable");
 
     private static ComboBox CreateSourcePicker(string label, IReadOnlyList<CaptureEndpoint> endpoints)
     {
@@ -309,7 +314,8 @@ public sealed partial class MainWindow
     {
         var started = DateTime.UtcNow;
         var title = AppStrings.Format(nameof(AppStrings.DefaultMeetingTitleFormat), started.ToLocalTime().ToString("g", CultureInfo.CurrentCulture));
-        var session = _sessions.Create(title, started, profile.ToString(), captureMic);
+        var session = _sessions.Create(title, started, profile.ToString(), captureMic,
+            captureSystemAudio: devices.Output != null);
         try
         {
             _audio.StartSession(_sessions.GetDirectory(session), devices, captureMic);
@@ -328,8 +334,8 @@ public sealed partial class MainWindow
         _expectMic = captureMic;
         _expectRemote = devices.Output != null;
         MeLevel.Value = RemoteLevel.Value = 0;
-        MeDeviceText.Text = DeviceLabel(captureMic ? devices.Microphone?.Name : null);
-        RemoteDeviceText.Text = DeviceLabel(devices.Output?.Name);
+        MeDeviceText.Text = DeviceLabel(devices.Microphone, captureMic);
+        RemoteDeviceText.Text = DeviceLabel(devices.Output, recording: true);
         TimerText.Text = FormatElapsed(TimeSpan.Zero);
         UpdateSignalStatus(TimeSpan.Zero);
         _timer.Start();
@@ -456,13 +462,7 @@ public sealed partial class MainWindow
                     audio.Remote.Path, AppStrings.SpeakerRemote, modelPath, speakerId: TranscriptSpeaker.Remote);
                 List<TranscriptSegment> microphone = audio.Microphone == null ? [] : await _whisper.TranscribeWavAsync(
                     audio.Microphone.Path, AppStrings.SpeakerMe, modelPath, speakerId: TranscriptSpeaker.Me);
-                var warnings = CaptureWarnings.None;
-                if (audio.Remote == null || remote.Count == 0) warnings |= CaptureWarnings.RemoteMissing;
-                if (audio.Microphone == null || microphone.Count == 0) warnings |= CaptureWarnings.MicrophoneMissing;
-                if (session.Interrupted || audio.HasUnusableTracks || audio.Remote?.WasRepaired == true ||
-                    audio.Microphone?.WasRepaired == true)
-                    warnings |= CaptureWarnings.Interrupted;
-                if (remote.Count == 0 && microphone.Count == 0) warnings |= CaptureWarnings.NoSpeech;
+                var warnings = CaptureWarningPolicy.Evaluate(session, audio, remote.Count, microphone.Count);
 
                 var segments = FreeTierPolicy.MergeChronologically(session.Pins, remote, microphone);
                 var duration = new[] { session.Duration ?? TimeSpan.Zero, audio.Remote?.Duration ?? TimeSpan.Zero,

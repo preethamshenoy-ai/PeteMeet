@@ -91,6 +91,7 @@
   <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Sotto बंद करने से पहले रिकॉर्डिंग रोकें और ट्रांसक्रिप्ट बनने तक प्रतीक्षा करें।</value></data>
   <data name="AudioCleanupDeferred" xml:space="preserve"><value>मीटिंग सहेजी गई। Sotto अगली बार अस्थायी ऑडियो हटाने की फिर कोशिश करेगा।</value></data>
   <data name="CaptureSourceUnavailable" xml:space="preserve"><value>उपलब्ध नहीं</value></data>
+  <data name="CaptureSourceNotRecorded" xml:space="preserve"><value>रिकॉर्ड नहीं किया जा रहा</value></data>
   <data name="CopyAction" xml:space="preserve"><value>कॉपी करें</value></data>
   <data name="CopyConsentNote" xml:space="preserve"><value>सहमति संदेश कॉपी करें</value></data>
   <data name="DeleteAction" xml:space="preserve"><value>हटाएँ</value></data>
