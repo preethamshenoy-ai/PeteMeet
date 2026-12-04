@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Sotto</value></data>
+  <data name="UntitledMeeting" xml:space="preserve"><value>Unbenanntes Meeting</value></data>
+  <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>Meeting {0}</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>Sotto-Meeting</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit Sotto von Preetam Shenoy · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Offline aufgezeichnet mit Sotto von Preetam Shenoy ({0})</value></data>
+  <data name="MarkdownPinsHeading" xml:space="preserve"><value>Markierte Entscheidungen &amp; Aufgaben</value></data>
+  <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>Vollständiges Transkript</value></data>
+  <data name="MarkdownNoSegments" xml:space="preserve"><value>Keine Transkriptsegmente aufgezeichnet.</value></data>
+  <data name="LlmSummaryPromptInstruction" xml:space="preserve"><value>Fasse das folgende Besprechungstranskript zusammen in: (1) Wichtige Entscheidungen, (2) Aufgaben mit Verantwortlichen und (3) Offene Risiken.</value></data>
+  <data name="SpeakerRemote" xml:space="preserve"><value>Remote</value></data>
+  <data name="SpeakerMe" xml:space="preserve"><value>Ich</value></data>
+  <data name="SpeakerPin" xml:space="preserve"><value>Markierung</value></data>
+  <data name="TagDecision" xml:space="preserve"><value>Entscheidung</value></data>
+  <data name="TagAction" xml:space="preserve"><value>Aufgabe</value></data>
+  <data name="PinMarkedTextFormat" xml:space="preserve"><value>{0} markiert bei {1}</value></data>
+  <data name="StatusPinnedFormat" xml:space="preserve"><value>[{0}] bei {1} angeheftet</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Bereit · 00:00 · Lokale Verarbeitung</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>Aufnahme · 00:00 · Lokale Verarbeitung</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>Aufnahme · {0} · Mikrofon + Systemaudio (lokal)</value></data>
+  <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>Aufnahme · {0} · Kostenloses 20:00-Limit fast erreicht (Pro für unbegrenzt freischalten)</value></data>
+  <data name="StatusFreeLimitReached" xml:space="preserve"><value>Kostenloses 20:00-Limit erreicht — Wird gestoppt &amp; lokal gespeichert...</value></data>
+  <data name="StatusPreparingWhisper" xml:space="preserve"><value>Lokale Whisper-Engine wird vorbereitet...</value></data>
+  <data name="StatusTranscribing" xml:space="preserve"><value>Wird lokal auf Ihrem PC transkribiert...</value></data>
+  <data name="StatusSavedLocallyFormat" xml:space="preserve"><value>Lokal gespeichert ({0} Segmente · Kein Cloud-Upload)</value></data>
+  <data name="StatusStartupWarningFormat" xml:space="preserve"><value>Startwarnung: {0}</value></data>
+  <data name="StatusAudioErrorFormat" xml:space="preserve"><value>Audiofehler: {0}</value></data>
+  <data name="StatusTranscriptionFailedFormat" xml:space="preserve"><value>Transkription fehlgeschlagen: {0}</value></data>
+  <data name="StatusExportFailedFormat" xml:space="preserve"><value>Export fehlgeschlagen: {0}</value></data>
+  <data name="StatusPurchaseErrorFormat" xml:space="preserve"><value>Kauffehler: {0}</value></data>
+  <data name="StatusNothingToExport" xml:space="preserve"><value>Noch nichts zum Exportieren vorhanden.</value></data>
+  <data name="StatusNothingToCopy" xml:space="preserve"><value>Noch nichts zum Kopieren vorhanden.</value></data>
+  <data name="StatusExportedMd" xml:space="preserve"><value>Markdown lokal exportiert</value></data>
+  <data name="StatusExportedDocx" xml:space="preserve"><value>Word (.docx) lokal exportiert</value></data>
+  <data name="StatusExportedSrt" xml:space="preserve"><value>.srt-Untertitel lokal exportiert</value></data>
+  <data name="StatusPromptCopied" xml:space="preserve"><value>Zusammenfassungs-Prompt + Transkript in die Zwischenablage kopiert</value></data>
+  <data name="StatusConsentCopied" xml:space="preserve"><value>Einwilligungshinweis in die Zwischenablage kopiert</value></data>
+  <data name="StatusClipboardBusy" xml:space="preserve"><value>Zwischenablage belegt — bitte erneut kopieren</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>Die Tresor-Suche über alle Meetings ist eine Sotto Pro-Funktion.</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>Für den Word-Export (.docx) ist Sotto Pro erforderlich.</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>Für den Untertitel-Export (.srt) ist Sotto Pro erforderlich.</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>Sotto Pro freigeschaltet — vielen Dank!</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>Aufnahme starten</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>Stoppen &amp; transkribieren</value></data>
+  <data name="ButtonRetryTranscription" xml:space="preserve"><value>Transkription wiederholen</value></data>
+  <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>Vor der Aufnahme</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>Wählen Sie die Audioquellen aus. Informieren Sie alle und holen Sie vor dem Start die erforderliche Zustimmung ein.</value></data>
+  <data name="DialogContinue" xml:space="preserve"><value>Weiter</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>Ich zeichne diese Besprechung mit Sotto auf. Aufnahme und Transkript bleiben auf meinem PC. Bitte sagen Sie mir, wenn ich aufhören soll.</value></data>
+  <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>Die Audioaufnahme wurde unterbrochen. Die teilweise Aufzeichnung wurde lokal gespeichert.</value></data>
+  <data name="StatusProUnavailable" xml:space="preserve"><value>Pro ist in diesem Build nicht verfügbar.</value></data>
+  <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="FileTypeWordDocument" xml:space="preserve"><value>Word-Dokument</value></data>
+  <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip-Untertitel</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>Lade das {0}-Modell einmalig auf Ihren PC herunter...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>Mikrofonzugriff ist deaktiviert</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows verhindert, dass Sotto Ihr Mikrofon verwendet. Aktivieren Sie in den Einstellungen den Mikrofonzugriff für Sotto und wählen Sie dann erneut „Aufnahme starten“.</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Der Mikrofonzugriff für Sotto ist deaktiviert. Aktivieren Sie ihn in den Windows-Einstellungen und versuchen Sie es erneut.</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>Kein Mikrofon gefunden. Schließen Sie ein Mikrofon an und wählen Sie dann erneut „Aufnahme starten“.</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>Auf diesem PC bereit. Funktioniert offline.</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>Noch nicht heruntergeladen · etwa {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>{0} MB von etwa {1} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>Sprachmodell heruntergeladen. Sie können jetzt aufnehmen.</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>Download abgebrochen.</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>Das Sprachmodell konnte nicht heruntergeladen werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>Neue Aufnahme</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>Aktuelle Aufnahme</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} Min.</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>1 Markierung</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>{0} Markierungen</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} angeheftet · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>Wichtige Punkte ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>In dieser Aufnahme wurde keine Sprache erkannt.</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>Keine Markierungen in diesem Meeting. Heften Sie während der Aufnahme Entscheidungen und Aufgaben an.</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Beenden Sie die Aufnahme und warten Sie auf das Transkript, bevor Sie Sotto schließen.</value></data>
+  <data name="AudioCleanupDeferred" xml:space="preserve"><value>Besprechung gespeichert. Temporäres Audio wird beim nächsten Start erneut entfernt.</value></data>
+  <data name="CaptureSourceUnavailable" xml:space="preserve"><value>Nicht verfügbar</value></data>
+  <data name="CaptureSourceNotRecorded" xml:space="preserve"><value>Wird nicht aufgenommen</value></data>
+  <data name="CopyAction" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="CopyConsentNote" xml:space="preserve"><value>Einwilligungshinweis kopieren</value></data>
+  <data name="DeleteAction" xml:space="preserve"><value>Löschen</value></data>
+  <data name="DeleteMeetingTitle" xml:space="preserve"><value>Besprechung löschen?</value></data>
+  <data name="DeleteMeetingBodyFormat" xml:space="preserve"><value>„{0}“ und das Transkript aus der Bibliothek löschen?</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>Verwerfen</value></data>
+  <data name="DiscardRecordingBody" xml:space="preserve"><value>Dadurch werden temporäres Audio und Markierungen dieser Aufnahme gelöscht.</value></data>
+  <data name="DiscardRecordingTitle" xml:space="preserve"><value>Aufnahme verwerfen?</value></data>
+  <data name="EditTranscriptTitle" xml:space="preserve"><value>Transkriptzeile bearbeiten</value></data>
+  <data name="ExternalAiCopyBody" xml:space="preserve"><value>Dies enthält Titel und Transkript. Prüfen oder entfernen Sie vertrauliche Angaben vor dem Kopieren.</value></data>
+  <data name="ExternalAiCopyTitle" xml:space="preserve"><value>Transkript für externe KI prüfen</value></data>
+  <data name="LicenseNotFound" xml:space="preserve"><value>Für dieses Store-Konto wurde kein aktiver Pro-Kauf gefunden.</value></data>
+  <data name="MeetingActions" xml:space="preserve"><value>Besprechungsaktionen</value></data>
+  <data name="MeetingBrief" xml:space="preserve"><value>Überblick</value></data>
+  <data name="MeetingBriefEmpty" xml:space="preserve"><value>Keine Entscheidungen oder Aufgaben markiert. Öffnen Sie das Transkript.</value></data>
+  <data name="MeetingDeleted" xml:space="preserve"><value>Besprechung aus der Bibliothek entfernt.</value></data>
+  <data name="MeetingInterrupted" xml:space="preserve"><value>Die Aufnahme wurde unterbrochen. Das Transkript kann unvollständig sein.</value></data>
+  <data name="MeetingMissingMicrophone" xml:space="preserve"><value>Keine Sprache vom Mikrofon transkribiert.</value></data>
+  <data name="MeetingMissingRemote" xml:space="preserve"><value>Keine Sprache aus dem Systemaudio transkribiert.</value></data>
+  <data name="MeetingOpening" xml:space="preserve"><value>Besprechung wird geöffnet…</value></data>
+  <data name="MeetingRenamed" xml:space="preserve"><value>Besprechung umbenannt.</value></data>
+  <data name="MeetingSaved" xml:space="preserve"><value>Besprechung auf diesem PC gespeichert.</value></data>
+  <data name="MicrophoneSourceLabel" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="ModelRepairNeeded" xml:space="preserve"><value>Laden Sie dieses Sprachmodell erneut herunter.</value></data>
+  <data name="ModelRequiredForRecording" xml:space="preserve"><value>Laden Sie das Modell einmalig herunter, um aufzunehmen.</value></data>
+  <data name="NoAudioSignal" xml:space="preserve"><value>Warten auf Ton aus beiden Quellen. Prüfen Sie die Windows-Audiogeräte.</value></data>
+  <data name="NoCaptureDevices" xml:space="preserve"><value>Schließen Sie ein Mikrofon oder ein Audioausgabegerät an, um aufzunehmen.</value></data>
+  <data name="NoMicrophoneSignal" xml:space="preserve"><value>Noch kein Mikrofonsignal. Prüfen Sie Mikrofon und Stummschaltung.</value></data>
+  <data name="NoNearbySpeech" xml:space="preserve"><value>Kein Transkript an dieser Markierung.</value></data>
+  <data name="NoRecoverableAudio" xml:space="preserve"><value>Sotto konnte aus dieser Aufnahme kein Audio lesen.</value></data>
+  <data name="NoSystemAudioSignal" xml:space="preserve"><value>Noch kein Systemton. Prüfen Sie, ob der Anruf die angezeigte Ausgabe verwendet.</value></data>
+  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>Die Markierung kann beim Schließen verloren gehen. {0}</value></data>
+  <data name="ProcessingHeading" xml:space="preserve"><value>Transkription läuft</value></data>
+  <data name="RecordingDeferred" xml:space="preserve"><value>Aufnahme zur späteren Wiederherstellung behalten.</value></data>
+  <data name="RecordingDiscarded" xml:space="preserve"><value>Aufnahme und temporäres Audio verworfen.</value></data>
+  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>Sotto konnte das temporäre Audio nicht löschen. {0}</value></data>
+  <data name="RecordingOnThisDevice" xml:space="preserve"><value>Aufnahme auf diesem PC</value></data>
+  <data name="RecordingRecovered" xml:space="preserve"><value>Sotto hat eine nicht abgeschlossene Aufnahme gefunden.</value></data>
+  <data name="RecordingWithoutMicrophone" xml:space="preserve"><value>Nur Systemaudio wird aufgenommen.</value></data>
+  <data name="RecordingWithoutSystemAudio" xml:space="preserve"><value>Nur das Mikrofon wird aufgenommen.</value></data>
+  <data name="RecordOutputOnly" xml:space="preserve"><value>Nur Systemaudio aufnehmen</value></data>
+  <data name="RecoveryHeading" xml:space="preserve"><value>Aufnahme wiederherstellen</value></data>
+  <data name="RecoveryInUse" xml:space="preserve"><value>Die Aufnahme ist in einem anderen Fenster geöffnet oder wurde entfernt.</value></data>
+  <data name="RecoveryModelReady" xml:space="preserve"><value>Modell bereit. Sie können die Transkription erneut starten.</value></data>
+  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>Sotto konnte nicht nach Aufnahmen zur Wiederherstellung suchen. {0}</value></data>
+  <data name="RenameMeetingTitle" xml:space="preserve"><value>Besprechung umbenennen</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>Speichern</value></data>
+  <data name="ScreenShareSettingFailed" xml:space="preserve"><value>Windows konnte die Einstellung zur Bildschirmfreigabe nicht anwenden.</value></data>
+  <data name="SkipAudioSource" xml:space="preserve"><value>Diese Quelle nicht aufnehmen</value></data>
+  <data name="SystemAudioSourceLabel" xml:space="preserve"><value>Systemaudio</value></data>
+  <data name="TranscriptExcerptCopied" xml:space="preserve"><value>Transkriptauszug kopiert.</value></data>
+  <data name="TranscriptLineSaved" xml:space="preserve"><value>Transkriptkorrektur gespeichert.</value></data>
+  <data name="TranscriptNoResults" xml:space="preserve"><value>Keine Transkriptzeile entspricht der Suche.</value></data>
+  <data name="TranscriptResultsFormat" xml:space="preserve"><value>Passende Zeilen: {0}</value></data>
+  <data name="VaultEmpty" xml:space="preserve"><value>Hier erscheint Ihre erste Aufnahme.</value></data>
+  <data name="VaultNoResults" xml:space="preserve"><value>Keine Besprechung entspricht der Suche.</value></data>
+  <data name="VaultOpenFailed" xml:space="preserve"><value>Die lokale Besprechungsbibliothek konnte nicht geöffnet werden.</value></data>
+  <data name="VaultOperationFailedFormat" xml:space="preserve"><value>Die Bibliothek konnte diese Aktion nicht abschließen. {0}</value></data>
+  <data name="VaultRequiredForRecording" xml:space="preserve"><value>Öffnen Sie die lokale Bibliothek vor der Aufnahme.</value></data>
+  <data name="VaultSearchPlaceholder" xml:space="preserve"><value>Besprechungen suchen</value></data>
+  <data name="VaultChooseResult" xml:space="preserve"><value>Wählen Sie eine Besprechung, um ihre Notizen zu öffnen.</value></data>
+  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>Sotto versucht beim nächsten Start erneut, das temporäre Audio zu entfernen.</value></data>
+</root>

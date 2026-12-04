@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Sotto</value></data>
+  <data name="UntitledMeeting" xml:space="preserve"><value>無題の会議</value></data>
+  <data name="DefaultMeetingTitleFormat" xml:space="preserve"><value>会議 {0}</value></data>
+  <data name="DefaultMeetingFilename" xml:space="preserve"><value>Sotto-会議</value></data>
+  <data name="MarkdownCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の Sotto でオフライン記録 · {0}</value></data>
+  <data name="DocxCaptureHeader" xml:space="preserve"><value>Preetam Shenoy の Sotto でオフライン記録 ({0})</value></data>
+  <data name="MarkdownPinsHeading" xml:space="preserve"><value>ピン留めされた決定事項とアクション</value></data>
+  <data name="MarkdownTranscriptHeading" xml:space="preserve"><value>文字起こし全文</value></data>
+  <data name="MarkdownNoSegments" xml:space="preserve"><value>文字起こしセグメントは記録されていません。</value></data>
+  <data name="LlmSummaryPromptInstruction" xml:space="preserve"><value>次の会議の文字起こしを要約してください: (1) 主な決定事項、(2) 担当者付きのアクション項目、(3) 未解決のリスク。</value></data>
+  <data name="SpeakerRemote" xml:space="preserve"><value>相手</value></data>
+  <data name="SpeakerMe" xml:space="preserve"><value>自分</value></data>
+  <data name="SpeakerPin" xml:space="preserve"><value>ピン</value></data>
+  <data name="TagDecision" xml:space="preserve"><value>決定</value></data>
+  <data name="TagAction" xml:space="preserve"><value>アクション</value></data>
+  <data name="PinMarkedTextFormat" xml:space="preserve"><value>{1} に {0} をマークしました</value></data>
+  <data name="StatusPinnedFormat" xml:space="preserve"><value>{1} に [{0}] をピン留めしました</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>準備完了 · 00:00 · ローカル処理</value></data>
+  <data name="StatusRecordingOffline" xml:space="preserve"><value>録音中 · 00:00 · ローカル処理</value></data>
+  <data name="StatusRecordingActiveFormat" xml:space="preserve"><value>録音中 · {0} · マイク + システム音声 (ローカル)</value></data>
+  <data name="StatusRecordingLimitWarningFormat" xml:space="preserve"><value>録音中 · {0} · 無料版 20:00 上限に近づいています (Pro で無制限)</value></data>
+  <data name="StatusFreeLimitReached" xml:space="preserve"><value>無料版の 20:00 上限に達しました — 停止してローカルに保存中...</value></data>
+  <data name="StatusPreparingWhisper" xml:space="preserve"><value>ローカル Whisper エンジンを準備中...</value></data>
+  <data name="StatusTranscribing" xml:space="preserve"><value>PC 上でローカル文字起こし中...</value></data>
+  <data name="StatusSavedLocallyFormat" xml:space="preserve"><value>ローカルに保存しました ({0} セグメント · クラウド送信なし)</value></data>
+  <data name="StatusStartupWarningFormat" xml:space="preserve"><value>起動時の警告: {0}</value></data>
+  <data name="StatusAudioErrorFormat" xml:space="preserve"><value>オーディオエラー: {0}</value></data>
+  <data name="StatusTranscriptionFailedFormat" xml:space="preserve"><value>文字起こしに失敗しました: {0}</value></data>
+  <data name="StatusExportFailedFormat" xml:space="preserve"><value>エクスポートに失敗しました: {0}</value></data>
+  <data name="StatusPurchaseErrorFormat" xml:space="preserve"><value>購入エラー: {0}</value></data>
+  <data name="StatusNothingToExport" xml:space="preserve"><value>エクスポートする内容がまだありません。</value></data>
+  <data name="StatusNothingToCopy" xml:space="preserve"><value>コピーする内容がまだありません。</value></data>
+  <data name="StatusExportedMd" xml:space="preserve"><value>Markdown をローカルにエクスポートしました</value></data>
+  <data name="StatusExportedDocx" xml:space="preserve"><value>Word (.docx) をローカルにエクスポートしました</value></data>
+  <data name="StatusExportedSrt" xml:space="preserve"><value>.srt 字幕をローカルにエクスポートしました</value></data>
+  <data name="StatusPromptCopied" xml:space="preserve"><value>要約プロンプト + 文字起こしをクリップボードにコピーしました</value></data>
+  <data name="StatusConsentCopied" xml:space="preserve"><value>録音同意メッセージをクリップボードにコピーしました</value></data>
+  <data name="StatusClipboardBusy" xml:space="preserve"><value>クリップボードが使用中です — もう一度お試しください</value></data>
+  <data name="StatusVaultSearchProRequired" xml:space="preserve"><value>会議を横断する保管庫検索は Sotto Pro の機能です。</value></data>
+  <data name="StatusDocxProRequired" xml:space="preserve"><value>Word (.docx) エクスポートには Sotto Pro が必要です。</value></data>
+  <data name="StatusSrtProRequired" xml:space="preserve"><value>字幕 (.srt) エクスポートには Sotto Pro が必要です。</value></data>
+  <data name="StatusProUnlocked" xml:space="preserve"><value>Sotto Pro が有効になりました — ありがとうございます！</value></data>
+  <data name="ButtonStartRecording" xml:space="preserve"><value>録音開始</value></data>
+  <data name="ButtonStopAndTranscribe" xml:space="preserve"><value>停止して文字起こし</value></data>
+  <data name="ButtonRetryTranscription" xml:space="preserve"><value>文字起こしを再試行</value></data>
+  <data name="DialogBeforeRecordingTitle" xml:space="preserve"><value>録音を開始する前に</value></data>
+  <data name="DialogBeforeRecordingContent" xml:space="preserve"><value>録音する音声を選んでください。開始前に参加者全員へ知らせ、必要な同意を得てください。</value></data>
+  <data name="DialogContinue" xml:space="preserve"><value>続行</value></data>
+  <data name="DialogCancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="ConsentNoticeText" xml:space="preserve"><value>この会議を Sotto で録音します。録音と文字起こしは私の PC に保存されます。録音の停止をご希望の場合はお知らせください。</value></data>
+  <data name="StatusAudioInterruptedSaved" xml:space="preserve"><value>音声のキャプチャが中断されました。録音途中の会議をローカルに保存しました。</value></data>
+  <data name="StatusProUnavailable" xml:space="preserve"><value>このビルドでは Pro を利用できません。</value></data>
+  <data name="FileTypeMarkdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="FileTypeWordDocument" xml:space="preserve"><value>Word 文書</value></data>
+  <data name="FileTypeSubRip" xml:space="preserve"><value>SubRip 字幕</value></data>
+  <data name="DownloadingModelFormat" xml:space="preserve"><value>{0} モデルを PC に初回ダウンロード中...</value></data>
+  <data name="DialogMicrophoneBlockedTitle" xml:space="preserve"><value>マイクへのアクセスがオフになっています</value></data>
+  <data name="DialogMicrophoneBlockedContent" xml:space="preserve"><value>Windows によって Sotto のマイク使用がブロックされています。設定で Sotto のマイクへのアクセスをオンにしてから、もう一度 [録音開始] を選択してください。</value></data>
+  <data name="DialogOpenSettings" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="StatusMicrophoneBlocked" xml:space="preserve"><value>Sotto のマイクへのアクセスがオフになっています。Windows の設定でオンにしてから、もう一度お試しください。</value></data>
+  <data name="StatusNoMicrophone" xml:space="preserve"><value>マイクが見つかりません。マイクを接続してから、もう一度 [録音開始] を選択してください。</value></data>
+  <data name="ModelStateReady" xml:space="preserve"><value>この PC で使用できます。オフラインで動作します。</value></data>
+  <data name="ModelStateNotDownloadedFormat" xml:space="preserve"><value>未ダウンロード · 約 {0} MB</value></data>
+  <data name="ModelDownloadProgressFormat" xml:space="preserve"><value>{0} MB / 約 {1} MB</value></data>
+  <data name="StatusModelDownloaded" xml:space="preserve"><value>音声モデルをダウンロードしました。録音できます。</value></data>
+  <data name="StatusModelDownloadCancelled" xml:space="preserve"><value>ダウンロードをキャンセルしました。</value></data>
+  <data name="StatusModelDownloadFailed" xml:space="preserve"><value>音声モデルをダウンロードできませんでした。インターネット接続を確認してから、もう一度お試しください。</value></data>
+  <data name="ButtonNewRecording" xml:space="preserve"><value>新しい録音</value></data>
+  <data name="ButtonCurrentRecording" xml:space="preserve"><value>現在の録音</value></data>
+  <data name="DurationMinutesFormat" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="PinCountOne" xml:space="preserve"><value>ピン 1 件</value></data>
+  <data name="PinCountFormat" xml:space="preserve"><value>ピン {0} 件</value></data>
+  <data name="PinnedAtFormat" xml:space="preserve"><value>{0} をピン留め · {1}</value></data>
+  <data name="HighlightsTabFormat" xml:space="preserve"><value>ハイライト ({0})</value></data>
+  <data name="MeetingNoSpeech" xml:space="preserve"><value>この録音では音声が検出されませんでした。</value></data>
+  <data name="MeetingNoPins" xml:space="preserve"><value>この会議にはピンがありません。録音中に決定事項やアクションをピン留めできます。</value></data>
+  <data name="StatusFinishBeforeClosing" xml:space="preserve"><value>Sotto を閉じる前に、録音を停止して文字起こしが終わるまでお待ちください。</value></data>
+  <data name="AudioCleanupDeferred" xml:space="preserve"><value>会議を保存しました。次回起動時に一時音声の削除を再試行します。</value></data>
+  <data name="CaptureSourceUnavailable" xml:space="preserve"><value>利用できません</value></data>
+  <data name="CaptureSourceNotRecorded" xml:space="preserve"><value>録音していません</value></data>
+  <data name="CopyAction" xml:space="preserve"><value>コピー</value></data>
+  <data name="CopyConsentNote" xml:space="preserve"><value>同意確認の文面をコピー</value></data>
+  <data name="DeleteAction" xml:space="preserve"><value>削除</value></data>
+  <data name="DeleteMeetingTitle" xml:space="preserve"><value>会議を削除しますか？</value></data>
+  <data name="DeleteMeetingBodyFormat" xml:space="preserve"><value>「{0}」とその文字起こしをライブラリから削除しますか？</value></data>
+  <data name="DiscardAction" xml:space="preserve"><value>破棄</value></data>
+  <data name="DiscardRecordingBody" xml:space="preserve"><value>この録音の一時音声とピンを削除します。</value></data>
+  <data name="DiscardRecordingTitle" xml:space="preserve"><value>録音を破棄しますか？</value></data>
+  <data name="EditTranscriptTitle" xml:space="preserve"><value>文字起こしの行を編集</value></data>
+  <data name="ExternalAiCopyBody" xml:space="preserve"><value>タイトルと文字起こしが含まれます。別のアプリに貼り付ける前に機密情報を確認または削除してください。</value></data>
+  <data name="ExternalAiCopyTitle" xml:space="preserve"><value>外部 AI に渡す内容を確認</value></data>
+  <data name="LicenseNotFound" xml:space="preserve"><value>この Store アカウントに有効な Sotto Pro の購入がありません。</value></data>
+  <data name="MeetingActions" xml:space="preserve"><value>会議の操作</value></data>
+  <data name="MeetingBrief" xml:space="preserve"><value>概要</value></data>
+  <data name="MeetingBriefEmpty" xml:space="preserve"><value>決定事項やアクションはピン留めされていません。発言を確認するには文字起こしを開いてください。</value></data>
+  <data name="MeetingDeleted" xml:space="preserve"><value>会議をライブラリから削除しました。</value></data>
+  <data name="MeetingInterrupted" xml:space="preserve"><value>録音が中断されたため、文字起こしが不完全な可能性があります。</value></data>
+  <data name="MeetingMissingMicrophone" xml:space="preserve"><value>マイクの発言は文字起こしされませんでした。</value></data>
+  <data name="MeetingMissingRemote" xml:space="preserve"><value>システム音声の発言は文字起こしされませんでした。</value></data>
+  <data name="MeetingOpening" xml:space="preserve"><value>会議を開いています…</value></data>
+  <data name="MeetingRenamed" xml:space="preserve"><value>会議名を変更しました。</value></data>
+  <data name="MeetingSaved" xml:space="preserve"><value>この PC に会議を保存しました。</value></data>
+  <data name="MicrophoneSourceLabel" xml:space="preserve"><value>マイク</value></data>
+  <data name="ModelRepairNeeded" xml:space="preserve"><value>この音声モデルをもう一度ダウンロードしてください。</value></data>
+  <data name="ModelRequiredForRecording" xml:space="preserve"><value>録音するにはモデルを一度ダウンロードしてください。</value></data>
+  <data name="NoAudioSignal" xml:space="preserve"><value>両方の音声入力を待機中です。Windows の音声デバイスを確認してください。</value></data>
+  <data name="NoCaptureDevices" xml:space="preserve"><value>録音するにはマイクまたは音声出力デバイスを接続してください。</value></data>
+  <data name="NoMicrophoneSignal" xml:space="preserve"><value>マイクの信号がありません。マイクとミュート設定を確認してください。</value></data>
+  <data name="NoNearbySpeech" xml:space="preserve"><value>このピンの付近に文字起こしがありません。</value></data>
+  <data name="NoRecoverableAudio" xml:space="preserve"><value>この録音から音声を読み取れませんでした。</value></data>
+  <data name="NoSystemAudioSignal" xml:space="preserve"><value>システム音声がありません。通話が表示中の出力先を使っているか確認してください。</value></data>
+  <data name="PinRecoveryWriteFailedFormat" xml:space="preserve"><value>Sotto を閉じるとピンが失われる可能性があります。{0}</value></data>
+  <data name="ProcessingHeading" xml:space="preserve"><value>文字起こし中</value></data>
+  <data name="RecordingDeferred" xml:space="preserve"><value>後で復元できるよう録音を保持しました。</value></data>
+  <data name="RecordingDiscarded" xml:space="preserve"><value>録音と一時音声を破棄しました。</value></data>
+  <data name="RecordingDiscardFailedFormat" xml:space="preserve"><value>一時音声を削除できませんでした。{0}</value></data>
+  <data name="RecordingOnThisDevice" xml:space="preserve"><value>この PC で録音中</value></data>
+  <data name="RecordingRecovered" xml:space="preserve"><value>この PC に未完了の録音が見つかりました。</value></data>
+  <data name="RecordingWithoutMicrophone" xml:space="preserve"><value>システム音声のみ録音中です。</value></data>
+  <data name="RecordingWithoutSystemAudio" xml:space="preserve"><value>マイクのみ録音中です。</value></data>
+  <data name="RecordOutputOnly" xml:space="preserve"><value>システム音声のみ録音</value></data>
+  <data name="RecoveryHeading" xml:space="preserve"><value>録音の復元</value></data>
+  <data name="RecoveryInUse" xml:space="preserve"><value>録音は別のウィンドウで開かれているか、削除されました。</value></data>
+  <data name="RecoveryModelReady" xml:space="preserve"><value>モデルの準備ができました。文字起こしを再試行できます。</value></data>
+  <data name="RecoveryScanFailedFormat" xml:space="preserve"><value>復元できる録音を確認できませんでした。{0}</value></data>
+  <data name="RenameMeetingTitle" xml:space="preserve"><value>会議名を変更</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>保存</value></data>
+  <data name="ScreenShareSettingFailed" xml:space="preserve"><value>Windows で画面共有の設定を適用できませんでした。</value></data>
+  <data name="SkipAudioSource" xml:space="preserve"><value>この音声は録音しない</value></data>
+  <data name="SystemAudioSourceLabel" xml:space="preserve"><value>システム音声</value></data>
+  <data name="TranscriptExcerptCopied" xml:space="preserve"><value>文字起こしの抜粋をコピーしました。</value></data>
+  <data name="TranscriptLineSaved" xml:space="preserve"><value>文字起こしの修正を保存しました。</value></data>
+  <data name="TranscriptNoResults" xml:space="preserve"><value>検索条件に一致する文字起こしの行がありません。</value></data>
+  <data name="TranscriptResultsFormat" xml:space="preserve"><value>一致する行: {0}</value></data>
+  <data name="VaultEmpty" xml:space="preserve"><value>最初の録音がここに表示されます。</value></data>
+  <data name="VaultNoResults" xml:space="preserve"><value>検索条件に一致する会議がありません。</value></data>
+  <data name="VaultOpenFailed" xml:space="preserve"><value>ローカルの会議ライブラリを開けませんでした。</value></data>
+  <data name="VaultOperationFailedFormat" xml:space="preserve"><value>会議ライブラリで操作を完了できませんでした。{0}</value></data>
+  <data name="VaultRequiredForRecording" xml:space="preserve"><value>録音を始める前にローカルライブラリを開いてください。</value></data>
+  <data name="VaultSearchPlaceholder" xml:space="preserve"><value>会議を検索</value></data>
+  <data name="VaultChooseResult" xml:space="preserve"><value>会議を選択してノートを開いてください。</value></data>
+  <data name="RecordingDiscardDeferred" xml:space="preserve"><value>次回起動時に一時音声の削除を再試行します。</value></data>
+</root>

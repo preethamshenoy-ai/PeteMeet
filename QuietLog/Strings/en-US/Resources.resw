@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="VaultHeading.Text" xml:space="preserve"><value>Meeting library</value></data>
+  <data name="VaultSearchBox.PlaceholderText" xml:space="preserve"><value>Search meetings</value></data>
+  <data name="UnlockProButton.Content" xml:space="preserve"><value>Get Pro</value></data>
+  <data name="ModelFastItem.Content" xml:space="preserve"><value>Fast (Tiny · 75 MB)</value></data>
+  <data name="ModelBalancedItem.Content" xml:space="preserve"><value>Balanced (Base · 142 MB)</value></data>
+  <data name="ModelAccurateItem.Content" xml:space="preserve"><value>Accurate (Small · 466 MB)</value></data>
+  <data name="HideFromShareToggle.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="HideFromShareToggle.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Ready</value></data>
+  <data name="HideFromShareToggle.Header" xml:space="preserve"><value>Hide Sotto in supported screen sharing</value></data>
+  <data name="NewRecordingLabel.Text" xml:space="preserve"><value>New recording</value></data>
+  <data name="RecordHeading.Text" xml:space="preserve"><value>New recording</value></data>
+  <data name="MeetingsEmptyText.Text" xml:space="preserve"><value>Recordings you make appear here.</value></data>
+  <data name="ProCardTitle.Text" xml:space="preserve"><value>Sotto Pro</value></data>
+  <data name="ProCardBody.Text" xml:space="preserve"><value>Longer recordings, library search, and more export formats.</value></data>
+  <data name="RecordSubheading.Text" xml:space="preserve"><value>Audio and transcripts stay on this PC.</value></data>
+  <data name="ModelCardTitle.Text" xml:space="preserve"><value>Speech model</value></data>
+  <data name="DownloadModelButton.Content" xml:space="preserve"><value>Download speech model</value></data>
+  <data name="CancelDownloadButton.Content" xml:space="preserve"><value>Cancel</value></data>
+  <data name="RecordHint.Text" xml:space="preserve"><value>Available when the speech model is ready</value></data>
+  <data name="RecordingBadge.Text" xml:space="preserve"><value>Recording</value></data>
+  <data name="MeLevelLabel.Text" xml:space="preserve"><value>Microphone</value></data>
+  <data name="RemoteLevelLabel.Text" xml:space="preserve"><value>System audio</value></data>
+  <data name="LivePinsHeading.Text" xml:space="preserve"><value>Pinned moments</value></data>
+  <data name="LivePinsEmpty.Text" xml:space="preserve"><value>Pin a decision or action to find it in the meeting brief.</value></data>
+  <data name="RetryButton.Content" xml:space="preserve"><value>Retry transcription</value></data>
+  <data name="CopyPromptLabel.Text" xml:space="preserve"><value>Copy transcript for external AI</value></data>
+  <data name="ExportMdItem.Text" xml:space="preserve"><value>Markdown (.md)</value></data>
+  <data name="ExportDocxItem.Text" xml:space="preserve"><value>Word (.docx) · Pro</value></data>
+  <data name="ExportSrtItem.Text" xml:space="preserve"><value>Subtitles (.srt) · Pro</value></data>
+  <data name="TranscriptTab.Text" xml:space="preserve"><value>Transcript</value></data>
+  <data name="HighlightsTab.Text" xml:space="preserve"><value>Brief</value></data>
+  <data name="VaultMoreButton.Content" xml:space="preserve"><value>Load more meetings</value></data>
+  <data name="VaultRetryButton.Content" xml:space="preserve"><value>Retry opening library</value></data>
+  <data name="RecoveryNoticeButton.Content" xml:space="preserve"><value>Recover a recording</value></data>
+  <data name="RestoreProButton.Content" xml:space="preserve"><value>Restore purchase</value></data>
+  <data name="RecordingSettings.Header" xml:space="preserve"><value>Recording settings</value></data>
+  <data name="ModelPicker.Header" xml:space="preserve"><value>Speech model quality</value></data>
+  <data name="AudioSourcesHeading.Text" xml:space="preserve"><value>Audio sources</value></data>
+  <data name="RecoveryModelPicker.Header" xml:space="preserve"><value>Recovery speech model</value></data>
+  <data name="RecoveryDownloadButton.Content" xml:space="preserve"><value>Download model</value></data>
+  <data name="RecoveryRepairButton.Content" xml:space="preserve"><value>Replace model</value></data>
+  <data name="RecoveryCancelDownloadButton.Content" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="DeferRecoveryButton.Content" xml:space="preserve"><value>Recover later</value></data>
+  <data name="DiscardRecoveryButton.Content" xml:space="preserve"><value>Discard recording</value></data>
+  <data name="RenameMeetingItem.Text" xml:space="preserve"><value>Rename meeting</value></data>
+  <data name="DeleteMeetingItem.Text" xml:space="preserve"><value>Delete meeting</value></data>
+  <data name="TranscriptSearchBox.PlaceholderText" xml:space="preserve"><value>Find in transcript</value></data>
+  <data name="EditTranscriptButton.Content" xml:space="preserve"><value>Edit selected line</value></data>
+  <data name="CopyExcerptButton.Content" xml:space="preserve"><value>Copy excerpt</value></data>
+  <data name="RecordButton.Content" xml:space="preserve"><value>Start recording</value></data>
+  <data name="PinDecisionButton.Content" xml:space="preserve"><value>Pin decision</value></data>
+  <data name="PinActionButton.Content" xml:space="preserve"><value>Pin action</value></data>
+  <data name="StopButton.Content" xml:space="preserve"><value>Stop and transcribe</value></data>
+  <data name="ExportButton.Content" xml:space="preserve"><value>Export</value></data>
+  <data name="RecoveryFastItem.Content" xml:space="preserve"><value>Fast (Tiny · 75 MB)</value></data>
+  <data name="RecoveryBalancedItem.Content" xml:space="preserve"><value>Balanced (Base · 142 MB)</value></data>
+  <data name="RecoveryAccurateItem.Content" xml:space="preserve"><value>Accurate (Small · 466 MB)</value></data>
+</root>

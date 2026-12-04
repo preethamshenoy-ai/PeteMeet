@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="QuietLog.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="WorkspaceBackgroundBrush" Color="#F7F9FB" />
+                    <SolidColorBrush x:Key="LibraryBackgroundBrush" Color="#EDF2F5" />
+                    <SolidColorBrush x:Key="WorkspaceCardBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="WorkspaceOutlineBrush" Color="#DCE4EA" />
+                    <SolidColorBrush x:Key="BrandBrush" Color="#126259" />
+                    <SolidColorBrush x:Key="OnBrandBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="BrandTintBrush" Color="#E0F3ED" />
+                    <SolidColorBrush x:Key="BrandTextBrush" Color="#19594F" />
+                    <SolidColorBrush x:Key="RecordingBarBrush" Color="#FDF1F0" />
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#126259" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#1B7368" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#145B54" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="WorkspaceBackgroundBrush" Color="#141B24" />
+                    <SolidColorBrush x:Key="LibraryBackgroundBrush" Color="#10161E" />
+                    <SolidColorBrush x:Key="WorkspaceCardBrush" Color="#1B2530" />
+                    <SolidColorBrush x:Key="WorkspaceOutlineBrush" Color="#33404D" />
+                    <SolidColorBrush x:Key="BrandBrush" Color="#7CDFCE" />
+                    <SolidColorBrush x:Key="OnBrandBrush" Color="#102B2A" />
+                    <SolidColorBrush x:Key="BrandTintBrush" Color="#1C3737" />
+                    <SolidColorBrush x:Key="BrandTextBrush" Color="#B1EDE2" />
+                    <SolidColorBrush x:Key="RecordingBarBrush" Color="#352327" />
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#7CDFCE" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#A3ECE0" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#73CFBF" />
+                    <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#102B2A" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="WorkspaceBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="LibraryBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WorkspaceCardBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WorkspaceOutlineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="BrandBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="OnBrandBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="BrandTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="BrandTextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="RecordingBarBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
